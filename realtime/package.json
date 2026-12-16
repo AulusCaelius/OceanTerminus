@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5176 --strictPort",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "npm run build && node -e \"require('node:fs').cpSync('gallery','dist/gallery',{recursive:true})\"",
     "check": "tsc --noEmit",
     "preview": "vite preview --host 127.0.0.1 --port 4176 --strictPort",
     "capture": "node qa/capture.mjs",

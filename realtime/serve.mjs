@@ -44,6 +44,7 @@ export function createPreview(base='/'){
     if(base!=='/'&&path===base.slice(0,-1))return end(308,{Location:base})
     if(!path.startsWith(base))return end(404)
     const route=path.slice(base.length)
+    if(req.url===base&&ready())return end(302,{Location:base+'gallery/','Cache-Control':'no-store','X-Ocean-Terminus':id})
     if(route==='gallery'&&ready())return end(308,{Location:base+'gallery/'})
     const extra=route.startsWith('gallery/')
     if(extra&&!ready())return end(404)

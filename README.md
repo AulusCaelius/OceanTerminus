@@ -1,6 +1,6 @@
 # 海边终着站 · Ocean Terminus
 
-**[▶ 进入海边终着站 · Live demo](https://auluscaelius.github.io/OceanTerminus/)**　·　[夕照商店街](https://auluscaelius.github.io/OceanTerminus/?view=street&hour=17.45)　·　[夜间巡游](https://auluscaelius.github.io/OceanTerminus/?film&hour=20.5)
+**[▶ 沿线影集 · Gallery](https://auluscaelius.github.io/OceanTerminus/)**　·　[进入 3D 场景](https://auluscaelius.github.io/OceanTerminus/index.html)　·　[夕照商店街](https://auluscaelius.github.io/OceanTerminus/?view=street&hour=17.45)　·　[夜间巡游](https://auluscaelius.github.io/OceanTerminus/?film&hour=20.5)
 
 ![Station platform](preview/platform.jpg)
 
@@ -12,6 +12,7 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 | 目录 | 内容 |
 |---|---|
+| [realtime/gallery](realtime/gallery) | 沿线影集、步行路线和巡游短片 |
 | [realtime/src](realtime/src) | TypeScript 应用、机位、列车时钟和操作界面 |
 | [atmosphere](realtime/src/atmosphere) · [world](realtime/src/world) | 天空、海水、灯光、GLSL 材质和场景装配 |
 | [explore](realtime/src/explore) | 人物移动、碰撞、上下车与空间音效 |
@@ -25,14 +26,14 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 | Language | Files | Bytes | Share |
 |---|---:|---:|---:|
-| TypeScript | 46 | 285,119 | 44.6% |
-| JavaScript | 45 | 216,376 | 33.8% |
-| Python | 17 | 104,347 | 16.3% |
-| C++ | 1 | 11,692 | 1.8% |
-| CSS | 1 | 8,135 | 1.3% |
+| TypeScript | 46 | 285,119 | 42.1% |
+| JavaScript | 47 | 234,538 | 34.6% |
+| Python | 17 | 104,347 | 15.4% |
+| CSS | 3 | 20,690 | 3.1% |
+| C++ | 1 | 11,692 | 1.7% |
+| HTML | 4 | 10,107 | 1.5% |
 | GLSL | 1 | 6,035 | 0.9% |
 | Shell | 6 | 5,084 | 0.8% |
-| HTML | 2 | 3,038 | 0.5% |
 
 ## 操作 · Controls
 
@@ -67,7 +68,7 @@ npm --prefix realtime run build
 node realtime/serve.mjs
 ```
 
-Open [localhost:4176](http://127.0.0.1:4176/). Deploy the contents of `realtime/dist` as a static site. Run `sh tools/check.sh` from the repository root to build the app and verify the recorded journeys.
+Open [localhost:4176](http://127.0.0.1:4176/). Run `npm --prefix realtime run build:pages` to include the gallery, walking routes and short film. Deploy the contents of `realtime/dist` as a static site. Run `sh tools/check.sh` from the repository root to build the app and verify the recorded journeys.
 
 ## 资产制作 · Asset pipeline
 

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>步行地图 · 海边终着站</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="routes.mjs"></script>
+  <link rel="stylesheet" href="routes.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html" aria-label="海边终着站，返回实时场景">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="currentColor"/><circle cx="26" cy="19" r="8.5" fill="#ffd693"/><path d="M7 28q6-4 13 0t12 0 13 0M10 34q5-4 11 0t11 0 10 0M15 39q5-3 11 0t11 0" fill="none" stroke="#f7f6ef" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>海边终着站<small>OCEAN TERMINUS</small></span>
+    </a>
+    <nav aria-label="选择展览"><a id="album" href="./#platform/day">沿线影集</a><a id="cinema" href="./#film">巡游短片</a><a href="routes.html" aria-current="page">步行地图</a></nav>
+    <a id="live" class="pill" href="../?view=walk">从站台出发<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></a>
+  </header>
+  <main>
+    <div class="info">
+      <h1>小岛步行图<small lang="ja">島の散歩道</small></h1>
+      <nav id="paths" aria-label="选择步行路线"></nav>
+    </div>
+    <p id="waiting" role="status">正在展开地图…</p>
+    <article hidden>
+      <figure>
+        <div id="atlas" role="group" aria-label="点击编号查看沿途风景">
+          <svg viewBox="0 0 920 755" aria-hidden="true"></svg>
+        </div>
+        <figcaption>面朝山地时，左侧为东港，右侧为西港。选取编号查看实走画面。</figcaption>
+      </figure>
+      <aside>
+        <h2><span id="trail"></span><span id="distance"></span></h2>
+        <p id="brief"></p>
+        <nav id="stops" aria-label="查看实走地点"></nav>
+        <div id="landmark" aria-live="polite">
+          <img width="848" height="477" alt="">
+          <p><span id="mark"></span><small id="phase"></small></p>
+          <div id="direction"></div>
+        </div>
+      </aside>
+    </article>
+    <footer>里程按站台出发后的水平步行轨迹累计，含沿路折返。图上建筑与树木以场景坐标定位，图标和道路宽度为示意。</footer>
+  </main>
+</body>
+</html>
