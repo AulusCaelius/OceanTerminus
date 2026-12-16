@@ -21,7 +21,7 @@ export type Service=ReturnType<typeof service>
 
 export function createRail() {
   const root=new Group(),left=new Group(),right=new Group(),steps=Array.from({length:4},()=> new Group())
-  root.name='Coastal line • 305 / 355'
+  root.name='汐風電鉄 • 307 / 357'
   left.name='Sliding leaves west'
   right.name='Sliding leaves east'
   root.add(left,right,...steps)

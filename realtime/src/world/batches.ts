@@ -1,10 +1,10 @@
 import {
-  BufferAttribute, BufferGeometry, Group, Mesh, MeshStandardMaterial, Vector3, type Object3D, type Scene
+  MathUtils, BufferAttribute, BufferGeometry, Group, Mesh, MeshStandardMaterial, Vector3, type Object3D, type Scene
 } from 'three'
 import { materials, recipe, type Finish } from './materials'
 import { createRail } from './rail'
 import { entranceDoors } from './doors'
-import { openBellows } from './gangway'
+
 type Part = { geo:BufferGeometry, sliding:boolean, ao?:Uint8Array, paint:ReturnType<typeof recipe> }
 type Batch = { parent:Group, finish:Finish, region:string, parts:Part[] }
 
@@ -34,7 +34,7 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
   scene.add(rail.root,rail.signal,staticRoot)
   const kinds:Record<string,number>={}
   const detail:Mesh[]=[]
-  let endCaps=0
+
   staticRoot.name='Station and island'
   source.updateMatrixWorld(true)
   source.traverse(obj=>{
@@ -49,17 +49,22 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
     if (/^Sakura_FG_Blossoms_|^Sakura_BG_FloretCards$|^Enoshima_AccentSakura_Blossoms$/.test(name)) return
     const paint=recipe(obj.material.name,obj.material,name)
     const region=district(name)
-    const parent=region==='train'?rail.parent(name):staticRoot
+    if(region==='train')return
+    const parent=staticRoot
     const key=region+'/'+parent.id+'/'+paint.finish
     if(!groups.has(key)) groups.set(key,{parent,finish:paint.finish,region,parts:[]})
     const geo=obj.geometry
     // Original positions are in the scene frame except for converted text.
     if(!obj.matrixWorld.equals(staticRoot.matrix)) geo.applyMatrix4(obj.matrixWorld)
-    if(name==='Train_Gangway_Bellows')endCaps+=openBellows(geo)
+    if(region==='tracks'||/^Catenary_(ContactWire|MessengerWire|Droppers|FeederWires)/.test(name))geo.translate(0,0,-.44)
+    if(/^Catenary_(Cantilevers|Insulators)/.test(name)){
+      const p=geo.getAttribute('position')
+      for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)-.44*MathUtils.clamp((.3-p.getZ(i))/1.1,0,1))
+    }
     groups.get(key)!.parts.push({geo,paint,ao:visibility.get(obj),sliding:name==='Station_Main_DoorsWindows'})
     kinds[region]=(kinds[region]||0)+1
   })
-  if(endCaps!==64)throw Error('电车贯通道与模型不匹配 '+endCaps)
+
   const acc=new Vector3()
   for(const {parent,finish,region,parts} of groups.values()) {
     let count=0,triIndices=0

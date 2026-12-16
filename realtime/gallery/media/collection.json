@@ -1,5 +1,5 @@
 {
-  "version": "v1",
+  "version": "shiokaze-1",
   "scenes": [
     {
       "id": "platform",
@@ -8,8 +8,8 @@
     },
     {
       "id": "train",
-      "name": "绿色电车",
-      "jp": "海岸電車"
+      "name": "汐風電鉄",
+      "jp": "307 / 357"
     },
     {
       "id": "entrance",
@@ -40,6 +40,11 @@
       "id": "walk",
       "name": "站台漫步",
       "jp": "ホーム散歩"
+    },
+    {
+      "id": "salon",
+      "name": "海景车厢",
+      "jp": "汐風海岸線"
     }
   ],
   "chapters": [
@@ -111,5 +116,5 @@
   ],
   "width": 1920,
   "height": 1080,
-  "fps": 60
+  "fps": 30
 }

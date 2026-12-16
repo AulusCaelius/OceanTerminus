@@ -108,5 +108,5 @@ export const seaside=(art:Ink,headline:string,english:string,warm=false)=>{
   }
   text(headline,200,88,59,cream,340)
   text(english,200,518,36,cream,348,700,'Georgia')
-  text('海 岸 電 鉄   /   S E A S I D E   L I N E',200,564,14,gold,335)
+  text('汐 風 電 鉄   /   SHIOKAZE RAILWAY',200,564,14,gold,335)
 }

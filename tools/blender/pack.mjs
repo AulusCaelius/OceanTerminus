@@ -11,8 +11,9 @@ import { GLTFLoader } from '../../realtime/node_modules/three/examples/jsm/loade
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const tag = process.argv[2] || 'v4'
 assert(/^[a-zA-Z0-9_-]+$/.test(tag))
-const base = resolve(root, 'exports', 'versions', 'ocean-' + tag)
-const out = resolve(root, 'realtime/public/assets/ocean.glb')
+const train=process.argv.includes('--train')
+const base = resolve(root, 'exports', 'versions', (train?'shiokaze-':'ocean-') + tag)
+const out = resolve(root, 'realtime/public/assets',train?'shiokaze.glb':'ocean.glb')
 const ext = 'EXT_meshopt_compression'
 const sha = b => createHash('sha256').update(b).digest('hex')
 const bytes = b => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)
@@ -128,6 +129,11 @@ async function parseTime(data) {
       assert(o.material.name && o.geometry.attributes.normal)
     }
   })
+  if(train){
+    for(const prefix of ['body','straps','doorPlus','doorMinus','wheel0','wheel5'])
+      assert(scene.children.some(o=>o.name.startsWith(prefix+'__')&&o.geometry.attributes.color),prefix)
+    return {ms:Number(elapsed.toFixed(2)),primitives,triangles}
+  }
   assert(scene.getObjectByName('Station_Plaque_TextJP'))
   assert(scene.getObjectByName('Train_Door_C1_D1_L')?.children.length===6)
   if(tag!=='v2') for (let i=0;i<4;i++) assert(scene.getObjectByName('Train_Step_'+i))

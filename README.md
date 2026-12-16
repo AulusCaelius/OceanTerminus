@@ -6,7 +6,11 @@
 
 Walk through a seaside town, ride a green train over the water and follow the steps to a hilltop shrine. Built with Three.js, TypeScript, GLSL and WebGL 2.
 
-沿着站台的绿色标记上车，穿过两节车厢，等电车折返回站。也可以穿过木造候车厅，上山去神社，或沿海岸走到灯塔。
+[坐进汐風電鉄 307 号车](https://auluscaelius.github.io/OceanTerminus/?ride)　·　[车内四时影集](https://auluscaelius.github.io/OceanTerminus/gallery/#salon/day)　·　[列车建模与重建](docs/SHIOKAZE.md)
+
+沿着站台的绿色标记上车，穿过贯通道，走进 357 号车。按 F 在窗边入座或起身，等电车折返回站。也可以穿过木造候车厅，上山去神社，或沿海岸走到灯塔。
+
+![汐風海岸線](preview/salon.jpg)
 
 ## 项目结构 · Project map
 
@@ -16,6 +20,7 @@ Walk through a seaside town, ride a green train over the water and follow the st
 | [realtime/src](realtime/src) | TypeScript 应用、机位、列车时钟和操作界面 |
 | [atmosphere](realtime/src/atmosphere) · [world](realtime/src/world) | 天空、海水、灯光、GLSL 材质和场景装配 |
 | [explore](realtime/src/explore) | 人物移动、碰撞、上下车与空间音效 |
+| [tools/train](tools/train) | 汐風電鉄 307 / 357 车体、内装、车门、车顶与底盘生成器 |
 | [tools/props](tools/props) · [tools/hall](tools/hall) | Blender Python 港口道具与候车厅生成器 |
 | [tools/blender](tools/blender) | GLB 导出、Meshopt 压缩、几何检查和 C++ 遮蔽烘焙 |
 | [realtime/qa](realtime/qa) · [tools/explore](tools/explore) | 浏览器测试、巡游视频渲染与路线回放 |
@@ -26,13 +31,13 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 | Language | Files | Bytes | Share |
 |---|---:|---:|---:|
-| TypeScript | 47 | 293,669 | 42.3% |
-| JavaScript | 50 | 241,911 | 34.9% |
-| Python | 17 | 104,347 | 15.0% |
-| CSS | 3 | 20,690 | 3.0% |
-| C++ | 1 | 11,692 | 1.7% |
-| HTML | 4 | 10,113 | 1.5% |
-| GLSL | 1 | 6,035 | 0.9% |
+| TypeScript | 50 | 309,424 | 40.9% |
+| JavaScript | 54 | 259,877 | 34.4% |
+| Python | 21 | 132,786 | 17.6% |
+| CSS | 3 | 20,690 | 2.7% |
+| C++ | 1 | 11,692 | 1.5% |
+| HTML | 4 | 10,090 | 1.3% |
+| GLSL | 1 | 6,035 | 0.8% |
 | Shell | 6 | 5,084 | 0.7% |
 
 ## 操作 · Controls
@@ -51,7 +56,7 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 从影集点击「第一人称」进入，单击画面锁定鼠标。镜头随实际步幅起伏，穿过低矮车门时自动降低视高。按 M 开启脚步与环境声。开启系统的减少动态效果可停用头部晃动。
 
-触屏左侧移动，右侧环顾。首次加载约 20 MB，需要支持 WebGL 2 和浮点颜色缓冲的浏览器。若运行不流畅，可在右上角设置降低反射或画质。
+触屏左侧移动，右侧环顾。首次加载约 22 MB，需要支持 WebGL 2 和浮点颜色缓冲的浏览器。若运行不流畅，可在右上角设置降低反射或画质。
 
 ![Shopping street](preview/street.jpg)
 
@@ -84,7 +89,7 @@ sh tools/rebuild.sh models  # Generate editable Blender scenes for the harbour a
 sh tools/rebuild.sh island  # Recompute and compare vertex occlusion from the shipped GLB
 ```
 
-The generators use Blender 5.2.3 LTS. Island baking requires a C++17 compiler. The original island .blend files and pre-rendered film are excluded. You can run the viewer without Blender.
+The generators use Blender 5.2.3 LTS. Island baking requires a C++17 compiler. The original island .blend files are excluded. The gallery includes a 77-second tour at 1080p/30 fps. You can run the viewer without Blender.
 
 ![Island](preview/island.jpg)
 

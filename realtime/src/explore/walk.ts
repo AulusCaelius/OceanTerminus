@@ -1,47 +1,61 @@
 import { type Vector3 } from 'three'
 import { type buildGround } from './ground.ts'
 
-// Coordinates in the untranslated train frame. A narrower bridge connects
-// the two car aisles, clear of the end bulkheads and hanging grips.
-export const doors = [-11.30, -6.94, -5.16, -.80] as const
+// Shiokaze 307/357. The motor, door thresholds and seat targets share
+// untranslated train coordinates, even on the return trip.
+export const doors = [-9.45, -1.55, 1.55, 9.45] as const
+export const aisleZ=-1.34
+export const trainFloor=1.10
+export const eyeHeight=1.56
+const edge=.23, sill=-.13, vestibule=-.42
+const bridgeHalf=.55, freeHalf=.32, aisleHalf=.375
+const benchStart=2.18, benchEnd=8.82, seatCount=14
+const step = (n:number) => { const u=Math.min(1,Math.max(0,n)); return u*u*(3-2*u) }
+
 function atDoor(x:number) {
-  for (const centre of doors) if (Math.abs(x-centre) <= .245) return true
+  for(const centre of doors) if(Math.abs(x-centre)<=.29) return true
   return false
 }
 
-const bridgeX=-6.025
-const bridgeHalf=.435
-const aisleZ=-.9
-const freeHalf=.11
-
 function inside(x:number,z:number) {
-  if (x< -11.59 || x>-.51 || z< -1.085 || z>-.36) return false
-  if (Math.abs(x-bridgeX)<=bridgeHalf) return Math.abs(z-aisleZ)<=freeHalf+1e-8
-  return z<=-.715 || atDoor(x)
+  const ax=Math.abs(x), lateral=Math.abs(z-aisleZ)
+  if(ax>10.07 || lateral>.92+1e-8) return false
+  if(ax<=bridgeHalf)return lateral<=freeHalf+1e-8
+  // Stand clear of bench end rails and moving straps at head height.
+  if(ax>=benchStart-.27 && ax<=benchEnd+.27)return lateral<=aisleHalf+1e-8
+  return true
 }
 
-const step = (n: number) => { const u=Math.min(1,Math.max(0,n)); return u*u*(3-2*u) }
-const eyeHeight = 1.56
-const edge = .23
-const sill = -.11
+// For continuous benches, use 14 equally spaced cushion-width stations.
+// Resolve the row from gaze; when looking straight down the aisle, prefer
+// the closer side. Never snap through an armrest from the window-side corner.
+export function seatTarget(x:number,z:number,yaw:number) {
+  const ax=Math.abs(x)
+  if(Math.abs(z-aisleZ)>.55)return
+  const pitch=(benchEnd-benchStart)/seatCount
+  const index=Math.max(0,Math.min(seatCount-1,Math.floor((ax-benchStart)/pitch)))
+  const center=benchStart+(index+.5)*pitch
+  if(Math.abs(center-ax)>1.04)return
+  const facing=Math.cos(yaw)
+  const seaSide=Math.abs(facing)<.15?z<aisleZ:facing>0
+  return { x:Math.sign(x)*center, z:aisleZ+(seaSide?-.905:.905), yaw:seaSide?Math.PI:0 }
+}
 
-// A person facing along the aisle naturally draws their shoulders in at the
-// 70 cm portal. Ease at most 7.5 cm towards the centreline, without changing
-// view direction or overriding deliberate sideways input towards a seat.
+// Ease shoulders towards the circular gangway opening only on longitudinal
+// approaches. Sideways steps are resolved against the actual jamb instead.
 function guidedSide(x:number,z:number,dx:number,dz:number) {
-  if (!dx || Math.abs(dz)>.60*Math.abs(dx) || Math.abs(z-aisleZ)>.20) return dz
-  const distance=Math.abs(x+dx-bridgeX)
-  if (distance>.92 || (distance>bridgeHalf && distance>Math.abs(x-bridgeX))) return dz
-  const half=freeHalf+.075*step((distance-bridgeHalf)/.18)
+  if (!dx || Math.abs(dz)>.60*Math.abs(dx) || Math.abs(z-aisleZ)>aisleHalf+.01) return dz
+  const distance=Math.abs(x+dx)
+  if (distance>.96 || (distance>bridgeHalf && distance>Math.abs(x))) return dz
+  const half=freeHalf+(aisleHalf-freeHalf)*step((distance-bridgeHalf)/.20)
   const next=Math.min(aisleZ+half,Math.max(aisleZ-half,z+dz))
   const limit=.66*Math.abs(dx)
   return Math.min(limit,Math.max(-limit,next-z))
 }
 
-// The retractable step starts at Z=.228 and ends at -.095. Ease the eye
-// through its two rises, allowing a small duck through the 1.655 m opening.
+// Ease from the 60 cm platform via the retractable step to the 110 cm deck.
 function boardingEyeBase(z:number) {
-  return .6 + .145*step((.228-z)/.26) + .175*step((-.03-z)/.34)
+  return .6 + .25*step((edge-z)/.32) + (trainFloor-.85)*step((-.09-z)/.33)
 }
 
 export function createWalk(ground: ReturnType<typeof buildGround>, pos: Vector3) {
@@ -76,10 +90,8 @@ export function createWalk(ground: ReturnType<typeof buildGround>, pos: Vector3)
       footY=floor
     } else {
       const local=x-trainX
-      if (z>-.36 ? !(open && atDoor(local)) : !inside(local,z)) return false
-      // At the sill the floor rises by 50.5 cm and the passenger ducks under the header.
-      const duck=.04*step((bridgeHalf+.32-Math.abs(local-bridgeX))/.32)
-      footY=boardingEyeBase(z)-duck
+      if (z>vestibule ? !(open && atDoor(local)) : !inside(local,z)) return false
+      footY=boardingEyeBase(z)
     }
     pos.x=x
     pos.z=z
@@ -92,9 +104,9 @@ export function createWalk(ground: ReturnType<typeof buildGround>, pos: Vector3)
     previousX=trainX
     const open=doorOpen>=.95 && Math.abs(trainX)<.01
     let travel=0
-    if (!open && pos.z<edge && pos.z>-.36) {
+    if (!open && pos.z<edge && pos.z>vestibule) {
       // Don't leave the eye inside a closing leaf, even after a timeline seek.
-      const target=riding ? -.38 : .25
+      const target=riding ? vestibule-.02 : .25
       const nudge=doorOpen<.75 ? 1 : 1-Math.exp(-dt*30)
       pos.z+=(target-pos.z)*nudge
       footY=boardingEyeBase(pos.z)
@@ -116,5 +128,12 @@ export function createWalk(ground: ReturnType<typeof buildGround>, pos: Vector3)
     return travel
   }
 
-  return { place, move, get boarded() { return riding } }
+  function startRide(trainX:number) {
+    riding=true
+    previousX=trainX
+    footY=trainFloor
+    pos.set(trainX+5.72,trainFloor+eyeHeight,aisleZ)
+  }
+
+  return { place, move, startRide, get boarded() { return riding } }
 }

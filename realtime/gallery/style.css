@@ -59,7 +59,7 @@ body:has(.expanded){overflow:hidden}
 .jog button{min-width:40px;justify-content:center;border-radius:50%}
 .jog span{font:500 13px/1.4 ui-monospace,monospace;letter-spacing:.08em}
 .jog button:hover,#hours button:hover,#chapters button:hover{background:#e1e9df}
-#strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+#strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
 #strip button{display:block;min-width:0;font-size:13px;color:var(--light)}
 #strip img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:3px;margin-bottom:7px;opacity:.79}
 #strip button:hover img,#strip button[aria-current=true] img{opacity:1}
@@ -86,7 +86,7 @@ body:has(.expanded){overflow:hidden}
   .pill{padding:10px 14px;font-size:13px}
   #hours button span{display:none}
   .info{margin:20px 0 14px}
-  #strip{grid-template-columns:repeat(4,1fr);gap:16px 10px}
+  #strip{grid-template-columns:repeat(3,1fr);gap:16px 10px}
   .jog{gap:6px}
 }
 @media(max-width:700px){

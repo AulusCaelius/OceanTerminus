@@ -68,9 +68,30 @@ for(const [width,height,dpr] of [[1920,1080,1],[1440,932,2]]){
       await page.emulateMedia({reducedMotion:'reduce'})
       await page.keyboard.down('w')
       const steady=await page.evaluate(()=>window.ocean.step(.08).pose)
-      assert.equal(steady.sway,0);assert.equal(steady.roll,0)
+      // A zero amplitude multiplied by a negative cosine gives IEEE -0.
+      assert(steady.sway===0&&steady.roll===0&&steady.railX===0&&steady.railY===0)
       await page.keyboard.up('w')
     }
+    await page.emulateMedia({reducedMotion:'no-preference'})
+    await page.goto(url+'&ride&train=29')
+    await page.waitForFunction(()=>window.ocean?.ready,null,{timeout:90000})
+    await page.waitForTimeout(4000)
+    report.ride=await page.evaluate(async()=>{
+      const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+      const frames=[],start=await tick(),begin=window.ocean.read()
+      let t=start
+      while(t-start<8000){
+        const stamp=await tick()
+        frames.push(stamp-t);t=stamp
+      }
+      frames.sort((a,b)=>b-a)
+      const mean=a=>a.reduce((s,x)=>s+x,0)/a.length
+      return {begin,end:window.ocean.read(),count:frames.length,duration:t-start,ms:mean(frames),
+        fps:1000/mean(frames),low:1000/mean(frames.slice(0,Math.ceil(frames.length*.01)))}
+    })
+    const {begin,end}=report.ride
+    assert(begin.seated&&end.seated&&begin.train.x-end.train.x>60&&!end.adaptive)
+    console.log(width,'ride',report.ride.fps,report.ride.low,end.settings.resolution)
     assert.deepEqual(events,[])
     report.passed=true
   }finally{

@@ -34,7 +34,7 @@
         <div id="picture">
           <img id="full" alt="" width="2560" height="1440" draggable="false" fetchpriority="high">
           <div id="divider" hidden>
-            <img id="before" width="2560" height="1440" alt="相同机位的基础 GLB 渲染" draggable="false">
+            <img id="before" width="2560" height="1440" alt="早期基础模型渲染" draggable="false">
             <span class="cap">基础渲染</span><span class="cap after">实时画面</span>
             <i aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m16 14-6 6 6 6m8-12 6 6-6 6"/></svg></i>
             <input type="range" min="0" max="100" value="46" aria-label="调整两幅画面的分界位置">
@@ -43,17 +43,17 @@
         <button id="fit" title="切换大图" aria-label="切换大图" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10V3h7M14 3h7v7M3 14v7h7M14 21h7v-7"/></svg></button>
       </div>
       <div class="tools">
-        <button id="compare" aria-pressed="false" title="以同一午后机位比较基础 GLB 和实时画面">
-          <svg viewBox="0 0 24 24"><path d="M9 4H4v16h5M15 4h5v16h-5M12 1v22"/></svg><span>午后同机位对比</span>
+        <button id="compare" aria-pressed="false" title="比较早期基础模型和新版午后实景">
+          <svg viewBox="0 0 24 24"><path d="M9 4H4v16h5M15 4h5v16h-5M12 1v22"/></svg><span>对比旧版</span>
         </button>
         <div class="jog">
           <button id="prev" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
           <span id="counter"></span>
           <button id="next" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
-        <a id="download" download><span>PNG · 2560 × 1440</span><svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 18v3h16v-3"/></svg></a>
+        <a id="download" download><span>WebP · 2560 × 1440</span><svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 18v3h16v-3"/></svg></a>
       </div>
-      <nav id="strip" aria-label="全部八个机位"></nav>
+      <nav id="strip" aria-label="全部九个机位"></nav>
       <p class="note" id="caption"></p>
     </section>
     <section id="motion" aria-labelledby="film-title" hidden>
@@ -61,7 +61,7 @@
         <h1 id="film-title">从午后到晚灯<small>海辺の一日</small></h1>
         <a href="media/OceanTerminus.mp4" download class="download">下载影片<svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 18v3h16v-3"/></svg></a>
       </div>
-      <video controls playsinline preload="none" aria-label="从午后到晚灯，海边终着站十三个镜头，含现场合成环境声" data-poster="media/platform-evening.png" src="media/OceanTerminus.mp4"></video>
+      <video controls playsinline preload="none" aria-label="从午后到晚灯，海边终着站十三个镜头，含现场合成环境声" data-poster="media/platform-evening.webp" src="media/OceanTerminus.mp4"></video>
       <div class="film-info"><strong id="cut"></strong><span id="spec"></span></div>
       <nav id="chapters" aria-label="影片章节"></nav>
       <p class="note">电车往返一趟，光线从午后移向夜晚。海浪、风声与车铃随镜头移动，全片无对白。</p>

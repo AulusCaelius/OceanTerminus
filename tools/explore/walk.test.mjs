@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { PerspectiveCamera, Vector3 } from '../../realtime/node_modules/three/build/three.module.js'
-import { createWalk, doors } from '../../realtime/src/explore/walk.ts'
+import { createWalk, doors, seatTarget, aisleZ } from '../../realtime/src/explore/walk.ts'
 import { createExplorer } from '../../realtime/src/explore/index.ts'
 import { load, centre, shrineRoute } from './load.mjs'
 
@@ -94,8 +94,8 @@ test('Upper torii to shrine and back, all 30 risers, guard rails and both turns'
 })
 
 test('Continuous walk from the front car to the shrine, return and round trip without teleport',()=>{
-  const w=walker(-.80,.97)
-  const footpath=[[-.8,2.25],[-12,2.25],[-12,9],[-.5,9],[-.5,10.12],[1.3,10.12]]
+  const w=walker(1.55,.97)
+  const footpath=[[1.55,2.25],[-12,2.25],[-12,9],[-.5,9],[-.5,10.12],[1.3,10.12]]
   for(let i=0;i<=552;i++) {
     const z=12.8+i*.1
     footpath.push([centre(z),z])
@@ -106,15 +106,15 @@ test('Continuous walk from the front car to the shrine, return and round trip wi
     w.go(x,z)
     w.check(x,z)
   }
-  w.go(-.8,-.90,1,1.18)
+  w.go(1.55,aisleZ,1,1.18)
   assert.ok(w.motion.boarded)
   for(let i=0;i<=1800;i++){
     const train=-74*(1-Math.cos(Math.PI*i/900))
     w.motion.move(1/30,0,0,train,0)
-    w.check(-.8+train,-.90)
+    w.check(1.55+train,aisleZ)
   }
-  w.go(-.8,.97,1,1.18)
-  w.check(-.8,.97)
+  w.go(1.55,.97,1,1.18)
+  w.check(1.55,.97)
   assert.equal(w.motion.boarded,false)
 })
 
@@ -147,31 +147,34 @@ test('Four moving doorways, cab barriers, seats and return after a 148 m trip',(
     w.go(x,-1,.94)
     assert.equal(w.motion.boarded,false)
     assert.ok(w.p.z>=.23)
-    w.go(x,-.9,1)
-    w.check(x,-.9)
+    w.go(x,aisleZ,1)
+    w.check(x,aisleZ)
     assert.equal(w.motion.boarded,true)
     w.go(x,1.2,0)
-    assert.ok(w.p.z<=-.36)
-    w.go(x,-.9)
+    assert.ok(w.p.z<=-.42)
+    w.go(x,aisleZ)
     const other=doors[doors.indexOf(x)^1]
-    w.go(other,-.9)
-    w.check(other,-.9)
-    // Press diagonally against the solid part of each bulkhead. Only a
-    // traveller aligned with the central opening can enter the next car.
-    w.go(other,-1.075)
-    for(let i=0;i<400;i++)w.motion.move(1/30,-.03,-.03,0,0)
-    assert.ok(w.p.x>=(x< -6 ? -11.60 : -5.60))
-    for(let i=0;i<400;i++)w.motion.move(1/30,.03,-.03,0,0)
-    assert.ok(w.p.x<=(x< -6 ? -6.45 : -.50))
-    w.go((other+x)/2,-.9)
-    w.go((other+x)/2,1,1)
-    assert.ok(w.p.z<=-.715)
-    w.go(other,-.9)
+    w.go(other,aisleZ)
+    w.check(other,aisleZ)
+    for(const side of [-1,1]){
+      w.go(other,aisleZ+side*3)
+      assert.ok(Math.abs(w.p.z-aisleZ)<=.921)
+      w.go(other,aisleZ)
+      const mid=(x+other)/2
+      w.go(mid,aisleZ)
+      w.go(mid,aisleZ+side*3,1)
+      assert.ok(Math.abs(w.p.z-aisleZ)<=.376)
+      w.go(mid,aisleZ)
+      w.go(other,aisleZ)
+    }
+    w.go(Math.sign(x)*13,aisleZ)
+    assert.ok(Math.abs(w.p.x)<=10.071 && Math.abs(w.p.x)>10)
+    w.go(other,aisleZ)
     for(let i=0;i<=600;i++) {
       const train=-74*(1-Math.cos(Math.PI*i/300))
       w.motion.move(1/30,0,0,train,0)
-      w.check(other+train,-.9)
-      assert.ok(w.p.y>2.45 && w.p.y<2.51)
+      w.check(other+train,aisleZ)
+      assert.ok(Math.abs(w.p.y-2.66)<.01)
     }
     w.go(other,1.0,1)
     w.check(other,1.0)
@@ -179,33 +182,51 @@ test('Four moving doorways, cab barriers, seats and return after a 148 m trip',(
   }
 })
 
-test('Narrow gangway in both directions, shoulder alignment and in-motion passage',()=>{
-  for(const hz of [10,30,120]) for(const direction of [-1,1]) for(const z of [-1.084,-.9,-.716]){
-    const entry=direction<0 ? -.80 : -11.30
-    const exit=direction<0 ? -11.30 : -.80
-    const next=direction<0 ? -5.16 : -6.94
+test('All 56 seats face into the aisle; no snaps through the gangway or from the step',()=>{
+  const points=new Set()
+  for(const side of [-1,1])for(const facing of [0,Math.PI]){
+    for(let i=0;i<14;i++){
+      const x=side*(2.18+(i+.5)*6.64/14)
+      const p=seatTarget(x,aisleZ,facing)
+      assert.ok(Math.abs(x-p.x)<.001)
+      assert.ok(Math.abs(Math.abs(p.z-aisleZ)-.905)<.001)
+      assert.ok((p.z-aisleZ)*Math.cos(p.yaw)>0)
+      points.add(p.x+','+p.z)
+    }
+  }
+  assert.equal(points.size,56)
+  for(const x of doors){
+    assert.ok(seatTarget(x,aisleZ,0))
+    assert.equal(seatTarget(x,-.25,0),undefined)
+  }
+  assert.equal(seatTarget(0,aisleZ,0),undefined)
+})
+
+test('Circular gangway in both directions, shoulder alignment and in-motion passage',()=>{
+  for(const hz of [10,30,120]) for(const direction of [-1,1]) for(const z of [aisleZ-.374,aisleZ,aisleZ+.374]){
+    const entry=-direction*9.45,exit=-entry,next=-direction*1.55
     const w=walker(entry,1.3)
     w.go(entry,z,1,1.18,hz)
     w.go(next,z,0,1.18,hz)
     w.check(next,z)
     let before=z
-    const count=Math.ceil(Math.abs(next+6.025)*hz/1.18)
+    const count=Math.ceil(Math.abs(next)*hz/1.18)
     for(let i=1;i<=count;i++){
       const train=-100*i/count
-      w.motion.move(1/hz,(-6.025-next)/count,0,train,0)
+      w.motion.move(1/hz,-next/count,0,train,0)
       const local=w.p.x-train
       assert.ok(Math.abs(w.p.z-before)<.82/hz+.001)
-      if(local>=-6.46 && local<=-5.59)assert.ok(Math.abs(w.p.z+.9)<=.1101)
+      if(Math.abs(local)<=.55)assert.ok(Math.abs(w.p.z-aisleZ)<=.3201)
       assert.ok(w.motion.boarded)
       before=w.p.z
     }
-    assert.ok(Math.abs(w.p.x+106.025)<.005)
-    assert.ok(Math.abs(w.p.y-2.44)<.004)
+    assert.ok(Math.abs(w.p.x+100)<.005)
+    assert.ok(Math.abs(w.p.y-2.66)<.004)
     for(let i=0;i<20;i++)w.motion.move(.1,0,.1,-100,0)
-    assert.ok(w.p.z<=-.789)
+    assert.ok(w.p.z<=aisleZ+.321)
     for(let i=0;i<20;i++)w.motion.move(.1,0,-.1,-100,0)
-    assert.ok(w.p.z>=-1.011)
-    w.go(exit-100,-.90,0,1.18,hz,-100)
+    assert.ok(w.p.z>=aisleZ-.321)
+    w.go(exit-100,aisleZ,0,1.18,hz,-100)
     assert.ok(Math.abs(w.p.x-exit+100)<.005)
     w.motion.move(.1,0,0,0,0)
     w.go(exit,1.3,1,1.18,hz)
@@ -216,25 +237,25 @@ test('Narrow gangway in both directions, shoulder alignment and in-motion passag
 
 test('Slightly oblique views can cross without passing through the lateral frame',()=>{
   for(const direction of [-1,1])for(const drift of [-.2,.2]){
-    const entry=direction<0?-5.16:-6.94
+    const entry=-direction*1.55
     const w=walker(entry,1.3)
-    w.go(entry,-.9,1)
-    for(let i=0;i<42;i++) {
+    w.go(entry,aisleZ,1)
+    for(let i=0;i<46;i++) {
       w.motion.move(1/20,direction*.05,drift*.05,0,0)
       assert.ok(w.motion.boarded)
-      if(Math.abs(w.p.x+6.025)<.435)assert.ok(Math.abs(w.p.z+.9)<=.1101)
+      if(Math.abs(w.p.x)<.55)assert.ok(Math.abs(w.p.z-aisleZ)<=.3201)
     }
-    assert.ok(direction*(w.p.x+6.025)>.65)
+    assert.ok(direction*w.p.x>.65)
   }
 })
 
 test('A door closing on the threshold safely nudges the traveller to the nearer side',()=>{
-  for (const z of [.03,-.16]) {
-    const w=walker(-.8,.8)
-    w.go(-.8,z,1)
+  for (const x of doors)for (const z of [.03,-.16]) {
+    const w=walker(x,.8)
+    w.go(x,z,1)
     for(let i=0;i<=30;i++) w.motion.move(1/30,0,0,0,1-i/30)
-    assert.equal(w.motion.boarded,z<-.11)
-    assert.ok(z<-.11 ? w.p.z<=-.36 : w.p.z>=.23)
+    assert.equal(w.motion.boarded,z<-.13)
+    assert.ok(z<-.13 ? w.p.z<=-.42 : w.p.z>=.23)
   }
 })
 
@@ -302,4 +323,27 @@ test('Pointer drag, keyboard, touch cancellation, flight and teardown',()=>{
   send(window,'keydown',{code:'KeyW'})
   tick()
   assert.ok(end.equals(camera.position))
+})
+
+test('Ride motion lags acceleration, settles, respects reduced motion and never moves the collision eye',async()=>{
+  const {createBodycam}=await import('../../realtime/src/explore/bodycam.ts')
+  const camera=new PerspectiveCamera()
+  camera.position.set(4,2.66,aisleZ)
+  const start=camera.position.clone(),rig=createBodycam(camera)
+  let peak=0,low=0,high=0
+  for(let i=0;i<=1800;i++){
+    const speed=i<1440?-12*Math.sin(Math.PI*i/1440)**2:0
+    rig.apply(1/60,0,false,false,true,speed)
+    const {railX,railY}=rig.pose
+    low=Math.min(low,railX);high=Math.max(high,railX)
+    peak=Math.max(peak,Math.hypot(railX,railY))
+    assert.ok(peak<.012)
+    assert.equal(rig.pose.contact,0)
+    rig.restore()
+    assert.ok(camera.position.equals(start))
+  }
+  assert.ok(low<-.005 && high>.005)
+  assert.ok(Math.hypot(rig.pose.railX,rig.pose.railY)<1e-6)
+  rig.apply(.1,.12,true,false,false,-8)
+  assert.equal(rig.pose.railY,0);assert.equal(rig.pose.railX,0)
 })

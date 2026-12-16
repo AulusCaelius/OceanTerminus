@@ -1,5 +1,5 @@
 // Render at exact rail times, independent of the speed of the machine or encoder.
-// Lossless canvas -> BT.709 H.264. Only the final muxed movie belongs in the gallery.
+// Default lossless canvas (web export uses high-quality JPEG) -> BT.709 H.264. Only the final muxed movie belongs in the gallery.
 import { openBrowser,root } from './browser.mjs'
 import { light,mix,runningTime } from './score.mjs'
 import { spawn,execFileSync } from 'node:child_process'
@@ -10,6 +10,7 @@ import { once } from 'node:events'
 import assert from 'node:assert/strict'
 
 const [name='tour-'+Date.now(),rate='60',size='1920']=process.argv.slice(2)
+const web=process.argv.includes('--web')
 const width=+size,height=width*9/16,fps=+rate,total=runningTime*fps
 assert(/^[a-zA-Z0-9_-]+$/.test(name)&&[24,30,60].includes(fps)&&[960,1280,1920,2560].includes(width))
 const dir=root+'/validation/film/'+name,tmp=root+'/validation/logs/render-'+name
@@ -30,9 +31,10 @@ try{
   const labels=film.map(([t,label],i)=>`[CHAPTER]\nTIMEBASE=1/1000\nSTART=${t*1000}\nEND=${(film[i+1]?.[0]??runningTime)*1000}\ntitle=${label}`)
   writeFileSync(dir+'/chapters.txt',';FFMETADATA1\ntitle=海边终着站 · Ocean Terminus\n'+labels.join('\n')+'\n')
   const trajectory=[]
-  const args=['-hide_banner','-loglevel','error','-nostdin','-f','image2pipe','-framerate',String(fps),'-vcodec','png','-i','pipe:0',
+  const args=['-hide_banner','-loglevel','error','-nostdin','-f','image2pipe','-framerate',String(fps),'-vcodec',web?'mjpeg':'png','-i','pipe:0',
     '-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd,format=yuv420p',
-    '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','5','-crf','16','-preset','fast',
+    '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','5','-crf',web?'20':'16','-preset',web?'veryfast':'fast',
+    ...(web?['-maxrate','5200k','-bufsize','7800k']:[]),
     '-force_key_frames',film.map(f=>f[0]).join(','),'-an',tmp+'/video.mp4']
   encoder=spawn('ffmpeg',args,{stdio:['pipe','ignore','inherit']})
   finished=once(encoder,'close')
@@ -44,16 +46,16 @@ try{
     if(encoder.exitCode!==null)throw Error('ffmpeg stopped early '+encoder.exitCode)
     const t=i/fps
     if(shot+1<film.length&&t>=film[shot+1][0])shot++
-    const {pose,frame,meta}=await page.evaluate(([t,h,shot,key])=>{
+    const {pose,frame,meta}=await page.evaluate(([t,h,shot,key,web])=>{
       const s=window.ocean.filmAt(t,h)
       const canvas=document.querySelector('#world canvas')
       const train=s.train
       if(shot!==s.shot||s.adaptive||s.settings.quality!=='high'||s.hour!==h) throw Error('Unexpected frame state')
-      const frame=canvas.toDataURL('image/png')
+      const frame=web?canvas.toDataURL('image/jpeg',.954):canvas.toDataURL('image/png')
       return {pose:[...s.eye,...s.quaternion,train.x,train.speed,train.door],
         frame:frame.slice(frame.indexOf(',')+1),
         meta:key?{t,hour:s.hour,scene:s.sceneName,train,settings:s.settings,glError:canvas.getContext('webgl2').getError()}:null}
-    },[t,light[shot],shot,t===film[shot][0]])
+    },[t,light[shot],shot,t===film[shot][0],web])
     if(meta) {
       assert.deepEqual(meta.settings.resolution,[width,height])
       assert.equal(meta.glError,0)

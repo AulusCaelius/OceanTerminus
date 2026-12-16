@@ -41,7 +41,7 @@ async function check(id,options,test){
     const unexpected=events.filter(e=>!record.expectedError?.includes(e.message))
     assert.deepEqual(unexpected,[])
     assert.deepEqual([...outbound],[])
-    for(const file of ['ocean.glb','occlusion.bin','hall.glb','harbour.glb']) assert.equal(record.resources['/assets/'+file],200,file)
+    for(const file of ['ocean.glb','occlusion.bin','hall.glb','harbour.glb','shiokaze.glb']) assert.equal(record.resources['/assets/'+file],200,file)
     record.passed=true
   }catch(error){
     process.exitCode=1;record.error=String(error.stack||error);console.error(record.error)
@@ -237,7 +237,7 @@ await check('public',{reducedMotion:'reduce'},async({page,go,button,snap,mark})=
   await button('motion').click()
   assert(!await page.locator('#hud.stopped').count())
   await button('next').click()
-  assert.equal(await page.locator('.place').innerText(),'绿色电车')
+  assert.equal(await page.locator('.place').innerText(),'汐風電鉄')
   mark('Ordinary page starts paused with reduced motion, QA interface absent')
 })
 await check('fallback',{},async({page,go,mark,snap,record})=>{
@@ -288,7 +288,7 @@ await check('fallback',{},async({page,go,mark,snap,record})=>{
     await route.fulfill({status:200,contentType:'application/octet-stream',body:raw})
   }
   await page.route('**/occlusion.bin',handler)
-  await fail('ao','',/模型与烘焙版本不一致/)
+  await fail('ao','index.html',/模型与烘焙版本不一致/)
   await page.unroute('**/occlusion.bin',handler)
   await page.locator('#load button').click()
   await page.waitForSelector('#load[hidden]',{state:'attached',timeout:18000})

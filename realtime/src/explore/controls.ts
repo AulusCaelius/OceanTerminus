@@ -1,6 +1,6 @@
 import { Euler, Vector3, type Object3D, type PerspectiveCamera } from 'three'
 import { buildGround } from './ground.ts'
-import { createWalk } from './walk.ts'
+import { aisleZ, createWalk, eyeHeight, seatTarget, trainFloor } from './walk.ts'
 
 const keys = new Set(['KeyW','KeyS','KeyA','KeyD','KeyQ','KeyE','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])
 const clampPitch = (pitch: number) => Math.min(1.526,Math.max(-1.526,pitch))
@@ -18,20 +18,17 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
   function seat(){
     if(!active||flying||!walk.boarded)return false
     const p=camera.position
-    resetInput()
     if(seated){
-      p.z=-.9
+      resetInput()
+      p.z=aisleZ
       seated=false
       return true
     }
-    // Six cushion centres in each longitudinal bench, in train-local metres.
-    const x=p.x-trainOrigin
-    const first=x < -6.025 ? -10.42 : -4.26
-    const target=first+Math.max(0,Math.min(5,Math.round((x-first)/.515)))*.515
-    if(Math.abs(target-x)>1.08||p.z>-.69)return false
-    const seaSide=Math.cos(yaw)>0
-    p.set(trainOrigin+target,2.48,seaSide?-1.41:-.39)
-    yaw=seaSide?Math.PI:0
+    const target=seatTarget(p.x-trainOrigin,p.z,yaw)
+    if(!target)return false
+    resetInput()
+    p.set(trainOrigin+target.x,trainFloor+eyeHeight,target.z)
+    yaw=target.yaw
     pitch=-.06
     seated=true
     crouched=false
@@ -192,6 +189,13 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
 
   return {
     enter,leave,teleport,update,dispose:leave,seat,
+    startRide(x:number) {
+      walk.startRide(x)
+      trainOrigin=x
+      yaw=Math.PI
+      seat()
+      yaw=-1.13 // Look diagonally down the carriage with the sea on the left.
+    },
     crouch(){if(!seated)crouched=!crouched},
     get seated(){return seated},get crouched(){return crouched},
     addBox:ground.addBox,addStep:ground.addStep,height:ground.height,stand:ground.stand,

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { Matrix4, Triangle, Vector3 } from '../../realtime/node_modules/three/build/three.module.js'
-import { createWalk, doors } from '../../realtime/src/explore/walk.ts'
+import { createWalk, doors } from './v4-walk.ts'
 import { createRail, service } from '../../realtime/src/world/rail.ts'
 import { load, centre, shrineRoute } from './load.mjs'
 import { prepareCarriage } from './carriage.mjs'
@@ -55,7 +55,7 @@ function replay(path) {
   assert.ok(maxGap<.4 && maxStride<.6)
 }
 
-test('Eye clearance against rendered triangles, open doors and glass',()=>{
+test('Archived V4 eye clearance against source triangles, open doors and glass',()=>{
   if(process.env.OCEAN_REPLAY) replay(process.env.OCEAN_REPLAY)
   trace('wings',[[2.4,2.25],[-12,2.25],[-12,9],[-.5,9],[-.5,10.12],[1.3,10.12],[12.8,10.12],[12.8,2.25],[2.4,2.25]])
   trace('jetty',[[12.8,9.7],[17.4,9.7],[17.4,12.55],[28.8,12.55],[28.8,4.4]])

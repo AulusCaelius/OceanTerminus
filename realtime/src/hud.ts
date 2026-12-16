@@ -246,7 +246,8 @@ export function createHud(canvas:HTMLCanvasElement,controls:Controls,hidden:bool
       copy(find('.place'),name)
       copy(find('.eyebrow'),pad(s.index+1)+'  /  08')
       sights.querySelectorAll('button[data-view]').forEach((e,i)=>e.setAttribute('aria-current',String(i===s.index)))
-      if(s.mode==='walk')notify(media.matches?'左侧移动 · 右侧环顾':document.pointerLockElement===canvas?'WASD 移动 · Esc 释放鼠标 · X 下蹲 · F 入座':'WASD 移动 · 点击锁定鼠标 · X 下蹲 · F 入座',4200)
+      if(s.mode==='walk'&&s.seated)notify(media.matches?'拖动画面环顾 · 在设置里选择起身':'点击画面环顾 · F 起身 · M 开启声音',4200)
+      else if(s.mode==='walk')notify(media.matches?'左侧移动 · 右侧环顾':document.pointerLockElement===canvas?'WASD 移动 · Esc 释放鼠标 · X 下蹲 · F 入座':'WASD 移动 · 点击锁定鼠标 · X 下蹲 · F 入座',4200)
       if(s.mode==='fly')notify('WASD 飞行 · Q 降低 · E 升高 · V 落地')
       reveal()
     }

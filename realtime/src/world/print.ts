@@ -7,7 +7,7 @@ import { paper, ink, navy, red, gold, cream, green, seaside, type Ink } from './
 export function timetable({rect,text,path,circle}:Ink,holiday=false) {
   const band=holiday?red:green
   rect(0,0,400,600,'#f5efd9');rect(0,0,400,70,band)
-  text('海の終着駅　発車時刻表',200,27,27,cream)
+  text('海辺終着駅　発車時刻表',200,27,27,cream)
   text('OCEAN TERMINUS    /    DEPARTURES',200,53,14,cream)
   text(holiday?'土曜・休日　　海岸線 上り':'平 日　　　海岸線 上り',195,100,22,band)
   rect(18,123,362,405,band)
@@ -18,7 +18,7 @@ export function timetable({rect,text,path,circle}:Ink,holiday=false) {
     text(j%3===0?'03    19    35    51    58':holiday?'08    23    38    53':'05    20    35    50',222,y+14,19,navy,278,500)
   }
   path(band,[35,555,365,555],4)
-  ;['海の終着駅','汐見浜','帆波町','潮ヶ丘','北鎌倉'].forEach((v,i)=>{
+  ;['海辺終着駅','汐見浜','帆波町','潮ヶ丘','北鎌倉'].forEach((v,i)=>{
     circle(42+i*79,555,9,band);circle(42+i*79,555,5,cream)
     text(v,42+i*79,578,14,navy)
   })
@@ -55,8 +55,8 @@ function stationClock(scene:Scene) {
         ctx.restore()
         if(i%5===0)text(String(i/5||12),Math.sin(a)*185,-Math.cos(a)*185,41,navy,72,600,'Georgia')
       }
-      text('海 岸 電 鉄',0,-102,17,navy)
-      text('O C E A N',0,125,13,navy)
+      text('汐 風 電 鉄',0,-102,17,navy)
+      text('SHIOKAZE',0,125,13,navy)
       const hand=(angle:number,length:number,width:number,color:string)=>{
         ctx.save();ctx.rotate(angle)
         ctx.fillStyle=color;ctx.fillRect(-width/2,-length,width,length+37);ctx.restore()
@@ -98,7 +98,7 @@ export function printStation(scene:Scene) {
       text(['現在地','商店街','鳥居','神社','漁港'][i],tx,y,19,navy)
     }
     rect(0,0,400,65,navy);text('島 内 散 策 マ ッ プ',200,32,32,cream)
-    rect(0,530,400,70,cream); text('海の終着駅  →  仲見世通り  →  神社',200,561,19,navy)
+    rect(0,530,400,70,cream); text('海辺終着駅  →  仲見世通り  →  神社',200,561,19,navy)
   })(-9.81,1.7,3.985,.59,.91)
   draw(512,896,p=>seaside(p,'潮 風 サ イ ダ ー','Shio Soda'))(-5.079,1.56,4.23,.57,1.23,Math.PI/2)
 
@@ -148,7 +148,7 @@ export function printStation(scene:Scene) {
     text('BOARD HERE',166,417,133,cream,225)
     path(cream,[335,91,295,298,322,298,322,481,347,481,347,298,373,298])
   })
-  ;[-11.3,-6.94,-5.16,-.8].forEach(x=>marker(x,.604,.78,.48,.158,0,-Math.PI/2))
+  ;[-9.45,-1.55,1.55,9.45].forEach(x=>marker(x,.604,.78,.48,.158,0,-Math.PI/2))
   const atlas=install(scene,'Station • timetables and posters')
   return {
     update(hour:number,day:number) {
@@ -184,5 +184,5 @@ export function blossomExpress({rect,text,circle,path}:Ink) {
   text('桜 と 海 の 春',220,64,45,navy,323)
   text('SPRING BY THE SEA',200,500,29,navy,344,700,'Georgia')
   rect(34,528,332,2,red)
-  text('海 岸 電 鉄  ・  春 の 一 日 乗 車 券',200,555,16,green,340)
+  text('汐 風 電 鉄  ・  春 の 一 日 乗 車 券',200,555,16,green,340)
 }

@@ -122,10 +122,10 @@ export function buildSoundscape(ctx:BaseAudioContext, now:()=>number = () => ctx
     const x=camera.position.x,z=camera.position.z,y=camera.position.y
     const v=Math.abs(speed)
     const norm=clamp(v/12)
-    const dx=Math.min(trainX+.7,Math.max(trainX-12.8,x))-x
-    const dz=-.9-z
+    const dx=Math.min(trainX+11.8,Math.max(trainX-11.8,x))-x
+    const dz=-1.34-z
     const d=Math.hypot(dx,y-1.8,dz)
-    const aboard=dx===0 && z<-.17 && z>-1.72 && y>1 && y<2.9
+    const aboard=dx===0 && z<-.13 && z>-2.55 && y>1 && y<3.3
     if(step>0)footfall(t,step,aboard)
     const q=camera.quaternion
     // Right vector from the live view, avoiding stale matrixWorld on a camera switch.
@@ -133,7 +133,7 @@ export function buildSoundscape(ctx:BaseAudioContext, now:()=>number = () => ctx
     const trainGain=(aboard ? .85 : 1)/(1+(d/10)**1.55)
     const trainPan=(dx*rightX+dz*rightZ)/Math.max(1,d)
     const coastDistance=Math.min(Math.abs(z),Math.max(0,82-Math.hypot(x+20,(z-65)*1.38)))
-    const shore=(aboard ? .32 : 1)*(.15+.85/(1+(coastDistance/11)**1.9))
+    const shore=(aboard ? .23+.5*door : 1)*(.15+.85/(1+(coastDistance/11)**1.9))
     const target=(param:AudioParam,value:number,tc=.09) => param.setTargetAtTime(value,t,tc)
     const deltaX=trainX-oldX
     const continuous=Number.isFinite(oldX) && Math.abs(deltaX)<Math.max(2,dt*v*2) && Math.abs(door-oldDoor)<.7
@@ -173,7 +173,7 @@ export function buildSoundscape(ctx:BaseAudioContext, now:()=>number = () => ctx
     target(railLevel.gain,trainGain,.055)
     target(roll.freq,157+365*norm)
     target(roll.level,.005+.135*Math.sqrt(norm))
-    target(air.level,hiss+((door>.015 && door<.985) ? .046 : 0)+.009*norm,.04)
+    target(air.level,hiss+((door>.015 && door<.985) ? .046 : 0)+.009*norm+(aboard?.018:0),.04)
     target(motor.freq,55+9.3*v,.055)
     target(motor.level,.005+.041*norm)
     target(overtone.freq,110.2+18.6*v,.055)

@@ -4,7 +4,8 @@ const timecode=seconds=>pad(Math.floor(seconds/60))+':'+pad(seconds%60)
 const periods={dawn:['清晨',6.25],day:['午后',15],evening:['夕照',17.45],night:['夜晚',20.5]}
 const captions={
   platform:'沿着水面望向木造站房。两节绿皮电车停在樱树下，远处的白帆正从车尾经过。',
-  train:'车头的奶油色窗框勾出海天倒影。沿车身走到站台一侧，绿线处便是上车口。',
+  train:'汐風電鉄的 307 和 357 号车停在站台边。车头蓝牌指向海辺終着駅，沿站台的绿色标记可以上车。',
+  salon:'坐在深绿色长椅上，隔着吊环看海。点「坐进车厢」随车往返，按 F 起身，沿木地板穿过两节车厢。',
   entrance:'穿过木门，候车厅里有售票窗、雨伞架与长椅。两侧检票口通往山脚的广场。',
   end:'沿轨道走到红白车挡，浅海在脚下渐渐变蓝。右手是港口，远处的风帆沿海面移动。',
   sakura:'在站台东侧的树荫里回看电车。枝头的花瓣随风掠过电线，散落在长椅和路边。',
@@ -78,7 +79,7 @@ async function start(){
     if(e.key==='Escape'&&expanded)enlarge(false)
     if(e.target===range)return
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
-    if(/^[1-8]$/.test(e.key))show(+e.key-1,sky,split)
+    if(/^[1-9]$/.test(e.key))show(+e.key-1,sky,split)
   })
 
   $('#spec').textContent='01:17　·　'+width+' × '+height+'　·　'+fps+' fps'
@@ -116,13 +117,15 @@ async function start(){
     video.pause()
     index=Math.max(0,scenes.findIndex(s=>s.id===key))
     sky=Object.hasOwn(periods,value)?value:'day'
-    split=value==='compare'
     const {id,name,jp}=scenes[index]
+    const cabin=id==='salon'
+    split=!cabin&&value==='compare'
+    compare.hidden=cabin
     const [label,hour]=periods[sky]
-    const current='media/'+id+'-'+sky+'.png'
+    const current='media/'+id+'-'+sky+'.webp'
     $('#album').href='#'+id+'/'+(split?'compare':sky)
-    $('#live').firstChild.textContent='第一人称'
-    $('#live').href='../?bodycam&view='+id+'&hour='+hour
+    $('#live').firstChild.textContent=cabin?'坐进车厢':'第一人称'
+    $('#live').href=cabin?'../?ride&hour='+hour:'../?bodycam&view='+id+'&hour='+hour
     $('#number').textContent=pad(index+1)
     $('#name').textContent=name
     $('#kana').textContent=jp
@@ -132,15 +135,15 @@ async function start(){
     const full=$('#full')
     full.src=current;full.alt=alt
     download.href=current
-    download.download='OceanTerminus-'+id+'-'+sky+'.png'
-    download.setAttribute('aria-label','下载'+alt+' PNG 原图')
+    download.download='OceanTerminus-'+id+'-'+sky+'.webp'
+    download.setAttribute('aria-label','下载'+alt+' WebP 原图')
     if(split)$('#before').src='media/'+id+'-base.png'
     $('#divider').hidden=!split
     compare.setAttribute('aria-pressed',String(split))
-    compare.querySelector('span').textContent=split?'退出对比':'午后同机位对比'
+    compare.querySelector('span').textContent=split?'退出对比':'对比旧版'
     times.forEach(b=>b.setAttribute('aria-pressed',String(sky===b.dataset.sky)))
     thumbs.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)))
-    $('#caption').textContent=split?'左右拖动分界线。左侧为未加实时效果的 v4 基础模型，车门关闭。右侧是同一机位的午后实景，列车停靠并开门。':captions[id]
+    $('#caption').textContent=split?'左右拖动分界线。左侧为早期 v4 基础模型，右侧是新版的午后实景。列车尺寸和部分取景已调整。':captions[id]
   }
   window.addEventListener('hashchange',draw)
   draw()
