@@ -102,8 +102,8 @@ def commit():
             mat.use_nodes=True
             tree=mat.node_tree
             shader=next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED')
-            shader.inputs['Roughness'].default_value=.29 if kind in ('glass','metal') else .56
-            shader.inputs['Metallic'].default_value=.55 if kind=='metal' else 0
+            shader.inputs['Roughness'].default_value={'chrome':.16,'alloy':.38,'glass':.1,'metal':.33,'cloth':.92}.get(kind,.56)
+            shader.inputs['Metallic'].default_value={'chrome':.88,'alloy':.62,'metal':.55}.get(kind,0)
             paint=tree.nodes.new('ShaderNodeVertexColor')
             paint.layer_name='Paint'
             tree.links.new(paint.outputs[0],shader.inputs['Base Color'])

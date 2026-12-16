@@ -4,8 +4,8 @@ from common import box, rod, mesh
 
 Z = -1.34
 TRIM = 'detail'
-ALLOY = (0xb4bdc1, 'metal')
-CHROME = (0xe2e6e5, 'metal')
+ALLOY = (0xb4bdc1, 'alloy')
+CHROME = (0xe2e6e5, 'chrome')
 STEEL = (0x72777a, 'metal')
 BLACK = (0x353432, 'dark')
 IVORY = (0xf1e3c4, 'white')
@@ -36,14 +36,25 @@ def deck(s):
                 box((s*at, 1.111, Z+d*1.14+u), (1.09, .002, .005), STEEL, group=TRIM)
     for at, length in ((.99, .72), (3.66, 1.04), (7.19, 1.04), (9.95, .78)):
         x = s*at
+        # Independent timber inserts with a recessed border and pull rings.
+        box((x,1.1006,Z),(length+.031,.001,.87),BLACK,group=TRIM)
+        for i in range(8):
+            box((x,1.1016,Z+(i-3.5)*.102),(length-.028,.001,.1),(grains[(i+3)%7],'wood'),group=TRIM)
         for d in (-1, 1):
+            for side in (-1,1):
+                px=x+d*(length*.5-.042)
+                pz=Z+side*.378
+                rod((px,1.102,pz),(px,1.105,pz),.008,STEEL,TRIM,8)
+                box((px,1.105,pz),(.011,.001,.002),BLACK,group=TRIM)
             box((x+d*length*.5, 1.101, Z), (.021, .005, .86), ALLOY)
             box((x, 1.101, Z+d*.42), (length, .005, .021), ALLOY)
             # Flush pull, dark recess with a small steel tongue.
             z = Z+d*.296
             box((x, 1.102, z), (.10, .005, .04), STEEL, group=TRIM)
             box((x, 1.105, z), (.078, .002, .026), BLACK, group=TRIM)
-            box((x, 1.108, z), (.061, .004, .009), CHROME, group=TRIM)
+            for side in (-1,1):
+                box((x+.03*side,1.108,z),(.006,.005,.019),CHROME,group=TRIM)
+            box((x, 1.109, z+.008), (.061, .005, .006), CHROME, group=TRIM)
         box((x, 1.102, Z), (length, .006, .02), ALLOY)
     for at in (2.32, 8.95):
         rod((at*s, 1.094, Z), (at*s, 1.103, Z), .086, STEEL, segments=24)
@@ -80,6 +91,11 @@ def bench(s, d):
     part(1.465, .662, (6.54, .004, .003), PIPING, group=TRIM)
     box((x, 1.729, Z+d*1.092), (6.628, .47, .128), FABRIC, .048, rot=(d*.095, 0, 0))
     part(1.535, 1.003, (6.55, .011, .018), PIPING, .004, TRIM)
+    for i in range(1,14):
+        if i%3==0 or i==7:
+            part_x=s*(2.18+6.64*i/14)
+            box((part_x,1.54,Z+d*.891),(.005,.002,.345),PIPING,group=TRIM)
+            box((part_x,1.73,Z+d*1.028),(.005,.354,.003),PIPING,group=TRIM,rot=(d*.095,0,0))
     for a in (2.157, 8.843):
         handrail(s*a, d)
 
@@ -150,6 +166,24 @@ def ceiling(s):
                 box((t*s+side*1.077, 3.219, z), (.024, .064, .095), ALLOY, group=TRIM)
         for t in (1.55, 9.45):
             box((s*t, 3.158, Z+d*1.142), (1.014, .132, .03), ALLOY)
+            # Door jambs, fixed grips and rubber seals, outside the sliding leaf path.
+            for side in (-1,1):
+                px=s*(t+side*.574)
+                box((px,2.09,Z+d*1.157),(.027,1.96,.034),ALLOY)
+                box((px+side*s*.018,2.09,Z+d*1.152),(.008,1.96,.019),BLACK)
+                if (t<2 and side<0) or (t>2 and side>0):
+                    xh=px+side*s*.044
+                    rod((xh,1.82,Z+d*1.073),(xh,2.58,Z+d*1.073),.015,CHROME)
+                    for h in (1.82,2.58):
+                        rod((xh,h,Z+d*1.073),(xh,h,Z+d*1.176),.018,CHROME)
+            if d==1:
+                box((s*t,3.067,Z+d*1.145),(.171,.028,.033),(0xff6929,'warning'))
+        # Emergency call unit on the inner vestibule wall.
+        for h,w,col in [(1.71,.138,ALLOY),(1.79,.11,BLACK)]:
+            box((s*.67,h,Z+d*1.134),(w,.245 if h<1.77 else .051,.045 if h<1.77 else .051),col)
+        rod((s*.67,1.667,Z+d*1.112),(s*.67,1.667,Z+d*1.096),.034,(0xc73b25,'red'),TRIM)
+        for j in range(4):
+            box((s*.67,1.772+.011*j,Z+d*1.106),(.089,.004,.006),STEEL,group=TRIM)
     for t in (1.02, 3.56, 5.93, 8.11, 10.07):
         x = t*s
         box((x, 3.254, Z), (.017, .02, 1.602), LINER, group=TRIM)
@@ -211,7 +245,12 @@ def cabin_end(s):
             for d in (-1,1):
                 for x, r, c in ((11.098,.081,BLACK),(11.091,.073,ALLOY),(11.086,.067,IVORY)):
                     rod(at(x+.01,1.92,d*.092),at(x,1.92,d*.092),r,c,segments=20)
-                rod(at(11.08,1.92,d*.092),at(11.08,1.96,d*.092+.032),.004,BLACK)
+                rod(at(11.071,1.92,d*.092),at(11.086,1.92,d*.092),.008,BLACK)
+            for d in (-1,1):
+                for i in range(4):
+                    part(11.072,1.853,d*(.048+i*.039),(.016,.016,.024),(0x83db94 if i<2 else 0xf9bd4d,'lamp'),group=TRIM)
+                    part(11.17,1.88,d*(.234+i*.047),(.057,.036,.031),BLACK,group=TRIM)
+                    part(11.17,1.905,d*(.234+i*.047),(.036,.017,.024),0xc95436 if i==0 else 0xc5c8af,group=TRIM)
     rod(at(10.77,1.108,0),at(10.77,1.658,0),.059,STEEL)
     part(10.77,1.643,0,(.395,.107,.39),BLACK,.036)
     part(10.566,1.841,0,(.078,.448,.373),BLACK,.03)

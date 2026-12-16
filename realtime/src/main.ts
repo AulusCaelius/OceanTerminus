@@ -89,7 +89,7 @@ async function start() {
   const visibility=new WeakMap<Mesh,Uint8Array>()
   const baked=!(qa&&params.get('ao')==='0')
   // Byte totals from the published assets cover servers without Content-Length.
-  const sizes:Record<string,number>={'ocean.glb':15085124,'hall.glb':1340836,'harbour.glb':2005252,'shiokaze.glb':1663400}
+  const sizes:Record<string,number>={'ocean.glb':15085124,'hall.glb':1340836,'harbour.glb':2005252,'shiokaze.glb':1766104}
   if(baked)sizes['occlusion.bin']=886067
   const received:Record<string,number>={}
   const complete=new Set<string>()
@@ -281,7 +281,7 @@ async function start() {
     birds(elapsed,air.daylight)
     prints.update(hour,air.daylight)
     station.update(hour)
-    cabins.update(air.daylight,run,dt,camera.position,elapsed,reduced.matches)
+    cabins.update(air.daylight,run,dt,camera.position,elapsed,reduced.matches,hour)
     if(Math.abs(run.speed)>.1&&Math.abs(camera.position.x-run.x)<19)air.markShadowsDirty()
     town.update(elapsed,air.daylight)
     spring.update(elapsed,air.daylight,camera.position,quality)

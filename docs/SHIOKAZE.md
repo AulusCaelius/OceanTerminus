@@ -35,3 +35,11 @@ node realtime/qa/render.mjs film-1 30 1920 --web
 - Three.js 在运行时装配踏板、方向牌、车号、线路图与原创广告，模拟玻璃、座椅、木纹、灯光、吊环和门轮运动。单独打开 Blender 文件时看不到浏览器绘制的文字和这些动态效果。
 - 原有 ocean.glb 保持与遮蔽数据匹配。装配时跳过旧车，单独载入新车。v4-walk.ts 只用于旧模型回归测试。新车通行、车门和座位检查直接读取 shiokaze.glb。
 - 汐風電鉄为本项目的虚构铁道，尺寸按游戏内空间与参考照片拟定。广告和标记由代码绘制，未嵌入第三方摄影作品。
+
+## 客室近景版本 s04
+
+`tools/train/cabin.py` 生成门柱、扶手、紧急通话器外壳、通风格栅、检修盖板和驾驶台。金属以 chrome、alloy、metal 分组。可用上面的重建命令，选择尚未使用的版本号。若压缩体积变化，请同步更新 `realtime/src/main.ts` 的下载字节数。
+
+`realtime/src/world/cabinFinish.ts` 在车厢坐标中近似灯带和对侧窗框倒影，按光照减弱白天反射。座椅织纹按屏幕导数淡出。`shiokazePrint.ts` 绘制 8 面广告、车内时钟、告示、车门贴和仪表。指针根据场景时刻、车速更新，压力表为装饰模拟。通话按钮与驾驶台无操作功能。开启减少动态后关闭灯闪烁和吊环运动。
+
+在本地服务运行时执行 `node realtime/qa/cabin.mjs cabin-review-1`，输出 8 张固定角度的近景。`node realtime/qa/seat.mjs seat-review-1` 可检查两节车的入座及车内直达。
