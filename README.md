@@ -19,6 +19,21 @@ Walk through a seaside town, ride a green train over the water and follow the st
 | [tools/blender](tools/blender) | GLB 导出、Meshopt 压缩、几何检查和 C++ 遮蔽烘焙 |
 | [realtime/qa](realtime/qa) · [tools/explore](tools/explore) | 浏览器测试、巡游视频渲染与路线回放 |
 
+### 源码构成 · Source breakdown
+
+按 Git 索引中的源码字节数统计，包含测试与制作工具，排除自动生成的住宅表、模型及数据。内嵌 GLSL 计入所在的 TypeScript 文件。运行 `python3 tools/languages.py` 可复算，结果可能与 GitHub 侧栏不同。
+
+| Language | Files | Bytes | Share |
+|---|---:|---:|---:|
+| TypeScript | 46 | 285,119 | 44.6% |
+| JavaScript | 45 | 216,376 | 33.8% |
+| Python | 17 | 104,347 | 16.3% |
+| C++ | 1 | 11,692 | 1.8% |
+| CSS | 1 | 8,135 | 1.3% |
+| GLSL | 1 | 6,035 | 0.9% |
+| Shell | 6 | 5,084 | 0.8% |
+| HTML | 2 | 3,038 | 0.5% |
+
 ## 操作 · Controls
 
 | 按键 | 操作 |
