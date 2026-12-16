@@ -1,6 +1,7 @@
 import { MathUtils, Mesh, type Object3D, type Scene } from 'three'
 import { trailMarkers } from './trail'
 import { stalls } from './stalls'
+import { balconyFoliage, homeFittings, shopFittings } from './streetHardware'
 import { cases } from './display'
 import { houses } from './houses'
 import { joinery, origin } from './kit'
@@ -48,6 +49,7 @@ export function dressTown(scene:Scene,model:Object3D,explorer:Visitor) {
     const p=origin(x,y,sz,yaw), face=yaw+pi,D=d*.5
     const box=(u:number,v:number,depth:number,W:number,H:number,L:number,col:number)=>trim.box(p(u,v,D+depth),W,H,L,yaw,col)
     goods.installShop(i,p,D,w,yaw)
+    shopFittings(trim,p,yaw,w,D,i,tall)
     // Shop door windows, real transoms and timber grids stand proud of the painted displays.
     print.display[cases[i]](...p(0,1.151,D+.066),.799*w,1.91,face)
     for(let k=-4;k<=4;k++){
@@ -101,6 +103,14 @@ export function dressTown(scene:Scene,model:Object3D,explorer:Visitor) {
     trim.box(p(-.29,.68,.412),.29,.21,.046,yaw,dark)
     trim.box(p(-.29,.74,.44),.20,.046,.016,yaw,0x7fbdd1)
     trim.box(p(-.31,.63,.44),.16,.023,.015,yaw,0xd1cec2)
+    // Small change return, bill slot, grip lip and compressor grille.
+    trim.box(p(-.035,.694,.401),.16,.199,.033,yaw,0x586363)
+    trim.rod(p(-.046,.738,.419),p(-.046,.738,.438),.038,0xbac5bb)
+    trim.box(p(-.046,.74,.439),.047,.009,.007,yaw,0x35353b)
+    trim.box(p(-.032,.642,.425),.094,.022,.018,yaw,0xd36b3b)
+    trim.box(p(0,.33,.402),.668,.19,.015,yaw,0x232f37)
+    trim.box(p(0,.416,.414),.675,.023,.047,yaw,0x979ea3)
+    for(let j=0;j<4;j++)trim.box(p(0,.117+.018*j,.361),.656,.009,.013,yaw,dark)
     print.adverts[i+1](...p(.21,.657,.402),.295,.389,yaw+pi)
     for(const f of [-1,1])print.adverts[(i+1)%4](...p(f*.526,1.04,0),.605,.98,yaw+f*half)
   }
@@ -137,11 +147,13 @@ export function dressTown(scene:Scene,model:Object3D,explorer:Visitor) {
       }
     }
   }
+  const clump=balconyFoliage()
   for(const [x,z,w,d,floors,angle] of houses) {
     const a=angle*pi/180,ground=base(x,z,w,d,a)
     if(!Number.isFinite(ground))continue
     const p=origin(x,ground,z,a),D=d*.5
     homes++
+    homeFittings(trim,clump,p,a,w,D,floors,homes)
     const cedar=[timber,dark,0x704c34,0x835d42][homes%4]
     const box=(u:number,v:number,depth:number,W:number,H:number,L:number,col:number)=>trim.box(p(u,v,D+depth),W,H,L,a,col)
     for(const f of [-1,1]){
@@ -177,6 +189,7 @@ export function dressTown(scene:Scene,model:Object3D,explorer:Visitor) {
     }
     if(x===14.5)print.paint(...p(-2.71,1.64,D+.077),.626,.43,a+pi)
   }
+  clump.dispose()
   trailMarkers(print.draw,trim,explorer)
   const lanterns=goods.build(scene)
   const cedar=trim.build(scene,'Machiya • sashes, eaves, shop boards and lanterns')

@@ -1,8 +1,12 @@
-# 海边终着站 · Ocean Terminus
+# 海边终着站 · Ocean Terminus 2.0
 
 **[▶ 沿线影集 · Gallery](https://auluscaelius.github.io/OceanTerminus/)**　·　[第一人称步行](https://auluscaelius.github.io/OceanTerminus/?bodycam)　·　[进入 3D 场景](https://auluscaelius.github.io/OceanTerminus/index.html)　·　[夕照商店街](https://auluscaelius.github.io/OceanTerminus/?view=street&hour=17.45)　·　[夜间巡游](https://auluscaelius.github.io/OceanTerminus/?film&hour=20.5)
 
-![Station platform](preview/platform.jpg)
+![汐風電鉄停靠海边终着站](preview/platform.jpg)
+
+[夕照站台漫步](https://auluscaelius.github.io/OceanTerminus/?bodycam&hour=17.45)　·　[77 秒沿线短片](https://auluscaelius.github.io/OceanTerminus/gallery/#film)　·　[2.0 版本说明与性能](docs/OCEAN_2.md)
+
+2.0 加入海雾、低角度斜光和随风变化的波面。走到站台边，等车门打开，按 F 坐下。按 T 切到夜晚，可以看到车内的光落在候车标记上。
 
 Walk through a seaside town, ride a green train over the water and follow the steps to a hilltop shrine. Built with Three.js, TypeScript, GLSL and WebGL 2.
 
@@ -31,14 +35,16 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 | Language | Files | Bytes | Share |
 |---|---:|---:|---:|
-| TypeScript | 52 | 318,825 | 41.4% |
-| JavaScript | 55 | 261,966 | 34.0% |
-| Python | 21 | 135,206 | 17.6% |
-| CSS | 3 | 20,690 | 2.7% |
-| C++ | 1 | 11,692 | 1.5% |
+| TypeScript | 55 | 347,804 | 43.1% |
+| JavaScript | 56 | 264,051 | 32.7% |
+| Python | 21 | 137,809 | 17.1% |
+| CSS | 3 | 20,690 | 2.6% |
+| C++ | 1 | 11,692 | 1.4% |
 | HTML | 4 | 10,090 | 1.3% |
-| GLSL | 1 | 6,035 | 0.8% |
-| Shell | 6 | 5,084 | 0.7% |
+| GLSL | 1 | 9,686 | 1.2% |
+| Shell | 6 | 5,084 | 0.6% |
+
+![站台夕照](preview/walk.jpg)
 
 ## 操作 · Controls
 

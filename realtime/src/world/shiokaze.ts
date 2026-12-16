@@ -1,5 +1,5 @@
 import {finish} from './cabinFinish'
-import {DoubleSide,Group,MathUtils,Mesh,MeshStandardMaterial,type Vector3} from 'three'
+import {DoubleSide,Group,MathUtils,Mesh,MeshStandardMaterial,type Texture,type Vector3} from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import {railwayPrint} from './shiokazePrint'
@@ -12,7 +12,7 @@ export async function loadTrain(progress:(e:ProgressEvent)=>void){
     .loadAsync(import.meta.env.BASE_URL+'assets/shiokaze.glb',progress)
   return gltf.scene
 }
-export function fitShiokaze(root:Group,model:Group){
+export function fitShiokaze(root:Group,model:Group,grain:Texture){
   const atlas=railwayPrint(root)
   const steps=joinery()
   for(const x of doors){
@@ -49,7 +49,7 @@ export function fitShiokaze(root:Group,model:Group){
       mat.forceSinglePass=true
       mat.customProgramCacheKey=()=>key
       mat.onBeforeCompile=s=>{
-        Object.assign(s.uniforms,{night,swing,phase,flash})
+        Object.assign(s.uniforms,{night,swing,phase,flash,grain:{value:grain}})
         s.vertexShader='varying vec3 localP;uniform float swing, phase;\n'+s.vertexShader.replace('#include <begin_vertex>',`
           #include <begin_vertex>
           localP=position;
@@ -58,7 +58,7 @@ export function fitShiokaze(root:Group,model:Group){
           vec2 p=position.xy-vec2(0.,3.004);
           transformed.xy+=vec2(-p.y*sin(tilt),p.y*(cos(tilt)-1.));`:''}
         `)
-        s.fragmentShader='varying vec3 localP;uniform float night,flash;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`
+        s.fragmentShader='varying vec3 localP;uniform float night,flash;uniform sampler2D grain;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`
           #include <emissivemap_fragment>
           ${finish(kind)}
         `)

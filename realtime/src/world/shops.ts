@@ -54,7 +54,7 @@ export function market() {
   }))
   const adverts=['潮風の旅','春のお茶','汐見の夕べ','島さんぽ'].map((name,i)=>
     main.draw(256,384,p=>seaside(p,name,['By the Sea','Green Tea','Afterglow','Island Walk'][i],i%2===0)))
-  const machines=[navy,red].map((col,i)=>main.draw(512,384,({g,rect,text,circle})=>{
+  const machines=[navy,red].map((col,i)=>main.draw(512,384,({g,rect,text})=>{
     g.scale(1,1.5)
     rect(0,0,400,400,'#cee4e9')
     rect(0,0,400,45,col)
@@ -65,8 +65,12 @@ export function market() {
         const x=21+47*k,color=[navy,'#cf4141','#ee913c',green,'#2685ac'][(j*2+k)%5]
         rect(x,y-84,27,64,color);rect(x-2,y-87,31,5,'#efeff3')
         rect(x+3,y-81,3,60,'#fff6');rect(x,y-69,27,24,cream)
+        rect(x-2,y-23,31,4,'#829da4')
+        rect(x-6,y-18,39,10,'#fbf7e7')
+        text('¥'+(120+10*((j+k)%5)),x+13,y-13,9,navy,35)
         text(['潮','豆','橙','茶','水'][(j*2+k)%5],x+13,y-58,20,color)
-        circle(x+13,y-6,7,j===2?red:'#206aaf')
+        rect(x+3,y-7,21,9,j===2?red:'#206aaf')
+        rect(x+5,y-6,17,2,'#ffffff99')
       }
       rect(2,y+6,396,8,'#3d546d')
     }
@@ -124,6 +128,17 @@ export function curtains(){
         circle(x,56,29,cream);circle(x,56,26,col);circle(x,52,13,cream)
         path(cream,[x-20,66,x-10,63,x,66,x+10,63,x+19,66],3)
       }else text(product[i-1],x,57,62,cream,79,700,'serif')
+      // Stitched bottom hem and a dye fold across the weft. Painted on the
+      // same atlas so the highlights move with the individual cloth panels.
+      const folds=g.createLinearGradient(x-50,0,x+50,0)
+      folds.addColorStop(0,'#170c2940')
+      folds.addColorStop(.28,'#fff6dd13')
+      folds.addColorStop(.61,'#1b1e2c18')
+      folds.addColorStop(.84,'#ffefd617')
+      folds.addColorStop(1,'#140e2038')
+      g.fillStyle=folds;g.fillRect(x-50,0,100,120)
+      rect(x-50,10,100,2,'#0e16274a')
+      for(let k=-42;k<44;k+=7)rect(x+k,112,4,.96,'#ffedd572')
     }
   }))
   function hang(index:number,i:number,place:[number,number,number],width:number,yaw:number) {

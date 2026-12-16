@@ -38,8 +38,16 @@ node realtime/qa/render.mjs film-1 30 1920 --web
 
 ## 客室近景版本 s04
 
-`tools/train/cabin.py` 生成门柱、扶手、紧急通话器外壳、通风格栅、检修盖板和驾驶台。金属以 chrome、alloy、metal 分组。可用上面的重建命令，选择尚未使用的版本号。若压缩体积变化，请同步更新 `realtime/src/main.ts` 的下载字节数。
+`tools/train/cabin.py` 生成门柱、扶手、紧急通话器外壳、通风格栅、检修盖板和驾驶台。金属以 chrome、alloy、metal 分组。可用上面的重建命令，选择尚未使用的版本号。运行 `npm --prefix realtime run build` 会自动读取模型字节数，供无 Content-Length 的下载进度估算使用。
 
 `realtime/src/world/cabinFinish.ts` 在车厢坐标中近似灯带和对侧窗框倒影，按光照减弱白天反射。座椅织纹按屏幕导数淡出。`shiokazePrint.ts` 绘制 8 面广告、车内时钟、告示、车门贴和仪表。指针根据场景时刻、车速更新，压力表为装饰模拟。通话按钮与驾驶台无操作功能。开启减少动态后关闭灯闪烁和吊环运动。
 
 在本地服务运行时执行 `node realtime/qa/cabin.mjs cabin-review-1`，输出 8 张固定角度的近景。`node realtime/qa/seat.mjs seat-review-1` 可检查两节车的入座及车内直达。
+
+## 2.0 车体与反光
+
+车身版本 `v20` 补齐挡风玻璃下方的扶手、雨槽、软管、连接杆、检修口和门窗收边。`tools/train/shell.py` 通过两端镜像生成，车门范围留空。压缩的 `shiokaze.glb` 为 1,974,616 字节，46 个图元，共 115,760 个三角面。使用新的版本号重建，避免覆盖旧的 Blender 文件。
+
+`cabinFinish.ts` 与场景共用可平铺的表面纹理。车漆光泽随视角、腰线、下裙板位置变化。木地板在通道中央更光滑。车窗的近似反射按内外视线区分，室内夜景增强灯管倒影。站台受光范围按四扇门的开度变化。
+
+在本地服务运行时用 `node realtime/qa/edition2.mjs review-2` 导出 14 个机位的四时画面及浏览器信息。车厢在运行第 37 秒取景，其他机位在第 5 秒取景。每次选择一个未占用的输出目录名。

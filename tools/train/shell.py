@@ -77,6 +77,34 @@ def car(end):
         for y in (1.12,1.785,2.51,3.07):
             path([pt(11.55,y-.08,s*1.192),pt(11.58,y-.08,s*1.24),
                   pt(11.58,y+.08,s*1.24),pt(11.55,y+.08,s*1.192)],.012,satin,D)
+    # Curved sill, riveted waist and rain lip, laid along the cab profile.
+    for height,radius,c in ((3.102,.012,shade),(1.943,.011,satin),(.946,.023,shade)):
+        path([pt(x+.009,height,z) for x,z in arc],radius,c,D)
+    for s in (-1,1):
+        # Roof rain drain, windshield washer, waist handhold and two feet.
+        tube((11.645,3.27,s*1.143),(11.645,2.93,s*1.143),.014,satin,D)
+        tube((11.803,1.98,s*.286),(11.845,1.992,s*.286),.014,iron,D)
+        path([pt(11.789,1.896,s*.48),pt(11.832,1.896,s*.48),
+              pt(11.755,1.896,s*.935),pt(11.712,1.896,s*.935)],.014,steel,D)
+        for z in (.487,.934):
+            x=11.805-.173*(z-.422)
+            tube((x-.021,1.896,s*z),(x+.009,1.896,s*z),.031,satin,D)
+        # Route board fixings and removable electrical cover.
+        for y in (1.697,1.837):
+            tube((11.828,y,s*.381),(11.838,y,s*.381),.009,steel,D)
+        for y in (1.02,1.195):
+            tube((11.78,y,.519*s),(11.805,y,.519*s),.014,satin,D)
+        b(11.811,1.156,s*.212,.024,.197,.395,shade,.006,D)
+        b(11.824,1.156,s*.212,.008,.173,.365,green,0,D)
+        b(11.835,1.202,s*.219,.019,.023,.103,satin,0,D)
+        # Coupler hand lever and two flexible air lines, each with a brass ferrule.
+        path([pt(11.737,.802,s*.716),pt(11.938,.862,s*.713),
+              pt(11.942,.862,s*.131),pt(11.93,.731,s*.107)],.014,satin,D)
+        path([pt(11.65,.767,.425*s),pt(11.862,.702,.404*s),
+              pt(11.947,.551,.453*s),pt(11.921,.411,.519*s),
+              pt(11.806,.368,.555*s),pt(11.721,.476,.596*s)],.025,rubber,D)
+        tube((11.861,.702,.404*s),(11.89,.653,.421*s),.037,(0xab8959,'metal'),D)
+        b(11.85,.731,s*.403,.039,.108,.032,red if s>0 else cream,0,D)
     # Chassis, floor and cab toe board
     b(5.80,.968,0,11.20,.184,2.43,iron)
     b(11.535,.975,0,.33,.17,2.01,iron)
@@ -165,6 +193,23 @@ def car(end):
                 for q in (-1,1):
                     b(x+q*.22,.704,s*1.212,.023,.411,.022,iron)
         b(5.799,3.316,s*1.247,11.22,.032,.031,shade)
+        # Stock trim stops at the pocket doors. Do not obstruct the open step.
+        for x,w in ((.596,.757),(5.498,6.747),(10.32,.557)):
+            b(x,1.947,s*1.253,w,.019,.012,satin,0,D)
+            b(x,1.92,s*1.254,w,.013,.011,shade,0,D)
+            b(x,1.064,s*1.255,w,.053,.016,shade,0,D)
+            b(x,1.088,s*1.266,w,.012,.016,satin,0,D)
+        for i in range(7):
+            x=2.141+i*1.119
+            b(x,1.489,s*1.252,.014,.80,.009,shade,0,D)
+            for y in (1.132,1.845):
+                tube((x,y,s*1.25),(x,y,s*1.264),.014,satin,D,6)
+        for x in (2.675,3.805,4.935,6.065,7.195,8.325):
+            b(x,3.065,s*1.265,1.082,.025,.055,satin,0,D)
+            b(x,1.991,s*1.263,1.069,.017,.035,steel,0,D)
+        for x in (1.552,9.448):
+            b(x,3.237,s*1.268,1.22,.042,.066,shade,0,D)
+            b(x,3.259,s*1.279,1.237,.011,.076,satin,0,D)
     # End bulkhead and rubber concertina.
     for s in (-1,1):
         b(.245,2.09,.913*s,.09,2.41,.666,green)

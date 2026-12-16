@@ -1,5 +1,5 @@
 import {
-  CanvasTexture, Color, DoubleSide, InstancedMesh, Mesh, MeshLambertMaterial,
+  CanvasTexture, Color, InstancedMesh, Mesh,
   Object3D, PlaneGeometry, SRGBColorSpace, Vector3, type Scene,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -7,6 +7,7 @@ import type { createExplorer } from '../explore'
 import type { Quality } from '../atmosphere'
 import { onTrail } from './trail'
 import { centre } from './town'
+import { plantMaterial, surfaceSampler } from './canopy'
 import { randomStream } from './field'
 
 type Visitor=ReturnType<typeof createExplorer>
@@ -44,21 +45,35 @@ function foliageTexture(kind:Kind) {
       g.fillStyle=grad
       g.beginPath();g.moveTo(-2,0);g.quadraticCurveTo(l*.43,-l*.62,l,0)
       g.quadraticCurveTo(l*.40,l*.48,-2,0);g.fill()
+      g.fillStyle='rgba(67,107,62,.26)'
+      g.beginPath();g.moveTo(-2,0);g.quadraticCurveTo(l*.43,-l*.62,l,0);g.fill()
       g.strokeStyle='rgba(76,106,59,.6)';g.lineWidth=.65
       g.beginPath();g.moveTo(0,0);g.lineTo(l*.86,0);g.stroke();g.restore()
     }
-    const count=branch?13:7
+    // Alternate leaves on curved lateral shoots. A darker vein and a
+    // narrow band of light across the fold keep the leaf legible up close.
+    const count=branch?9:5
     for(let j=0;j<count;j++){
-      const a=tau*j/count+r()*.32,dx=Math.cos(a),dy=Math.sin(a),length=61+r()*43
-      const startX=121+r()*15,startY=121+r()*15
-      g.strokeStyle='#b4a668';g.lineWidth=1.3;g.beginPath()
-      g.moveTo(startX,startY);g.lineTo(128+dx*length,128+dy*length);g.stroke()
-      for(let k=0;k<12;k++){
-        const t=(k+.7)/13
-        const x=startX+t*dx*length,y=startY+t*dy*length
-        small(x,y,a+(k%2?1:-1)*(.56+r()*.96))
+      let a=tau*(j+.6*r())/count
+      const turn=(r()-.5)*.18,steps=branch?10:8,step=(64+r()*36)/steps
+      let x=124+8*r(),y=124+8*r()
+      for(let k=0;k<steps;k++){
+        a+=turn+(r()-.5)*.32
+        g.strokeStyle=k<4?'#867451':'#b3b568';g.lineWidth=2.7-k*.2
+        g.beginPath();g.moveTo(x,y)
+        x+=step*Math.cos(a);y+=step*Math.sin(a)
+        g.lineTo(x,y);g.stroke()
+        const side=k%2?1:-1
+        small(x,y,a+side*(.56+r()*.95))
+        if(branch && (k===3||k===7)){
+          const angle=a-side*.84
+          const tx=x+26*Math.cos(angle),ty=y+26*Math.sin(angle)
+          g.beginPath();g.moveTo(x,y);g.lineTo(tx,ty);g.stroke()
+          small((x+tx)*.5,(y+ty)*.5,angle-side)
+          small(tx,ty,angle+side*.75);small(tx,ty,angle-.24*side)
+        }
       }
-      small(128+dx*length,128+dy*length,a)
+      small(x,y,a)
     }
   }
   const texture=new CanvasTexture(canvas)
@@ -69,28 +84,7 @@ function foliageTexture(kind:Kind) {
 function foliageLayer(kind:Kind,count:number,scene:Scene){
   const grass=kind==='grass'
   const image=foliageTexture(kind)
-  const mat=new MeshLambertMaterial({map:image,side:DoubleSide,alphaTest:.38})
-  const wind={value:0},range={value:1},light={value:1}
-  mat.customProgramCacheKey=()=>kind
-  mat.onBeforeCompile=s=>{
-    s.uniforms.uTime=wind;s.uniforms.uReach=range;s.uniforms.uLight=light
-    s.vertexShader='uniform float uTime; uniform float uReach;\n'+s.vertexShader.replace('#include <project_vertex>',`
-      vec3 anchor=instanceMatrix[3].xyz;
-      float d=length(anchor-cameraPosition);
-      float fade=1.-smoothstep(uReach*.65,uReach,d);
-      float near=smoothstep(.22,.76,d);
-      float wave=sin(anchor.x*.87+anchor.z*.59+uTime*1.71)+.37*sin(anchor.z*3.18+uTime*3.87);
-      float weight=${grass?'uv.y':'(.55+.45*uv.y)'};
-      float gust=wave*${grass?'.032':'.028'}*weight;
-      vec4 mvPosition=instanceMatrix*vec4(transformed*fade*near,1.);
-      mvPosition.xyz+=vec3(gust,.34*gust,.48*gust);
-      mvPosition=modelViewMatrix*mvPosition;
-      gl_Position=projectionMatrix*mvPosition;
-    `)
-    s.fragmentShader='uniform float uLight;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
-      outgoingLight+=diffuseColor.rgb*(.036+.23*uLight);
-      #include <opaque_fragment>`)
-  }
+  const {mat,wind,range,light}=plantMaterial(image,kind)
   const plane=new PlaneGeometry(1,1)
   if(grass)plane.translate(0,.46,0)
   const geometry=grass?mergeGeometries([plane,plane.clone().rotateY(Math.PI*.5)]):plane
@@ -134,24 +128,37 @@ export function undergrowth(scene:Scene,model:Object3D,visitor:Visitor) {
   for(const [name,tint,amount] of plants){
     const mesh=model.getObjectByName(name)
     if(!(mesh instanceof Mesh))continue
-    const pos=mesh.geometry.getAttribute('position'),normals=mesh.geometry.getAttribute('normal')
     const shrub=name.endsWith('Shrubs')
+    const core=surfaceSampler(mesh.geometry,rand)
+    const tips:ReturnType<typeof surfaceSampler>[]=[]
+    // Match the six tint buckets in upperCanopy, from pines to sunlit olives.
+    if(!shrub){
+      const first=name.endsWith('PineDark')?0:name.endsWith('CamphorLit')?2:4
+      for(let k=first;k<first+2;k++){
+        const top=model.getObjectByName('Enoshima_Woods_Top_'+k)
+        if(top instanceof Mesh)tips.push(surfaceSampler(top.geometry,rand))
+      }
+    }
     for(let pass=0;pass<2;pass++){
-      for(let j=0;j<amount*(pass===0?1:1.84);j++){
-        const k=Math.floor(rand()*pos.count)
-        n.fromBufferAttribute(normals,k).normalize()
-        o.position.fromBufferAttribute(pos,k)
+      const total=Math.ceil(amount*(pass===0?1:1.84))
+      const topCount=tips.length?Math.floor(total*(pass===0?.22:.12)/tips.length):0
+      const baseCount=total-topCount*tips.length
+      for(let j=0;j<total;j++){
+        if(j<baseCount)core(o.position,n,j,baseCount)
+        else tips[Math.floor((j-baseCount)/topCount)](o.position,n,(j-baseCount)%topCount,topCount)
         const face=n.y*.5+.5
         // Most sprays follow the contour. Keep hanging tips out of the walking envelope.
         const clearance=o.position.y-visitor.height(o.position.x,o.position.z)
         if(!shrub&&clearance<2.11)continue
         const small=!shrub&&clearance<2.5
-        const size=(pass===0?.61+rand()*.94:.24+rand()*.31)*(shrub?.49:small?.36:1)
-        o.position.addScaledVector(n,(shrub?.04:.148)*rand())
+        const size=(pass===0?.77+rand()*1.18:.31+rand()*.46)*(shrub?.49:small?.36:1)
+        o.position.addScaledVector(n,(shrub?.056:small?.07:.224)*(.22+.78*rand()))
         n.x+=rand()*.9-.45;n.y+=rand()*.75-.28;n.z+=rand()*.86-.43
         o.quaternion.setFromUnitVectors(front,n.normalize());o.rotateZ(rand()*tau)
         o.scale.set(size,size*(.58+rand()*.59),size)
-        color.setHex(tint).multiplyScalar((.65+rand()*.41)*(.72+.65*face))
+        const flush=.5+.5*Math.sin(o.position.x*1.51+o.position.y*2.4+o.position.z*.89)
+        color.setHex(tint).multiplyScalar((.72+rand()*.39)*(.71+.65*face))
+        color.r*=.85+.52*flush; color.b*=1.14-.31*flush
         layers[pass].add(o,color)
       }
     }
@@ -179,7 +186,7 @@ export function undergrowth(scene:Scene,model:Object3D,visitor:Visitor) {
         const size=(.22+.33*rand())*(1+growth*.26)
         o.position.set(x,y-.014,z)
         o.scale.set(size*1.74,size*.5,size*1.74)
-        o.rotation.set(0,rand()*tau,0)
+        o.rotation.set(.07*growth,rand()*tau,(rand()-.5)*.21)
         color.setHex(meadow[Math.floor(rand()*meadow.length)]).multiplyScalar(.81+rand()*.33)
         if(!onTrail(x,z))layers[2].add(o,color)
       }

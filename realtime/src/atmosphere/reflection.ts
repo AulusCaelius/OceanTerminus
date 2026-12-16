@@ -53,7 +53,13 @@ export function createReflection(renderer: WebGLRenderer, scene: Scene, camera: 
         && lens[8] === before[8] && lens[9] === before[9]
     const samePose = elapsed === last ? previousEye.equals(eye) && previousRotation.equals(rotation)
       : previousEye.distanceToSquared(eye) < 0.25 && previousRotation.angleTo(rotation) < 0.035
-    if (uniforms.uPlanar.value && elapsed >= last && elapsed - last < interval && samePose && sameLens) return
+    if (uniforms.uPlanar.value && elapsed >= last && samePose && sameLens) {
+      const age = elapsed - last
+      if (age < interval) return
+      // Separate the periodic mirror and shadow work on a steady camera.
+      // Bound the delay. Cuts, moving trains and forced invalidations bypass it.
+      if (renderer.shadowMap.needsUpdate && age < interval + 1 / 57) return
+    }
     previousLens.copy(camera.projectionMatrix)
     previousEye.copy(eye)
     previousRotation.copy(rotation)

@@ -49,7 +49,7 @@ const obscurance = /* glsl */ `
     vec3 u = pointAt(uv + vec2(0.0,uPixel.y)) - p;
     vec3 raw = cross(abs(l.z) < abs(r.z) ? l : r, abs(d.z) < abs(u.z) ? d : u);
     vec3 n = raw * inversesqrt(max(1e-16,dot(raw,raw)));
-    float radius = min(0.62,0.24 + z * 0.025);
+    float radius = min(0.85,0.30 + z * 0.031);
     float pix = min(76.0, radius / (z * 2.0 * uCone.y * uPixel.y));
     float phase = fract(52.9829189 * fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))));
     vec2 axis = vec2(cos(phase*6.2831853),sin(phase*6.2831853));
@@ -64,7 +64,7 @@ const obscurance = /* glsl */ `
       ao += horizon * (1.0 - smoothstep(0.0,radius*radius,sq));
       axis = mat2(-0.73737,0.67549,-0.67549,-0.73737)*axis;
     }
-    ao *= 1.64 / float(uCount);
+    ao *= 2.18 / float(uCount);
     float contact = 0.0;
     if (uContact > 0.0 && z < 23.0 && dot(n,uViewSun) > 0.06) {
       // Short screen-space ray supplements the directional map around rails and fine trim.
@@ -78,7 +78,7 @@ const obscurance = /* glsl */ `
         contact = max(contact,hit * (1.0 - smoothstep(0.465,0.5,inset)) * (1.0 - s * 0.1));
       }
     }
-    float shadow = min(0.49,ao + contact * uContact * 0.25);
+    float shadow = min(0.63,ao + contact * uContact * 0.36);
     gl_FragColor = vec4(shadow * (1.0 - smoothstep(33.0,80.0,z)),z,0.0,1.0);
   }`
 
@@ -136,8 +136,40 @@ const composite = /* glsl */ `
   ${depthFunctions}
   uniform sampler2D uColor, uAO, uGlow, uExposure;
   uniform float uBody, uNoise;
-  uniform vec2 uAOSize;
-  uniform float uHasAO, uBloom, uDay, uGrade, uAA;
+  uniform vec2 uAOSize, uCone;
+  uniform vec3 uViewSun, uViewUp, uSunTint, uHorizon;
+  uniform float uHeight, uDusk, uRays, uDay;
+
+  // Integrate sea haze between the eye and the visible surface, fading it
+  // into the separate distant fog at the horizontal sky / water seam.
+  vec3 marineLight(vec3 scene,vec2 uv,float z) {
+    if(z>=225. && uDusk<.06) return scene;
+    vec3 p=vec3((uv*2.-1.)*uCone,-1.)*z;
+    float mu=max(0.,dot(normalize(p),uViewSun));
+    float forward=pow(mu,8.);
+    float rise=clamp(dot(p,uViewUp)*.056,-9.,9.);
+    float density=exp(-max(0.,uHeight)*.056);
+    density*=abs(rise)<.01?1.-rise*.5:(1.-exp(-rise))/rise;
+    float optical=min(1.,density)*max(0.,length(p)-1.8)*(.0017+.0039*uDusk);
+    float air=(1.-exp(-optical))*(1.-smoothstep(95.,225.,z));
+    vec3 scatter=mix(uHorizon,uSunTint,.14+.75*forward);
+    scene=mix(scene,scatter*(.55+uDay*(.17+.65*forward)),air);
+    // Short stratified screen-space integration of shafts through the beams.
+    if(uRays*uDusk*uDay>.06 && mu>.82 && uViewSun.z<-.22){
+      vec2 sun=.5-.5*uViewSun.xy/(uViewSun.z*uCone);
+      float jitter=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+      float openSky=0.;
+      for(int i=0;i<9;i++){
+        float f=(float(i)+jitter)/9.;
+        vec2 tap=mix(uv,sun,f*.94);
+        float inset=max(abs(tap.x-.5),abs(tap.y-.5));
+        openSky+=(1.-smoothstep(.46,.5,inset))*smoothstep(50.,120.,depthAt(tap))*(1.-.44*f);
+      }
+      scene+=uSunTint*openSky*(.024*uDusk*uDay)*forward*forward;
+    }
+    return scene;
+  }
+  uniform float uHasAO, uBloom, uGrade, uAA;
   float luma(vec3 c) { return dot(c,vec3(0.2126,0.7152,0.0722)); }
 
   vec2 bilateral(vec2 xy, float z, float weight) {
@@ -147,10 +179,9 @@ const composite = /* glsl */ `
     return vec2(s.r * w, w);
   }
 
-  float ambient(vec2 uv) {
+  float ambient(vec2 uv, float z) {
     vec2 pos = uv * uAOSize - 0.5;
     vec2 i = floor(pos) + 0.5, f = fract(pos);
-    float z = depthAt(uv);
     vec2 sum = bilateral(i, z, (1.0-f.x)*(1.0-f.y)) +
       bilateral(i + vec2(1.0,0.0), z, f.x*(1.0-f.y)) +
       bilateral(i + vec2(0.0,1.0), z, (1.0-f.x)*f.y) +
@@ -180,8 +211,10 @@ const composite = /* glsl */ `
     if(uBody>0.0) uv=.5+(tex-.5)*(.918+.076*radius);
     vec3 rgb = texture2D(uColor,uv).rgb;
     if (uAA > 0.0) rgb = edgeFilter(rgb,uv);
-    if (uHasAO > 0.0) rgb *= 1.0 - vec3(1.0,0.94,0.84) * ambient(uv);
+    float z=depthAt(uv);
+    if (uHasAO > 0.0 && z<81.) rgb *= 1.0 - vec3(1.0,0.94,0.84) * ambient(uv,z);
     if (uBloom > 0.0) rgb += texture2D(uGlow,uv).rgb * uBloom;
+    if (uGrade>0.) rgb=marineLight(rgb,uv,z);
     rgb = max(rgb, vec3(0.0));
     if (uBody>0.0) {
       rgb*=exp2(texture2D(uExposure,vec2(.5)).r);
@@ -194,15 +227,20 @@ const composite = /* glsl */ `
       float y = luma(rgb);
       rgb = mix(vec3(y),rgb,1.048);
       rgb = max(rgb,vec3(0.0));
-      rgb += vec3(0.002,0.0033,0.0075) * (1.0-smoothstep(0.03,0.42,y));
+      rgb += vec3(0.0016,0.0024,0.0042) * (1.0-smoothstep(0.03,0.42,y));
       rgb *= mix(vec3(1.02,1.015,1.09),vec3(1.025,1.003,0.991),uDay);
       vec2 q = tex - 0.5;
-      rgb *= 1.0 - 0.11 * dot(q,q);
+      rgb *= 1.0 - 0.29 * dot(q,q);
     }
-    // Shoulder only: preserve the chromaticity of wood, green paint and sky in the midtones.
+    // Shape luminance through the toe to retain colour in shaded paint.
+    if(uGrade>0.){
+      float y=luma(rgb);
+      rgb *= mix(.76,1.09,smoothstep(.016,.37,y));
+      rgb += vec3(.0014,.0015,.0021);
+    }
     float peak = max(max(rgb.r,rgb.g),rgb.b);
-    if (peak > 0.68) {
-      float roll = 1.0 - 0.32 * exp(-(peak-0.68)/0.32);
+    if (peak > 0.59) {
+      float roll = 1.0 - 0.41 * exp(-(peak-0.59)/0.41);
       rgb *= roll / peak;
       rgb = mix(rgb, vec3(roll), 1.0-exp(-(peak-roll)*0.33));
     }
@@ -250,7 +288,9 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
     uAOSize: { value: new Vector2() },
     uAO: { value: ao.texture },
     uGlow: { value: bloom.texture },
-    uDay: climate.uniforms.uDay,
+    uDay: climate.uniforms.uDay, uDusk: climate.uniforms.uDusk,
+    uHorizon:climate.uniforms.uHorizon, uSunTint:climate.uniforms.uSunTint,
+    uViewUp:{value:new Vector3()},uHeight:{value:0},uRays:{value:1},
     uCount: { value: 12 },
     uContact: { value: 1 },
     uHasAO: { value: 1 },
@@ -304,7 +344,7 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
   function setEffects(options: Partial<Effects>) {
     Object.assign(effects, options)
     uniforms.uHasAO.value = Number(effects.ao)
-    uniforms.uBloom.value = effects.bloom && quality !== 'low' ? 0.092 : 0
+    uniforms.uBloom.value = effects.bloom && quality !== 'low' ? 0.122 : 0
     uniforms.uGrade.value = Number(effects.grade)
   }
   function setQuality(value: Quality) {
@@ -315,6 +355,7 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
       color.samples = n
     }
     uniforms.uAA.value = n === 0 ? 1 : 0
+    uniforms.uRays.value = Number(quality === 'high')
     uniforms.uCount.value = { high: 12, medium: 8, low: 6 }[quality]
     resize(color.width,color.height)
     setEffects({})
@@ -341,6 +382,8 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
     uniforms.uContact.value = effects.contact && quality === 'high' ? climate.sun.shadow.intensity : 0
     uniforms.uViewSun.value.subVectors(climate.sun.position, climate.sun.target.position).transformDirection(camera.matrixWorldInverse)
     uniforms.uCamera.value.set(camera.near,camera.far)
+    uniforms.uHeight.value=camera.position.y
+    uniforms.uViewUp.value.set(0,1,0).transformDirection(camera.matrixWorldInverse)
     uniforms.uCone.value.set(1 / camera.projectionMatrix.elements[0], 1 / camera.projectionMatrix.elements[5])
     if (uniforms.uHasAO.value) draw(aoPass,ao)
     if (uniforms.uBloom.value) {
