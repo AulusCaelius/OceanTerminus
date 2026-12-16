@@ -13,14 +13,36 @@
     #load{position:absolute;inset:0;display:grid;place-content:center;gap:16px;background:#153c3e;text-align:center}
     #load[hidden]{display:none}
     #load strong{font:500 30px 'Songti SC',serif;letter-spacing:.15em}
-    #load progress{accent-color:#e9ca96;max-width:80vw;width:270px;height:4px}
+    #load{z-index:10;justify-items:center;background:radial-gradient(ellipse at 50% 30%,#22565a,#102f34)}
+    #load [hidden]{display:none}
+    #load .meter{width:min(80vw,380px);font-variant-numeric:tabular-nums}
+    #load .line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+    #load b{font-size:21px;color:#ffdb97}
+    #load progress{display:block;appearance:none;-webkit-appearance:none;border:0;width:100%;height:10px;border-radius:8px;overflow:hidden;background:#ffffff35}
+    #load progress::-webkit-progress-bar{background:transparent}
+    #load progress::-webkit-progress-value{background:#ffdb97;border-radius:8px}
+    #load progress::-moz-progress-bar{background:#ffdb97;border-radius:8px}
+    #load .detail{display:block;margin-top:12px;font-size:13px;color:#cae5e4}
+    #load svg{width:58px;color:#fffaf0}
+    #load svg circle{animation:shine 1.6s ease-in-out infinite alternate}
+    @keyframes shine{to{opacity:.45}}
+    @media(prefers-reduced-motion:reduce){#load svg circle{animation:none}}
     #load small{font-size:13px;color:#f4e8d8}
   </style>
 </head>
 <body>
   <main id="world"></main>
   <aside id="hud" hidden></aside>
-  <div id="load" role="status"><strong>海边终着站</strong><progress max="100" value="4"></progress><small>正在准备海岸线…</small><button hidden type="button">重新加载</button></div>
+  <div id="load">
+    <svg aria-hidden="true" viewBox="0 0 56 48" fill="none"><circle cx="28" cy="15" r="11" fill="#ffdb97"/><path d="M3 31q6-5 12 0t12 0 12 0 12 0M9 39q6-5 12 0t12 0 12 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <strong>海边终着站</strong>
+    <div class="meter">
+      <div class="line"><small role="status">正在启动场景…</small><b aria-hidden="true">0%</b></div>
+      <progress aria-label="场景加载进度" max="100" value="0"></progress>
+      <span class="detail">正在加载渲染引擎…</span>
+    </div>
+    <button hidden type="button">重新加载</button>
+  </div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

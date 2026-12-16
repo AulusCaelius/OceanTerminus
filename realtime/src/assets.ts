@@ -2,17 +2,18 @@ import { FileLoader, type Group, Mesh, type Material, type Object3D } from 'thre
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 
-export async function loadWorld(progress:(fraction:number)=>void, visibility?:WeakMap<Mesh,Uint8Array>): Promise<Group> {
+export async function loadWorld(progress:(path:string,loaded:number,total:number,done?:boolean)=>void, visibility?:WeakMap<Mesh,Uint8Array>): Promise<Group> {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   const base=import.meta.env.BASE_URL+'assets/'
-  const read=async (path:string,monitor=false)=>{
+  const read=async (path:string)=>{
     const data=await new FileLoader().setResponseType('arraybuffer').loadAsync(base+path,e=>{
-      if(monitor && e.lengthComputable && e.total>0) progress(Math.min(1,e.loaded/e.total))
+      progress(path,e.loaded,e.total)
     })
     if(!(data instanceof ArrayBuffer)) throw new Error('资产读取异常 '+path)
+    progress(path,data.byteLength,data.byteLength,true)
     return data
   }
-  const [raw,ao]=await Promise.all([read('ocean.glb',true),visibility?read('occlusion.bin'):undefined])
+  const [raw,ao]=await Promise.all([read('ocean.glb'),visibility?read('occlusion.bin'):undefined])
   const [model,digest]=await Promise.all([loader.parseAsync(raw,base),ao&&crypto.subtle?.digest('SHA-256',raw)])
   const {scene}=model
   if(ao && visibility) {

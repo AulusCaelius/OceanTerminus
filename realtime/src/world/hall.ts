@@ -3,8 +3,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { timetable, blossomExpress } from './print'
 import { cream, gold, green, paper, seaside } from './paper'
 
-export async function loadHall() {
-  return (await new GLTFLoader().loadAsync(import.meta.env.BASE_URL+'assets/hall.glb')).scene
+export async function loadHall(progress?:(event:ProgressEvent)=>void) {
+  return (await new GLTFLoader().loadAsync(import.meta.env.BASE_URL+'assets/hall.glb',progress)).scene
 }
 
 function signs(room:Group) {

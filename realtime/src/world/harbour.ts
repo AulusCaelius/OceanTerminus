@@ -2,8 +2,8 @@ import { Color, InstancedMesh, Matrix4, Mesh, type Group, type Scene } from 'thr
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { joinery } from './kit'
 
-export async function loadProps(){
-  const gltf=await new GLTFLoader().loadAsync(import.meta.env.BASE_URL+'assets/harbour.glb')
+export async function loadProps(progress?:(event:ProgressEvent)=>void){
+  const gltf=await new GLTFLoader().loadAsync(import.meta.env.BASE_URL+'assets/harbour.glb',progress)
   return gltf.scene
 }
 
