@@ -40,7 +40,7 @@ Walk through a seaside town, ride a green train over the water and follow the st
 | Python | 21 | 137,809 | 17.1% |
 | CSS | 3 | 20,690 | 2.6% |
 | C++ | 1 | 11,692 | 1.4% |
-| HTML | 4 | 10,090 | 1.3% |
+| HTML | 4 | 10,620 | 1.3% |
 | GLSL | 1 | 9,686 | 1.2% |
 | Shell | 6 | 5,084 | 0.6% |
 
