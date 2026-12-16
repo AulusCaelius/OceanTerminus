@@ -1,7 +1,8 @@
 // Check the actual, exported train in the same Y-up local frame as the motor.
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {Ray,Triangle,Vector3} from '../../realtime/node_modules/three/build/three.module.js'
+import {alignTrack,railHeight} from '../../realtime/src/world/track.ts'
+import {Box3,Ray,Triangle,Vector3} from '../../realtime/node_modules/three/build/three.module.js'
 import {aisleZ,doors,eyeHeight,seatTarget,trainFloor} from '../../realtime/src/explore/walk.ts'
 import {loadAsset} from './load.mjs'
 
@@ -91,4 +92,26 @@ test('All four openings clear the player when fully open, each has a blocking le
       }
     }
   }
+})
+
+test('All four marker posts and their labels clear the swept train body, rail heads meet wheels',async()=>{
+  const island=await loadAsset('ocean.glb')
+  alignTrack(island)
+  let poles=0,rails=0
+  for(const node of island.children){
+    const name=node.userData.name||node.name
+    if(/^Track_(WhistleSign|SpeedSign|HalfKmPost|Kilopost)/.test(name)){
+      const bounds=new Box3().setFromObject(node)
+      assert(bounds.max.z < aisleZ-1.25-.25,name)
+      if(!name.endsWith('_Label'))poles++
+    }
+    if(/^Track_Rail_/.test(name)){
+      const bounds=new Box3().setFromObject(node)
+      assert(Math.abs(railHeight(bounds.max.y)-(.62-.32))<.001)
+      assert(Math.abs(Math.abs(bounds.getCenter(new Vector3()).z-aisleZ)-.5)<.01)
+      rails++
+    }
+  }
+  assert.equal(poles,4)
+  assert.equal(rails,2)
 })

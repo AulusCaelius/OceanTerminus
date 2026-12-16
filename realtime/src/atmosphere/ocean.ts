@@ -29,7 +29,7 @@ const surfaceVertex = /* glsl */ `
     swell *= farFade;
     swell += nearFade * (wave(xz,vec2(0.63,1.65),0.018,2.1)
                      + wave(xz,vec2(-1.63,1.43),0.012,1.1));
-    float rail = abs(xz.y + 0.90) + max(0.0, xz.x - 17.0);
+    float rail = abs(xz.y + 1.34) + max(0.0, xz.x - 17.0);
     float damping = mix(0.20, 1.0, smoothstep(0.6, 5.8, rail));
     vSea = vec3(xz.x, damping * swell.x, xz.y);
     vSlope = damping * swell.yz;
@@ -80,7 +80,7 @@ const surfaceFragment = /* glsl */ `
     vec2 p = vSea.xz;
     float t = uSeconds;
     float shore = coastDistance(p);
-    float railDist = length(vec2(max(0.0, max(p.x - 16.72, -p.x - 420.0)), p.y + 0.9));
+    float railDist = length(vec2(max(0.0, max(p.x - 16.72, -p.x - 420.0)), p.y + 1.34));
     // The ballast shelf narrows seaward. Match its analytic extension beyond
     // the coast map, and vary the depth of the natural seabed in world space.
     float outer = smoothstep(17.0,54.0,length(p - vec2(0.0,2.0)));
@@ -138,7 +138,7 @@ const surfaceFragment = /* glsl */ `
     // Resolve the last centimetres around the sleeper ends directly from their spacing
     // in mod_track_sea, below the resolution of the island-wide distance field.
     float timberX = mod(p.x - 25.0 + 0.325,0.65) - 0.325;
-    float sleeper = length(max(abs(vec2(timberX,p.y+0.9)) - vec2(0.10,0.70), vec2(0.0)));
+    float sleeper = length(max(abs(vec2(timberX,p.y+1.34)) - vec2(0.10,0.70), vec2(0.0)));
     float track = smoothstep(-36.0,-34.0,p.x) * (1.0-smoothstep(14.35,14.75,p.x));
     shore = mix(shore,sleeper,track * (1.0-smoothstep(0.11,0.24,sleeper)));
     float churn = b.b * 0.54 + a.b * 0.32 + a.a * 0.14;

@@ -31,9 +31,9 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 | Language | Files | Bytes | Share |
 |---|---:|---:|---:|
-| TypeScript | 50 | 309,424 | 40.9% |
-| JavaScript | 54 | 259,877 | 34.4% |
-| Python | 21 | 132,786 | 17.6% |
+| TypeScript | 51 | 310,456 | 41.0% |
+| JavaScript | 54 | 260,911 | 34.4% |
+| Python | 21 | 132,786 | 17.5% |
 | CSS | 3 | 20,690 | 2.7% |
 | C++ | 1 | 11,692 | 1.5% |
 | HTML | 4 | 10,090 | 1.3% |

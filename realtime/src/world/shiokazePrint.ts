@@ -72,7 +72,7 @@ export function railwayPrint(root:Group){
     for(const d of [-1,1]){
       logo(5.5*s,1.51,-1.34+1.258*d,.87,.15,d===1?0:Math.PI)
       number(7.9*s,1.5,-1.34+1.258*d,.285,.114,d===1?0:Math.PI)
-      for(const x of [1.55,9.45])stripe(x*s,3.158,-1.34+d*1.116,.96,.12,d===1?Math.PI:0)
+      for(const x of [1.55,9.45])stripe(x*s,3.126,-1.34+d*1.113,.96,.064,d===1?Math.PI:0)
       for(const [i,x] of [3.43,8.33].entries())posters[(i+(d===1?1:0))%2](x*s+d*.006,3,-1.34,.96,.305,d*Math.PI/2)
     }
   }

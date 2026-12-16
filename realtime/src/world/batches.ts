@@ -2,6 +2,7 @@ import {
   MathUtils, BufferAttribute, BufferGeometry, Group, Mesh, MeshStandardMaterial, Vector3, type Object3D, type Scene
 } from 'three'
 import { materials, recipe, type Finish } from './materials'
+import { railHeight } from './track'
 import { createRail } from './rail'
 import { entranceDoors } from './doors'
 
@@ -56,7 +57,11 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
     const geo=obj.geometry
     // Original positions are in the scene frame except for converted text.
     if(!obj.matrixWorld.equals(staticRoot.matrix)) geo.applyMatrix4(obj.matrixWorld)
-    if(region==='tracks'||/^Catenary_(ContactWire|MessengerWire|Droppers|FeederWires)/.test(name))geo.translate(0,0,-.44)
+    if(/^Track_(Rail_|Fishplates)/.test(name)){
+      const p=geo.getAttribute('position')
+      for(let i=0;i<p.count;i++)p.setY(i,railHeight(p.getY(i)))
+    }
+    if(/^Catenary_(ContactWire|MessengerWire|Droppers|FeederWires)/.test(name))geo.translate(0,0,-.44)
     if(/^Catenary_(Cantilevers|Insulators)/.test(name)){
       const p=geo.getAttribute('position')
       for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)-.44*MathUtils.clamp((.3-p.getZ(i))/1.1,0,1))

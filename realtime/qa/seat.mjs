@@ -1,5 +1,10 @@
 import {openBrowser,root} from './browser.mjs'
 import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+const name=process.argv[2]
+if(name)assert(/^[a-z0-9_-]+$/i.test(name))
+const out=root+'/validation/realtime/'+(name?name+'/':'')
+mkdirSync(out,{recursive:true})
 const {browser,page,events}=await openBrowser()
 try{
  await page.goto((process.env.PREVIEW||'http://127.0.0.1:4176/')+'?bodycam&qa&ui=1&still')
@@ -19,7 +24,7 @@ try{
  await page.evaluate(()=>window.ocean.seek(32))
  const r=await hold('w',.5)
  assert(Math.abs(r.eye[0]-r.train.x-s.eye[0])<.01&&r.seated)
- await page.screenshot({path:root+'/validation/realtime/shiokaze-seat.png'})
+ await page.screenshot({path:out+'shiokaze-seat.png'})
  await key('f');const b=await tick(.3)
  assert(!b.seated&&b.boarded&&b.eye[2]===-1.34)
  await hold(b.direction[2]>0?'ArrowRight':'ArrowLeft',Math.PI/3)
@@ -32,7 +37,7 @@ try{
  const direct=await tick(.2)
  assert(direct.boarded&&direct.seated&&direct.train.out)
  assert(Math.abs(direct.eye[0]-direct.train.x-5.72)<.08)
- await page.screenshot({path:root+'/validation/realtime/shiokaze-direct.png'})
+ await page.screenshot({path:out+'shiokaze-direct.png'})
  await key('f')
  const aisle=await tick(.4)
  assert(aisle.boarded&&!aisle.seated&&aisle.eye[2]===-1.34)

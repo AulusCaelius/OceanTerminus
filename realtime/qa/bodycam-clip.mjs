@@ -25,9 +25,9 @@ try{
   await page.goto('http://127.0.0.1:4176/?qa&still&bodycam&hour=15')
   await page.waitForFunction(()=>window.ocean?.ready)
   await take(22)
-  await take(73,'w')
+  await take(72,'w')
   await take(9)
-  await take(31,'ArrowLeft')
+  await take(32,'ArrowLeft')
   // Offset between the station door and the ticket gate.
   await page.keyboard.down('w')
   await take(91)

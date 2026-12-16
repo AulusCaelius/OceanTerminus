@@ -6,6 +6,7 @@ import { frame, setLens, views, type View } from './cameras'
 import { disposeWorld, loadWorld } from './assets'
 import { createAtmosphere, type Quality } from './atmosphere'
 import { createExplorer, createSound, prepareForest, addShrineSteps } from './explore'
+import { alignTrack } from './world/track'
 import { assemble } from './world/batches'
 import { service } from './world/rail'
 import { fitShiokaze, loadTrain } from './world/shiokaze'
@@ -121,6 +122,7 @@ async function start() {
   const rig=createBodycam(camera)
   const sound=createSound()
   const town=dressTown(scene,model,explorer)
+  alignTrack(model)
   const air=createAtmosphere(renderer,scene,camera,model)
   air.setCompact(params.get('hdr')==='compact')
   const boats=harbour(scene,props)
