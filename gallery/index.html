@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>沿线影集 · 海边终着站</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="gallery.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html" aria-label="海边终着站，返回实时场景">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="currentColor"/><circle cx="26" cy="19" r="8.5" fill="#ffd693"/><path d="M7 28q6-4 13 0t12 0 13 0M10 34q5-4 11 0t11 0 10 0M15 39q5-3 11 0t11 0" fill="none" stroke="#f7f6ef" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>海边终着站<small>OCEAN TERMINUS</small></span>
+    </a>
+    <nav aria-label="选择展览"><a id="album" href="#platform/day">沿线影集</a><a id="cinema" href="#film">巡游短片</a><a href="routes.html">步行地图</a></nav>
+    <a id="live" class="pill" href="../index.html">进入场景<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></a>
+  </header>
+  <main>
+    <p id="waiting" role="status">正在载入影集…</p>
+    <section id="photo" aria-labelledby="name" hidden>
+      <div class="info">
+        <h1 aria-live="polite"><b id="number"></b><span id="name"></span><small id="kana" lang="ja"></small></h1>
+        <div id="hours" role="group" aria-label="时间">
+          <button data-sky="dawn">清晨<span>06:15</span></button>
+          <button data-sky="day">午后<span>15:00</span></button>
+          <button data-sky="evening">夕照<span>17:27</span></button>
+          <button data-sky="night">夜晚<span>20:30</span></button>
+        </div>
+      </div>
+      <div id="stage">
+        <div id="picture">
+          <img id="full" alt="" width="2560" height="1440" draggable="false" fetchpriority="high">
+          <div id="divider" hidden>
+            <img id="before" width="2560" height="1440" alt="相同机位的基础 GLB 渲染" draggable="false">
+            <span class="cap">基础渲染</span><span class="cap after">实时画面</span>
+            <i aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m16 14-6 6 6 6m8-12 6 6-6 6"/></svg></i>
+            <input type="range" min="0" max="100" value="46" aria-label="调整两幅画面的分界位置">
+          </div>
+        </div>
+        <button id="fit" title="切换大图" aria-label="切换大图" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10V3h7M14 3h7v7M3 14v7h7M14 21h7v-7"/></svg></button>
+      </div>
+      <div class="tools">
+        <button id="compare" aria-pressed="false" title="以同一午后机位比较基础 GLB 和实时画面">
+          <svg viewBox="0 0 24 24"><path d="M9 4H4v16h5M15 4h5v16h-5M12 1v22"/></svg><span>午后同机位对比</span>
+        </button>
+        <div class="jog">
+          <button id="prev" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <span id="counter"></span>
+          <button id="next" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <a id="download" download><span>PNG · 2560 × 1440</span><svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 18v3h16v-3"/></svg></a>
+      </div>
+      <nav id="strip" aria-label="全部八个机位"></nav>
+      <p class="note" id="caption"></p>
+    </section>
+    <section id="motion" aria-labelledby="film-title" hidden>
+      <div class="info">
+        <h1 id="film-title">从午后到晚灯<small>海辺の一日</small></h1>
+        <a href="media/OceanTerminus.mp4" download class="download">下载影片<svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 18v3h16v-3"/></svg></a>
+      </div>
+      <video controls playsinline preload="none" aria-label="从午后到晚灯，海边终着站十三个镜头，含现场合成环境声" data-poster="media/platform-evening.png" src="media/OceanTerminus.mp4"></video>
+      <div class="film-info"><strong id="cut"></strong><span id="spec"></span></div>
+      <nav id="chapters" aria-label="影片章节"></nav>
+      <p class="note">电车往返一趟，光线从午后移向夜晚。海浪、风声与车铃随镜头移动，全片无对白。</p>
+    </section>
+  </main>
+</body>
+</html>
