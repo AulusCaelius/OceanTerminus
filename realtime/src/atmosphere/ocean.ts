@@ -14,31 +14,25 @@ const surfaceVertex = /* glsl */ `
   varying vec3 vSea;
   varying vec2 vSlope;
 
-  // Gravity wave dispersion and Gerstner horizontal drift in world XZ.
-  vec2 drift, compression;
-  vec3 wave(vec2 xz, vec2 k, float amplitude, float phase, float fade) {
+  // Gravity wave dispersion, omega^2 = g k. Slopes are analytical in world XZ.
+  vec3 wave(vec2 xz, vec2 k, float amplitude, float phase) {
     float a = dot(xz, k) - sqrt(9.81 * length(k)) * uSeconds + phase;
-    vec2 push=.76*amplitude*normalize(k)*fade;
-    drift+=push*cos(a);
-    compression+=k*push*sin(a);
-    return amplitude * fade * vec3(sin(a), k * cos(a));
+    return amplitude * vec3(sin(a), k * cos(a));
   }
   void main() {
     vec2 xz = position.xz + cameraPosition.xz;
     float dist = length(position.xz);
     float nearFade = 1.0 - smoothstep(14.0, 68.0, dist);
     float farFade = 1.0 - smoothstep(75.0, 240.0, dist);
-    drift=vec2(0.);
-    compression=vec2(0.);
-    vec3 swell = wave(xz,vec2(0.22,0.67),0.061,0.3,farFade);
-    swell += wave(xz,vec2(-0.47,0.37),0.041,2.9,farFade);
-    swell += wave(xz,vec2(0.63,1.65),0.021,2.1,nearFade);
-    swell += wave(xz,vec2(-1.63,1.43),0.015,1.1,nearFade);
+    vec3 swell = wave(xz, vec2(0.22,0.67),0.051,0.3)
+               + wave(xz, vec2(-0.47,0.37),0.037,2.9);
+    swell *= farFade;
+    swell += nearFade * (wave(xz,vec2(0.63,1.65),0.018,2.1)
+                     + wave(xz,vec2(-1.63,1.43),0.012,1.1));
     float rail = abs(xz.y + 1.34) + max(0.0, xz.x - 17.0);
     float damping = mix(0.20, 1.0, smoothstep(0.6, 5.8, rail));
-    xz+=drift*damping;
     vSea = vec3(xz.x, damping * swell.x, xz.y);
-    vSlope = damping * swell.yz/(1.-compression*damping);
+    vSlope = damping * swell.yz;
     vec4 worldPosition = vec4(vSea, 1.0);
     vec4 mvPosition = viewMatrix * worldPosition;
     vec3 transformedNormal = mat3(viewMatrix) * normalize(vec3(-vSlope.x,1.0,-vSlope.y));
@@ -104,8 +98,7 @@ const surfaceFragment = /* glsl */ `
     mat2 crosswind = mat2(0.81,0.59,-0.59,0.81);
     vec4 b = texture2D(uField, crosswind * (p - bend * 0.35) * vec2(0.21,0.32)
                                  - t * vec2(0.076,0.082));
-    float gust = smoothstep(.19,.85,c.a);
-    vec2 micro = ((a.rg - 0.5)*.30 + (b.rg - .5)*crosswind*.20)*(.60+.72*gust);
+    vec2 micro = (a.rg - 0.5) * 0.33 + (b.rg - 0.5) * crosswind * 0.21;
     float farSea = smoothstep(14.0,85.0,dist);
     vec2 slope = vSlope * (1.0 - 0.64 * farSea) + micro * fade + (c.rg - 0.5) * 0.16;
     vec3 n = normalize(vec3(-slope.x, 1.0, -slope.y));
@@ -113,11 +106,11 @@ const surfaceFragment = /* glsl */ `
     float shadow = getShadowMask();
     float waterLight = 0.15 + 0.85 * uDay;
     vec3 tint = mix(vec3(0.22,0.39,0.73), vec3(1.0),shadow);
-    tint = mix(tint, tint * vec3(1.24,0.49,0.39),uDusk);
+    tint = mix(tint, tint * vec3(1.14,0.70,0.69),uDusk);
     float depth = clamp(shallow + (c.a - 0.5) * 0.23, 0.0, 1.0);
-    vec3 body = mix(vec3(0.004,0.059,0.215),vec3(0.009,0.219,0.39),
+    vec3 body = mix(vec3(0.006,0.094,0.46),vec3(0.009,0.28,0.64),
                     smoothstep(0.0,0.50,depth));
-    body = mix(body,vec3(0.013,0.465,0.476),smoothstep(0.43,1.0,depth));
+    body = mix(body,vec3(0.020,0.57,0.63),smoothstep(0.43,1.0,depth));
     body *= 0.96 + 0.17*(a.a + b.a - 1.0) + 0.7 * n.z + 0.24 * outer * shelf;
     body *= vec3(1.0,1.0 - outer * shallow * 0.18,1.0 - outer * shallow * 0.10);
     body *= tint * waterLight * mix(vec3(0.73,0.53,1.04),vec3(1.0),uDay);
@@ -126,19 +119,19 @@ const surfaceFragment = /* glsl */ `
     // Distant wave facets are unresolved. Broaden their reflected lobe and let the
     // deeper blue show through instead of reflecting a solid strip of bright horizon.
     float deep = smoothstep(5.0, 23.0, shore + (c.a - 0.5) * 5.4) * (1.0 - shallow);
-    float fresnel = 0.039 + (0.92 - deep * 0.32) * pow(1.0 - nv, 4.4);
+    float fresnel = 0.032 + (0.88 - deep * 0.34) * pow(1.0 - nv, 4.4);
     vec3 reflection = reflected(r,v,dist);
     reflection *= mix(vec3(1.0), vec3(0.22,0.58,0.95), deep * (1.0 - uDusk * 0.72));
-    vec3 color = mix(body, reflection, mix(fresnel,.42+.58*fresnel,uDusk*.79));
+    vec3 color = mix(body, reflection, fresnel);
     // Narrow sun glints and a wider, broken band of sky highlights.
     float alignment = max(0.0,dot(r,uSunDir));
-    float sunDisc = 8.2 * pow(alignment, 930.0) + 0.77 * pow(alignment, 72.0);
+    float sunDisc = 4.5 * pow(alignment, 460.0) + 0.59 * pow(alignment, 48.0);
     float crest = a.g * 0.49 + b.g * 0.36 + c.g * 0.15;
     float threshold = max(0.013, fwidth(crest) * 0.26);
     float sparkle = smoothstep(0.754 - threshold, 0.805 + threshold, crest)
         * (0.47 + 1.45 * a.b) * fade;
     float strokes = smoothstep(0.69,0.84,crest) * (0.32 + 0.3 * c.a);
-    color += uSunTint * (sunDisc + (sparkle + strokes)*(.23+.72*alignment)) * shadow * uDay;
+    color += uSunTint * (sunDisc + sparkle + strokes) * shadow * uDay;
     float lunar = pow(max(0.0,dot(r,-uSunDir)),270.0);
     color += vec3(0.53,0.73,1.0) * (lunar * 0.64 + sparkle * 0.081) * shadow * (1.0 - uDay);
     // The moving wash follows the mesh at the still-water datum, not a screen-space edge.
@@ -223,8 +216,7 @@ export function createOcean(renderer: WebGLRenderer, scene: Scene, camera: Persp
         float t = uSeconds;
         vec4 a = texture2D(uField, vFloor * 0.205 + t * vec2(0.013,0.019));
         vec4 b = texture2D(uField, vFloor * 0.32 - t * vec2(0.018,0.003));
-        float net = 1.0 - smoothstep(0.009,0.066,abs(a.a - b.a));
-        net *= .47+1.32*smoothstep(.2,.75,a.b+b.b-.52);
+        float net = 1.0 - smoothstep(0.015,0.096,abs(a.a - b.a));
         float zone = 1.0 - smoothstep(0.3,11.0,coastDistance(vFloor));
         vec3 sand = mix(vec3(0.012,0.26,0.37),vec3(0.17,0.65,0.52),zone);
         sand *= 0.56 + a.b * 0.5 + b.b * 0.43;

@@ -1,7 +1,7 @@
 import {
   MathUtils, BufferAttribute, BufferGeometry, Group, Mesh, MeshStandardMaterial, Vector3, type Object3D, type Scene
 } from 'three'
-import { materials, recipe, solidStride, type Finish } from './materials'
+import { materials, recipe, type Finish } from './materials'
 import { railHeight } from './track'
 import { createRail } from './rail'
 import { entranceDoors } from './doors'
@@ -89,7 +89,7 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
       for(let i=0;i<total;i++) idx[tail++]=off+(nidx?nidx.getX(i):i)
       // The short-range bake is static within each moving assembly. Avoid dark wedges on large faces.
       const strength=paint.glow>.2 || finish==='glass' || finish==='contact' ? 0 :
-        finish==='leaf'?.17 : paint.style===3||paint.style===17||paint.style===6?.09 : paint.style===4?.15 : .284
+        finish==='leaf'?.17 : paint.style===3||paint.style===6?.09 : paint.style===4?.15 : .284
       const tint=geo.getAttribute('color')
       const r=paint.color.r*65535,g=paint.color.g*65535,b=paint.color.b*65535
       for (let i=0;i<pos.count;i++) {
@@ -103,7 +103,7 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
         }
         style[k]=Math.round(255*paint.rough)
         style[k+1]=Math.round(255*paint.metal)
-        style[k+2]=Math.round(paint.style*(finish==='glass'?255:finish==='solid'?solidStride:25.5))
+        style[k+2]=Math.round(paint.style*(finish==='glass'?255:finish==='solid'?21:25.5))
         style[k+3]=Math.round(paint.glow*127.5)
         if (finish==='contact' && uv) { style[k+2]=uv.getX(i)*255;style[k+3]=uv.getY(i)*255 }
       }

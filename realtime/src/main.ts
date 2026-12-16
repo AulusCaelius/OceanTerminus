@@ -13,7 +13,6 @@ import { fitShiokaze, loadTrain } from './world/shiokaze'
 import { fishBoxes } from './world/crates'
 import { regatta } from './world/sails'
 import { addGulls } from './world/gulls'
-import { stationV2 } from './world/stationV2'
 import { printStation } from './world/print'
 import { harbour, loadProps } from './world/harbour'
 import { loadHall, waitingRoom } from './world/hall'
@@ -25,7 +24,6 @@ import { dressTown } from './world/town'
 import { createSpring } from './world/spring'
 import { SEED } from './world/field'
 
-declare const __ASSET_BYTES__: Readonly<Record<string,number>>
 const params=new URLSearchParams(location.search)
 const qa=params.has('qa')
 const loading=document.querySelector<HTMLElement>('#load')!
@@ -91,8 +89,8 @@ async function start() {
   const visibility=new WeakMap<Mesh,Uint8Array>()
   const baked=!(qa&&params.get('ao')==='0')
   // Byte totals from the published assets cover servers without Content-Length.
-  const sizes:Record<string,number>={...__ASSET_BYTES__}
-  if(!baked)delete sizes['occlusion.bin']
+  const sizes:Record<string,number>={'ocean.glb':15085124,'hall.glb':1340836,'harbour.glb':2005252,'shiokaze.glb':1766104}
+  if(baked)sizes['occlusion.bin']=886067
   const received:Record<string,number>={}
   const complete=new Set<string>()
   function download(path:string,bytes:number,total:number,done=false){
@@ -132,12 +130,11 @@ async function start() {
   const sails=regatta(scene)
   const birds=addGulls(scene)
   const prints=printStation(scene)
-  const platformDetail=stationV2(scene,model)
   const spring=createSpring(scene,model)
   const leaves=undergrowth(scene,model,explorer)
   const world=assemble(scene,model,visibility,lanterns)
   const station=waitingRoom(scene,hall,world.mat.noise)
-  const cabins=fitShiokaze(world.rail.root,train,world.mat.noise)
+  const cabins=fitShiokaze(world.rail.root,train)
   loadStep(89,'调校海面与光线…','正在准备天空与水面')
   await nextFrame()
   disposeWorld(model)
@@ -284,13 +281,12 @@ async function start() {
     birds(elapsed,air.daylight)
     prints.update(hour,air.daylight)
     station.update(hour)
-    platformDetail.update(hour,air.daylight)
     cabins.update(air.daylight,run,dt,camera.position,elapsed,reduced.matches,hour)
     if(Math.abs(run.speed)>.1&&Math.abs(camera.position.x-run.x)<19)air.markShadowsDirty()
     town.update(elapsed,air.daylight)
     spring.update(elapsed,air.daylight,camera.position,quality)
     leaves.update(elapsed,air.daylight,camera.position,quality)
-    world.mat.update(elapsed,air.daylight,run.door)
+    world.mat.update(elapsed,air.daylight)
     air.update(elapsed,dt)
     renderer.info.reset()
     try { air.render(worn,dt,reduced.matches) } finally { if(worn)rig.restore() }
@@ -331,7 +327,7 @@ async function start() {
     if(disposed) return
     disposed=true; cancelAnimationFrame(raf);resize.disconnect()
     events.abort();hud?.dispose()
-    explorer.dispose();sound.dispose();air.dispose();world.mat.dispose();spring.dispose();station.dispose();cabins.dispose();prints.dispose();platformDetail.dispose();town.dispose();leaves.dispose();disposeWorld(scene)
+    explorer.dispose();sound.dispose();air.dispose();world.mat.dispose();spring.dispose();station.dispose();cabins.dispose();prints.dispose();town.dispose();leaves.dispose();disposeWorld(scene)
     renderer.dispose()
     canvas.remove()
   }

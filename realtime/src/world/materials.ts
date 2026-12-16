@@ -6,8 +6,6 @@ import { leafLitter, makePatina } from './field'
 import { trail } from './trail'
 import surfaceGLSL from './surface.glsl?raw'
 
-// Normalized byte, 18 equally spaced codes. Glass uses this byte for opacity.
-export const solidStride=15
 export type Finish = 'solid' | 'leaf' | 'cloth' | 'glass' | 'contact' | 'boat' | 'wake'
 type Recipe = { finish:Finish, color:Color, rough:number, metal:number, style:number, glow:number }
 
@@ -36,18 +34,13 @@ export function recipe(name:string, source:MeshStandardMaterial, node:string):Re
     style=4; rough=.245;metal=.21
     if (m.includes('EnodenGreen')) color.set(0x15704e)
   }
-  else if (m==='Platform_Tactile') {style=13;rough=.66;metal=0}
-  else if (m==='Track_Sleeper') {style=14;rough=.8;metal=0;color.multiplyScalar(.68)}
-  else if (m==='Track_RailHead') {style=15;rough=.28;metal=.78}
-  else if (/Track_(RailBody|RailWeb|TiePlate)/.test(m)) {style=16;rough=.54;metal=.42}
-  else if (/Clapboard|Wood|Timber|Trunk|Bark|WallCedar|Floor/.test(m)) {
+  else if (/Clapboard|Wood|Timber|Sleeper|Trunk|Bark|WallCedar|Floor/.test(m)) {
     style=/Bark|Trunk|DarkTimber|WallCedar/.test(m)?1:0; rough=.71
-    metal=0
+    if (m.includes('Sleeper')) color.multiplyScalar(.68)
   }
   else if (/Kawara|Eno_Roof|RoofTealDark|Gutter/.test(m)) {style=5;rough=.54;metal=.07}
   else if (/Platform_Deck|PlazaPaver|NakamisePave|ParkWalkway|Seawall$/.test(m)) {
-    style=m.includes('PlazaPaver')?17:3;rough=.8;metal=0
-    if(m==='Platform_Deck')color.multiplyScalar(.83)
+    style=3;rough=.84
     color.lerp(new Color(0x91897e),.27)
   }
   else if (/Plaster|Plinth|Ceramic|Concrete|Coping|Stone|Quay|Tetrapod|SeaRock|PlazaCurb|WallWhite/.test(m)) {style=2;rough=.88}
@@ -105,7 +98,7 @@ ${wind}
 
 export function materials(lanterns:Vector3[]) {
   const noise:DataTexture=makePatina(), tile=leafLitter()
-  const spill={value:0},time={ value:5 }, day={ value:1 }, grain={ value:noise as Texture }
+  const time={ value:5 }, day={ value:1 }, grain={ value:noise as Texture }
   const instances=new Map<Finish,MeshStandardMaterial>()
   const depths=new Map<Finish,MeshDepthMaterial>()
   function depth(f:Finish) {
@@ -128,13 +121,12 @@ export function materials(lanterns:Vector3[]) {
     })
     m.forceSinglePass=true
     m.shadowSide=(f==='solid'||f==='boat')?BackSide:DoubleSide
-    m.customProgramCacheKey=()=> 'coast-v2-'+f
+    m.customProgramCacheKey=()=> 'coast-v1-'+f
     m.onBeforeCompile=shader=>{
       shader.uniforms.uBreeze=time
       shader.uniforms.uDaylight=day
       shader.uniforms.uGrain=grain
       if(f==='solid'){
-        shader.uniforms.uDoorSpill=spill
         shader.uniforms.uTrail={value:trail}
         shader.uniforms.uPark={value:lanterns}
       }
@@ -148,14 +140,12 @@ export function materials(lanterns:Vector3[]) {
         vStyle=custom;
         #include <project_vertex>`)
       shader.fragmentShader=varying+'uniform float uDaylight; uniform sampler2D uGrain;\n'+
-        (f==='solid'?'uniform float uDoorSpill;'+surfaceGLSL:f==='leaf'?'uniform sampler2D uLeafTone;':'')+'\n'+shader.fragmentShader
+        (f==='solid'?surfaceGLSL:f==='leaf'?'uniform sampler2D uLeafTone;':'')+'\n'+shader.fragmentShader
       shader.fragmentShader=shader.fragmentShader.replace('#include <metalnessmap_fragment>',`
         float metalnessFactor=vStyle.y;
         roughnessFactor=vStyle.x;
         ${f==='solid'?`
-        float finishID=vStyle.z*(255./${solidStride}.);
-        float reliefMM;
-        paintFinish(diffuseColor.rgb,roughnessFactor,metalnessFactor,reliefMM,vPoint,normalize(vSurfN),finishID);
+        paintFinish(diffuseColor.rgb,roughnessFactor,vPoint,normalize(vSurfN),vStyle.z*(255./21.));
         roughnessFactor=clamp(roughnessFactor,.065,1.);
         totalEmissiveRadiance+=diffuseColor.rgb*(vStyle.w*2.)*mix(1.52,.77,uDaylight);
         // Low-cost evening bounce from the row of lamps under the eave and carriage tubes.
@@ -167,14 +157,6 @@ export function materials(lanterns:Vector3[]) {
             light+=vec3(1.,.73,.44)*(.045+.64*interior)*smoothstep(.73,2.2,q.y);
           }
           if (q.z>=0. && q.z<14. && q.y<6.) {
-            // A fan of cabin light travels across the deck as each leaf opens.
-            if(q.z<3.1 && q.y<.69 && uDoorSpill>.001){
-              float dx=abs(q.x);
-              float d=min(abs(dx-1.55),abs(dx-9.45));
-              float width=.51*uDoorSpill+q.z*.24;
-              float aperture=1.-smoothstep(width-.12,width+.17,d);
-              light+=vec3(.97,.74,.48)*uDoorSpill*aperture*.6*exp(-.71*q.z*q.z);
-            }
             vec3 p=q-vec3(1.3,2.8,3.65);
             p.x*=.52;
             float lamps=exp(-.37*dot(p,p));
@@ -198,7 +180,7 @@ export function materials(lanterns:Vector3[]) {
             }
             light+=vec3(.96,.572,.265)*pool;
           }
-          if(abs(finishID-12.)<.5){
+          if(vStyle.z>.96){
             float lit=sin(q.x*.56+q.z*1.24+floor(q.y*.4)*2.4);
             vec3 lamp=vec3(1.,.42,.14)*(.08+.88*smoothstep(-.21,.19,lit));
             light+=lamp*2.;
@@ -238,20 +220,10 @@ export function materials(lanterns:Vector3[]) {
           float cuts=smoothstep(.23,.79,leaves);
           float edge=abs(dot(normalize(vViewPosition),normalize(vNormal)));
           float close=1.-smoothstep(15.,69.,length(vViewPosition));
-          if(edge<.49*close && cuts*.41+.12*dapple+edge<.372*close)discard;
-          diffuseColor.rgb*=.34+.62*cover+.255*dapple+.48*cuts;
+          if(edge<.36*close && cuts*.44+edge<.188*close)discard;
+          diffuseColor.rgb*=.42+.6*cover+.17*dapple+.39*cuts;
           diffuseColor.rgb=mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.22,1.07,.73),.61*cuts);
-        }else{
-          // Open only the silhouette of the blossom core, beneath the
-          // instanced sprays. The cutout pattern follows the branch in wind.
-          float tips=texture(uLeafTone,vPoint.xz*.42+vPoint.y*vec2(-.23,.34)).r;
-          float petals=smoothstep(.28,.78,tips+.27*(dapple-.5));
-          float facing=abs(dot(normalize(vViewPosition),normalize(vNormal)));
-          float nearTree=1.-smoothstep(9.,32.,length(vViewPosition));
-          if(facing+.31*petals+.08*dapple<.225*nearTree)discard;
-          diffuseColor.rgb*=.68+.50*cover+.13*dapple;
-          diffuseColor.rgb*=mix(vec3(.94,.83,.92),vec3(1.14,1.23,1.12),petals);
-        }
+        }else diffuseColor.rgb*=.77+.43*cover;
         totalEmissiveRadiance+=diffuseColor.rgb*(.025+uDaylight*mix(.13,.24,step(.15,vStyle.z)));
         `:''}
         ${f==='boat'?'totalEmissiveRadiance+=diffuseColor.rgb*.036*uDaylight;':''}
@@ -282,10 +254,6 @@ export function materials(lanterns:Vector3[]) {
           diffuseColor.a=.43*(1.-smoothstep(.18,1.,dot(d,d)));
         `:''}
       `)
-      if(f==='solid')shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`
-        #include <normal_fragment_maps>
-        normal=finishNormal(-vViewPosition,normal,reliefMM*faceDirection);
-      `)
       // Retain the colour of the low sun on the glazing and enamel. The knee
       // starts above diffuse white and affects direct specular energy only.
       if(f==='solid'||glass)shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',`
@@ -301,8 +269,6 @@ export function materials(lanterns:Vector3[]) {
     instances.set(f,m)
     return m
   }
-  return {get,depth,noise,update(seconds:number,daylight:number,opening:number) {
-    time.value=seconds;day.value=daylight;spill.value=opening
-  },
+  return {get,depth,noise,update(seconds:number,daylight:number) {time.value=seconds;day.value=daylight},
     dispose(){noise.dispose();tile.dispose();depths.forEach(m=>m.dispose());instances.forEach(m=>m.dispose())}}
 }

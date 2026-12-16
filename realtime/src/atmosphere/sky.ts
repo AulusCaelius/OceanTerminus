@@ -18,14 +18,14 @@ export const skyGLSL = /* glsl */ `
 
   vec3 clearSky(vec3 d) {
     float h = max(0.0, d.y);
-    vec3 middle = mix(vec3(0.017, 0.038, 0.116), vec3(0.073, 0.335, 0.77), uDay);
-    middle = mix(middle, vec3(0.38,0.385,0.51), uDusk * 0.96);
-    vec3 sky = mix(uHorizon, middle, 1.0 - exp(-h * (6.1-1.7*uDusk)));
+    vec3 middle = mix(vec3(0.017, 0.038, 0.116), vec3(0.041, 0.323, 0.89), uDay);
+    middle = mix(middle, vec3(0.40,0.32,0.56), uDusk * 0.93);
+    vec3 sky = mix(uHorizon, middle, 1.0 - exp(-h * 7.8));
     sky = mix(sky, uZenith, smoothstep(0.16, 0.94, h));
     float mu = max(0.0, dot(uSunDir, d));
     // Warm forward scattering and the cooler Rayleigh tail of a clear marine sky.
-    float scatter = 0.0037 / pow(max(0.002, 1.012 - mu), 1.38);
-    sky += uSunTint * uDay * (scatter + pow(mu, 5.0) * (0.18 + 0.57 * uDusk));
+    float scatter = 0.0024 / pow(max(0.002, 1.012 - mu), 1.38);
+    sky += uSunTint * uDay * (scatter + pow(mu, 5.0) * (0.23 + 0.3 * uDusk));
     return sky;
   }
 `
@@ -67,8 +67,8 @@ export function createSky(renderer: WebGLRenderer, scene: Scene, climate: Climat
         vec3 d = normalize(vRay);
         vec3 sky = clearSky(d);
         float solar = dot(d, uSunDir);
-        sky += uSunTint * uDay * (12.0 * smoothstep(0.999905, 0.99994, solar)
-                                     + 1.68 * pow(max(0.0, solar), 850.0));
+        sky += uSunTint * uDay * (4.2 * smoothstep(0.999905, 0.99994, solar)
+                                     + 1.35 * pow(max(0.0, solar), 850.0));
         if (uDay < 0.95) {
           float moon = smoothstep(0.99980, 0.99986, -solar);
           sky += (1.0 - uDay) * vec3(0.77, 0.88, 1.0) * (
@@ -81,7 +81,7 @@ export function createSky(renderer: WebGLRenderer, scene: Scene, climate: Climat
         float veil = smoothstep(0.61,0.92,streak.a + 0.18 * (streak.b - 0.5))
             * smoothstep(0.02, 0.26, d.y);
         vec3 cloudLight = mix(vec3(0.16, 0.21, 0.35), vec3(1.26,1.28,1.27), uDay);
-        cloudLight = mix(cloudLight, vec3(1.55, 0.90, 0.5), uDusk);
+        cloudLight = mix(cloudLight, vec3(1.75, 0.84, 0.49), uDusk);
         // A second, finer layer crosses the broad high-altitude streaks.
         vec4 filament = texture2D(uField, highUV * vec2(1.93,3.12) + vec2(phase*2.0,0.4));
         float silk = smoothstep(0.62,0.93,filament.a + (streak.a - 0.5) * 0.48)
@@ -111,7 +111,7 @@ export function createSky(renderer: WebGLRenderer, scene: Scene, climate: Climat
         float light = smoothstep(-0.34, 0.93, relief * 0.39 + n.y * 0.54 + thickness * 0.48 - 0.37);
         float rim = (1.0 - facing) * 0.24 * max(0.0, solar);
         vec3 shade = mix(vec3(0.039,0.061,0.13), vec3(0.34,0.525,0.84),uDay);
-        shade = mix(shade,vec3(0.48,0.30,0.32),uDusk);
+        shade = mix(shade,vec3(0.41,0.28,0.41),uDusk);
         // Local optical thickness varies inside the large puffs, leaving a thin sunlit edge.
         light *= 0.93 + 0.10 * a.a + 0.055 * (b.a - 0.5);
         vec3 cumulus = mix(shade, cloudLight, min(1.0, light + rim));
@@ -124,10 +124,7 @@ export function createSky(renderer: WebGLRenderer, scene: Scene, climate: Climat
         float bankCover = smoothstep(0.002,0.026,d.y) * (1.0 - smoothstep(0.046,0.075,d.y));
         vec3 bankTint = mix(shade,cloudLight,0.20 + 0.58 * bank.g + 0.14 * bank.b);
         sky = mix(sky,bankTint,bank.a * bankCover * 0.43);
-        float lining = pow(max(0.,solar),9.) * uDay;
-        cumulus += uSunTint * lining * (0.26+1.1*(1.-cloud.a)+0.32*rim);
-        sky = mix(sky, cumulus, cloudCover * (0.965 - 0.34 * lining));
-        sky += uSunTint * uDay * uDusk * (.15 + .36*lining) * exp(-max(d.y,0.)*8.);
+        sky = mix(sky, cumulus, cloudCover * 0.975);
         // The lower hemisphere supplies cool sea / warm pier bounce in the reflection probe.
         vec3 ground = mix(vec3(0.013,0.020,0.047),vec3(0.22,0.32,0.35),uDay);
         sky = mix(distantSea(d), sky, smoothstep(-0.001, 0.002, d.y));

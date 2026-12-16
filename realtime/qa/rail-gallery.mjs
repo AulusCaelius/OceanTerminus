@@ -8,7 +8,7 @@ const out=root+'/validation/release/'+name
 mkdirSync(root+'/validation/release',{recursive:true})
 mkdirSync(out)
 const manifest=JSON.parse(readFileSync(root+'/realtime/gallery/media/collection.json','utf8'))
-manifest.version='ocean-2.0'
+manifest.version='shiokaze-1'
 manifest.fps=30
 manifest.scenes=manifest.scenes.filter(s=>s.id!=='salon')
 Object.assign(manifest.scenes.find(s=>s.id==='train'),{name:'汐風電鉄',jp:'307 / 357'})

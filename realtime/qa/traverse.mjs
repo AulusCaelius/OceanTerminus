@@ -169,7 +169,6 @@ try{
   const length=log.reduce((sum,p,i)=>i?sum+Math.hypot(p[1]-log[i-1][1],p[3]-log[i-1][3]):0,0)
   console.log('steps',log.length,'path',length.toFixed(3),'m','passed',passed)
   writeFileSync(folder+'/session.json',JSON.stringify({passed,length,device,marks,events,requests,
-    legend:'t x eyeY z dx dy dz calls triangles hallOpen',// Preserve ground coordinates so route distances round identically after replay.
-    steps:log.map(row=>row.map((v,i)=>i===1||i===3?v:+v.toFixed(4)))},null,0))
+    legend:'t x eyeY z dx dy dz calls triangles hallOpen',steps:log.map(row=>row.map(v=>+v.toFixed(4)))},null,0))
   await browser.close()
 }

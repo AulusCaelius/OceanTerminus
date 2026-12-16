@@ -58,27 +58,27 @@ export function createClimate(renderer: WebGLRenderer, scene: Scene, camera: Per
     lastHour = hour
     const angle = (hour - 12) * Math.PI / 12
     // South-facing arc. Keep the afternoon glint and woodwork lit from the seaward side.
-    const sx = -Math.sin(angle)
+    const sx = Math.sin(angle)
     const sy = Math.cos(angle) * 0.84 + 0.045
-    const sz = 0.042 - Math.cos(angle) * 1.05
+    const sz = -0.22 - Math.cos(angle) * 0.38
     const ray = uniforms.uSunDir.value.set(sx, sy, sz).normalize()
     const day = MathUtils.smoothstep(ray.y, -0.26, 0.26)
     const dusk = MathUtils.smoothstep(ray.y, -0.26, 0.06) * (1 - MathUtils.smoothstep(ray.y, 0.06, 0.55))
     const daylight = MathUtils.smoothstep(ray.y, -0.06, 0.15)
     uniforms.uDay.value = day
     uniforms.uDusk.value = dusk
-    mix(uniforms.uHorizon.value, 0x35456d, 0xffcd99, 0xbde2fc, day, dusk)
-    mix(uniforms.uZenith.value, 0x07132d, 0x394f85, 0x165aba, day, dusk)
-    mix(uniforms.uSunTint.value, 0x9cbfff, 0xffb663, 0xffe9cc, day, dusk)
-    mix(fill.color, 0x92bbff, 0xe5baad, 0xafcfff, day, dusk * 0.36)
-    mix(fill.groundColor, 0x7785bd, 0xdc8453, 0xe7bd97, day, dusk)
-    fill.intensity = 0.15 + 0.86 * day - 0.25 * dusk
-    scene.environmentIntensity = 0.039 + 0.235 * day - 0.135 * dusk
+    mix(uniforms.uHorizon.value, 0x35456d, 0xf6b395, 0xaad7f8, day, dusk)
+    mix(uniforms.uZenith.value, 0x07132d, 0x354986, 0x176ac8, day, dusk)
+    mix(uniforms.uSunTint.value, 0x9cbfff, 0xffb16e, 0xfff3dc, day, dusk)
+    mix(fill.color, 0x92bbff, 0xffcbb5, 0xb4d6ff, day, dusk * 0.55)
+    mix(fill.groundColor, 0x7785bd, 0xbc7c69, 0xeccbab, day, dusk)
+    fill.intensity = 0.16 + 1.24 * day - 0.18 * dusk
+    scene.environmentIntensity = 0.045 + 0.28 * day - 0.08 * dusk
     sun.color.copy(uniforms.uSunTint.value)
     // Hand off the one shadow map only when neither light is contributing.
     // Fade the shadow mask too: the sea and contact pass read it independently.
     const moonlight = (1 - day) * (1 - MathUtils.smoothstep(ray.y, -0.19, -0.06))
-    sun.intensity = 0.22 * moonlight + daylight * (3.92 - 0.38 * dusk)
+    sun.intensity = 0.22 * moonlight + daylight * (3.38 - 0.62 * dusk)
     shadow.intensity = MathUtils.smoothstep(sun.intensity, 0, 0.095)
     key.copy(ray)
     if (ray.y < -0.06) key.negate()
@@ -108,7 +108,7 @@ export function createClimate(renderer: WebGLRenderer, scene: Scene, camera: Per
     const flight = MathUtils.smoothstep(eye.y, 20, 64)
     // The upper part of a downward viewing ray is above the warm marine haze.
     const warm = uniforms.uDusk.value
-    fog.density = (0.00273 + 0.0018 * warm) * (1 - flight * (0.15 + 0.22 * warm))
+    fog.density = 0.00260 * (1 - flight * (0.15 + 0.22 * warm))
     fog.color.copy(uniforms.uHorizon.value).lerp(uniforms.uZenith.value, 0.20 * flight * warm)
     const half = 27 + 85 * flight
     const step = (2 * half) / shadow.mapSize.x

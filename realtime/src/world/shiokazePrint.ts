@@ -80,9 +80,7 @@ export function railwayPrint(root:Group){
     text('ドアにご注意ください   /   WATCH YOUR STEP',200,37,16,red,372)
   })
   const logo=draw(576,100,({g,text,circle,path})=>{
-    g.fillStyle='#164433';g.fillRect(0,0,400,600)
-    g.strokeStyle='#eec882';g.lineWidth=5;g.strokeRect(5,18,390,564)
-    g.scale(1,8.45);circle(43,35,29,cream);circle(43,35,25,green)
+    g.scale(1,5.75);circle(43,35,29,cream);circle(43,35,25,green)
     for(let i=0;i<2;i++)path(cream,[24,31+i*9,34,27+i*9,52,33+i*9,62,29+i*9],4)
     text('汐 風 電 鉄',145,36,29,cream,132)
     text('SHIOKAZE RAILWAY',303,36,16,cream,164,600,'Georgia')
@@ -132,7 +130,6 @@ export function railwayPrint(root:Group){
     const yaw=s*Math.PI/2
     const num=s>0?'307':'357'
     const number=draw(256,100,({text,g})=>{
-      g.fillStyle='#164433';g.fillRect(0,0,400,600)
       g.scale(1,2.5);text(num,200,117,202,'#fffbdf',373,700,'Georgia')
     })
     const board=draw(640,144,({rect,text,g})=>{
@@ -156,7 +153,7 @@ export function railwayPrint(root:Group){
     }
     map(10.372*s,3.052,-1.34,1.88,.28,-yaw)
     for(const d of [-1,1]){
-      logo(5.5*s,1.51,-1.34+1.26*d,.99,.164,d===1?0:Math.PI)
+      logo(5.5*s,1.51,-1.34+1.258*d,.87,.15,d===1?0:Math.PI)
       number(7.9*s,1.5,-1.34+1.258*d,.285,.114,d===1?0:Math.PI)
       for(const x of [1.55,9.45])stripe(x*s,3.126,-1.34+d*1.113,.96,.064,d===1?Math.PI:0)
       for(const [i,x] of [3.43,8.33].entries())posters[i+(s===1?0:4)+(d===1?2:0)](x*s+d*.006,3,-1.34,.96,.305,d*Math.PI/2)
