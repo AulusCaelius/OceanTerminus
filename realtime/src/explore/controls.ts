@@ -14,6 +14,29 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
   let active=false, flying=false, yaw=0, pitch=0
   let signal: AbortController | undefined
   let look=-1, joystick=-1, lastX=0, lastY=0, ox=0, oy=0, moveX=0, moveZ=0
+  let seated=false,crouched=false,trainOrigin=0
+  function seat(){
+    if(!active||flying||!walk.boarded)return false
+    const p=camera.position
+    resetInput()
+    if(seated){
+      p.z=-.9
+      seated=false
+      return true
+    }
+    // Six cushion centres in each longitudinal bench, in train-local metres.
+    const x=p.x-trainOrigin
+    const first=x < -6.025 ? -10.42 : -4.26
+    const target=first+Math.max(0,Math.min(5,Math.round((x-first)/.515)))*.515
+    if(Math.abs(target-x)>1.08||p.z>-.69)return false
+    const seaSide=Math.cos(yaw)>0
+    p.set(trainOrigin+target,2.48,seaSide?-1.41:-.39)
+    yaw=seaSide?Math.PI:0
+    pitch=-.06
+    seated=true
+    crouched=false
+    return true
+  }
   let dragged=0
   let originalTouchAction=''
 
@@ -70,6 +93,7 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
 
   function leave() {
     if (!active) return
+    seated=crouched=false
     active=false
     signal?.abort()
     signal=undefined
@@ -90,6 +114,7 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
   function enter(fly:boolean,grab=true) {
     if (active && flying===fly) return
     if (active) resetInput()
+    seated=crouched=false
     flying=fly
     rotation.setFromQuaternion(camera.quaternion,'YXZ')
     pitch=clampPitch(rotation.x)
@@ -130,6 +155,7 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
 
   function teleport(x:number,y:number,z:number,tx:number,ty:number,tz:number) {
     resetInput()
+    seated=crouched=false
     camera.position.set(x,y,z)
     if (active && !flying) walk.place()
     const p=camera.position
@@ -139,16 +165,18 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
   }
 
   const held=(code:string) => Number(pressed.has(code))
-  function update(delta:number,trainX:number,doorOpen:number,bodycam=false) {
+  function update(delta:number,trainX:number,doorOpen:number) {
     if (!active) return 0
     const dt=Math.min(.12,Math.max(0,delta))
     yaw+=(held('ArrowLeft')-held('ArrowRight'))*1.5*dt
     pitch=clampPitch(pitch+(held('ArrowUp')-held('ArrowDown'))*1.3*dt)
     camera.quaternion.setFromEuler(rotation.set(pitch,yaw,0))
+    trainOrigin=trainX
+    if(seated)return walk.move(dt,0,0,trainX,doorOpen)
     const side=held('KeyD')-held('KeyA')+moveX
     const forward=held('KeyW')-held('KeyS')+moveZ
     const fast=held('ShiftLeft') || held('ShiftRight')
-    const speed=flying ? (fast ? 22 : 7) : walk.boarded ? 1.18 : (fast ? 4.75 : bodycam ? 1.6 : 2.15)
+    const speed=flying ? (fast ? 22 : 7) : crouched ? .8 : walk.boarded ? 1.18 : (fast ? 4.75 : 1.6)
     const flat=forward*(flying ? Math.cos(pitch) : 1)
     const sin=Math.sin(yaw), cos=Math.cos(yaw)
     wish.set(side*cos-flat*sin,flying ? forward*Math.sin(pitch)+held('KeyE')-held('KeyQ') : 0,-side*sin-flat*cos)
@@ -163,7 +191,9 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
   }
 
   return {
-    enter,leave,teleport,update,dispose:leave,
+    enter,leave,teleport,update,dispose:leave,seat,
+    crouch(){if(!seated)crouched=!crouched},
+    get seated(){return seated},get crouched(){return crouched},
     addBox:ground.addBox,addStep:ground.addStep,height:ground.height,stand:ground.stand,
     setHall: (open:number)=>ground.setHall(open,active && !flying ? camera.position : undefined),
     get boarded() { return active && !flying && walk.boarded },

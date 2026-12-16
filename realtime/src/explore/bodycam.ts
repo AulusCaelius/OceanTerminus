@@ -5,14 +5,14 @@ import { Euler, Quaternion, Vector3, type PerspectiveCamera } from 'three'
 export function createBodycam(camera:PerspectiveCamera) {
   const origin=new Vector3(), orientation=new Quaternion()
   const offset=new Euler(0,0,0,'YXZ'), tilt=new Quaternion()
-  let phase=0, strength=0, lean=0, previousYaw=0, initialized=false
+  let drop=0, phase=0, strength=0, lean=0, previousYaw=0, initialized=false
   const pose={height:0,sway:0,roll:0,contact:0}
   function reset(){
-    phase=strength=lean=0
+    drop=phase=strength=lean=0
     initialized=false
     pose.height=pose.sway=pose.roll=pose.contact=0
   }
-  function apply(dt:number,travel:number,reduced:boolean) {
+  function apply(dt:number,travel:number,reduced:boolean,crouch:boolean,seated:boolean) {
     origin.copy(camera.position)
     orientation.copy(camera.quaternion)
     offset.setFromQuaternion(orientation,'YXZ')
@@ -33,9 +33,11 @@ export function createBodycam(camera:PerspectiveCamera) {
     }
     previousYaw=yaw
     // Tuck through the low train doorway. Keep the head inside the collision margin.
-    const clearance=Math.max(0,Math.min(1,(origin.z-.24)/.72))
-    const gain=reduced?0:strength*(.36+.64*clearance)
-    pose.height=.075*clearance-gain*(.024*Math.cos(2*phase)+.004*Math.cos(4*phase-.6))
+    const clearance=seated?0:Math.max(0,Math.min(1,(origin.z-.24)/.72))
+    const gain=reduced||seated?0:strength*(crouch?.45:1)*(.36+.64*clearance)
+    const target=seated?.39:crouch?.61:0
+    drop+=(target-drop)*(reduced||seated?1:1-Math.exp(-dt*15))
+    pose.height=.075*clearance-drop-gain*(.024*Math.cos(2*phase)+.004*Math.cos(4*phase-.6))
     pose.sway=.022*gain*Math.cos(phase-.3)
     pose.roll=.009*gain*Math.cos(phase+.3)+(reduced?0:.012*lean)
     camera.position.x+=Math.cos(yaw)*pose.sway

@@ -187,7 +187,7 @@ const composite = /* glsl */ `
       rgb*=exp2(texture2D(uExposure,vec2(.5)).r);
       rgb*=1.0-.27*radius*radius;
       float gray=luma(rgb);
-      rgb=mix(vec3(gray),rgb,.81);
+
       rgb=rgb*vec3(.987,1.0,1.014)+vec3(.001,.002,.003);
       rgb*=mix(.78,1.08,smoothstep(0.,.32,gray));
     } else if (uGrade > 0.0) {

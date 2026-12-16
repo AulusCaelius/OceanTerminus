@@ -1,0 +1,31 @@
+import {openBrowser,root} from './browser.mjs'
+import assert from 'node:assert/strict'
+const {browser,page,events}=await openBrowser()
+try{
+ await page.goto((process.env.PREVIEW||'http://127.0.0.1:4176/')+'?bodycam&qa&ui=1&still')
+ await page.waitForFunction(()=>window.ocean?.ready,null,{timeout:90000})
+ const key=k=>page.keyboard.press(k)
+ const tick=t=>page.evaluate(t=>{while(t>.1){window.ocean.step(.1);t-=.1}return window.ocean.step(t)},t)
+ async function hold(k,t){await page.keyboard.down(k);await tick(t);await page.keyboard.up(k);return tick(.48)}
+ await key('x');assert((await tick(.5)).pose.height<-.5)
+ await key('x');assert((await tick(.5)).pose.height>.07)
+ await key('b');assert((await tick(.1)).settings.bodycam)
+ const a=await hold('w',5.27/1.6)
+ await hold('ArrowRight',Math.atan2(-a.direction[0],-a.direction[2])/1.5)
+ assert((await hold('w',1.57)).boarded)
+ await key('f')
+ const s=await tick(.3)
+ assert(s.seated)
+ await page.evaluate(()=>window.ocean.seek(32))
+ const r=await hold('w',.5)
+ assert(Math.abs(r.eye[0]-r.train.x-s.eye[0])<.01&&r.seated)
+ await page.screenshot({path:root+'/validation/realtime/seat.png'})
+ await key('f');const b=await tick(.3)
+ assert(!b.seated&&b.boarded&&b.eye[2]===-.9)
+ await hold(b.direction[2]>0?'ArrowRight':'ArrowLeft',Math.PI/3)
+ await hold('w',6.4)
+ await key('f');const c=await tick(.2)
+ console.log(s.eye,r.eye,b.eye,c.eye,c.eye[0]-c.train.x)
+ assert(c.seated&&c.eye[0]-c.train.x<-7)
+ assert.deepEqual(events,[])
+}finally{await browser.close()}

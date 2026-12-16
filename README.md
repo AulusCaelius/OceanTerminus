@@ -26,9 +26,9 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 | Language | Files | Bytes | Share |
 |---|---:|---:|---:|
-| TypeScript | 47 | 292,344 | 42.3% |
-| JavaScript | 49 | 240,402 | 34.8% |
-| Python | 17 | 104,347 | 15.1% |
+| TypeScript | 47 | 293,669 | 42.3% |
+| JavaScript | 50 | 241,911 | 34.9% |
+| Python | 17 | 104,347 | 15.0% |
 | CSS | 3 | 20,690 | 3.0% |
 | C++ | 1 | 11,692 | 1.7% |
 | HTML | 4 | 10,113 | 1.5% |
@@ -39,7 +39,9 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 | 按键 | 操作 |
 |---|---|
-| B | 记录仪广角 / 平稳步行 · Bodycam / steady view |
+| X | 下蹲 / 站起 · Crouch |
+| F | 车厢长椅旁入座 / 起身 · Sit / stand |
+| V | 飞行 / 落地 · Fly / land |
 | WASD / Shift | 行走与快走 · Walk / run |
 | 鼠标 / Esc | 环顾与释放指针 · Look / release |
 | 1–8 / R | 切换机位与回站 · Viewpoints / reset |

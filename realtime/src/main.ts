@@ -119,7 +119,6 @@ async function start() {
   addShrineSteps(scene,explorer)
   const treeTops=upperCanopy(model,forest.trees,explorer.height,garden.clearance)
   const rig=createBodycam(camera)
-  let bodycam=true
   const sound=createSound()
   const town=dressTown(scene,model,explorer)
   const air=createAtmosphere(renderer,scene,camera,model)
@@ -178,7 +177,7 @@ async function start() {
       explorer.teleport(...v.eye,...v.aim)
     }
     mode=fly?'fly':'walk'
-    currentFov=fly?58:bodycam?76:64
+    currentFov=fly?58:76
     setLens(camera,currentFov)
     canvas.focus()
     explorer.enter(fly,grab)
@@ -187,7 +186,7 @@ async function start() {
   }
   const viewDir=()=>camera.getWorldDirection(camera.position.clone()).toArray()
   function read() {
-    return { mode,bodycam,pose:{...rig.pose},stopped,railRunning,sceneName,shot,eye:camera.position.toArray(),direction:viewDir(),quaternion:camera.quaternion.toArray(),fov:camera.fov,elapsed,railTime,train:service(railTime),boarded:explorer.boarded,hallOpen:world.doors.open,audio:sound.audible,
+    return { mode,seated:explorer.seated,crouched:explorer.crouched,pose:{...rig.pose},stopped,railRunning,sceneName,shot,eye:camera.position.toArray(),direction:viewDir(),quaternion:camera.quaternion.toArray(),fov:camera.fov,elapsed,railTime,train:service(railTime),boarded:explorer.boarded,hallOpen:world.doors.open,audio:sound.audible,
       firstLoad,baked,hour,crates,homes:town.homes,foliage:leaves.counts,grove:forest.trees.length,shoreRocks,treeTops,seed:SEED,fps,settings:air.getSettings(),adaptive:auto,scale:resolution,dpr:devicePixelRatio,
       render:{...renderer.info.render},memory:{...renderer.info.memory},programs:renderer.info.programs?.length }
   }
@@ -201,7 +200,7 @@ async function start() {
   }
   function syncHud() {
     const rail=service(railTime)
-    hud?.update({index,mode,bodycam,hour,sound:enabled,stopped,running:railRunning,train:rail,riding:explorer.boarded,sceneName,stats,fps,
+    hud?.update({index,mode,seated:explorer.seated,crouched:explorer.crouched,hour,sound:enabled,stopped,running:railRunning,train:rail,riding:explorer.boarded,sceneName,stats,fps,
       width:canvas.width,height:canvas.height,calls:renderer.info.render.calls,quality,reflection,auto,compact:air.compact})
     lastStatus=performance.now()
   }
@@ -219,11 +218,16 @@ async function start() {
         railTime=5;railRunning=false;choose(0);return
       case 'previous': choose(index-1);return
       case 'next': choose(index+1);return
-      case 'bodycam':
-        bodycam=!bodycam
+      case 'seat':
+        if(mode!=='walk'||!explorer.seat()){hud?.notify('请走到车厢内的长椅旁，再按 F');return}
         rig.reset()
-        if(mode==='walk')setLens(camera,currentFov=bodycam?76:64)
-        hud?.notify(bodycam?'记录仪广角 · 已开启':'平稳步行 · 已关闭镜头效果',1800)
+        hud?.notify(explorer.seated?'已入座 · F 起身':'已起身')
+        break
+      case 'crouch':
+        if(mode==='view')explore(false)
+        if(mode!=='walk'||explorer.seated)return
+        explorer.crouch()
+        hud?.notify(explorer.crouched?'已下蹲 · X 站起':'已站起',1200)
         break
       case 'walk': explore(false);break
       case 'fly': explore(mode!=='fly');break
@@ -266,9 +270,9 @@ async function start() {
     const run=service(railTime)
     world.rail.update(run)
     if(world.doors.update(camera.position,mode==='walk'||(mode==='film'&&sceneName==='候车厅'),explorer.setHall))air.markShadowsDirty()
-    const worn=mode==='walk'&&bodycam
-    const distance=explorer.update(dt,run.x,run.door,worn)
-    if(worn)rig.apply(dt,distance,reduced.matches)
+    const worn=mode==='walk'
+    const distance=explorer.update(dt,run.x,run.door)
+    if(worn)rig.apply(dt,distance,reduced.matches,explorer.crouched,explorer.seated)
     sound.update(dt,camera,run.x,run.speed,run.door,worn?rig.pose.contact:0)
     air.setTime(hour)
     boats(elapsed);sails(elapsed)
