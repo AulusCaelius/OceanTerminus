@@ -14,6 +14,7 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
   let active=false, flying=false, yaw=0, pitch=0
   let signal: AbortController | undefined
   let look=-1, joystick=-1, lastX=0, lastY=0, ox=0, oy=0, moveX=0, moveZ=0
+  let dragged=0
   let originalTouchAction=''
 
   function release(id:number) {
@@ -43,6 +44,7 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
       ox=event.clientX
       oy=event.clientY
     } else if (look===-1) {
+      dragged=0
       look=event.pointerId
       lastX=event.clientX
       lastY=event.clientY
@@ -52,6 +54,7 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
 
   function drag(event:PointerEvent) {
     if (event.pointerId===look && document.pointerLockElement!==canvas) {
+      dragged+=Math.hypot(event.clientX-lastX,event.clientY-lastY)
       turn(event.clientX-lastX,event.clientY-lastY,event.pointerType==='touch' ? .005 : .003)
       lastX=event.clientX
       lastY=event.clientY
@@ -75,7 +78,16 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
     if (document.pointerLockElement===canvas) document.exitPointerLock()
   }
 
-  function enter(fly:boolean) {
+  function lock(){
+    if (!canvas.requestPointerLock || document.pointerLockElement===canvas) return
+    try {
+      canvas.requestPointerLock()?.then(()=>{
+        if (!active && document.pointerLockElement===canvas) document.exitPointerLock()
+      }).catch(()=>{})
+    } catch { /* drag fallback */ }
+  }
+
+  function enter(fly:boolean,grab=true) {
     if (active && flying===fly) return
     if (active) resetInput()
     flying=fly
@@ -110,14 +122,10 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
       canvas.addEventListener(type,e=>release(e.pointerId),options)
     }
     // Some browsers disallow pointer lock inside embeds. Drag remains functional.
-    if (matchMedia('(pointer:fine)').matches && canvas.requestPointerLock) {
-      try {
-        const attempt=canvas.requestPointerLock()
-        attempt?.then(()=>{
-          if (!active && document.pointerLockElement===canvas) document.exitPointerLock()
-        }).catch(()=>{})
-      } catch { /* drag fallback */ }
-    }
+    canvas.addEventListener('click',event=>{
+      if(event.pointerType==='mouse' && dragged<5) lock()
+    },options)
+    if (grab && matchMedia('(pointer:fine)').matches) lock()
   }
 
   function teleport(x:number,y:number,z:number,tx:number,ty:number,tz:number) {
@@ -131,8 +139,8 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
   }
 
   const held=(code:string) => Number(pressed.has(code))
-  function update(delta:number,trainX:number,doorOpen:number) {
-    if (!active) return
+  function update(delta:number,trainX:number,doorOpen:number,bodycam=false) {
+    if (!active) return 0
     const dt=Math.min(.12,Math.max(0,delta))
     yaw+=(held('ArrowLeft')-held('ArrowRight'))*1.5*dt
     pitch=clampPitch(pitch+(held('ArrowUp')-held('ArrowDown'))*1.3*dt)
@@ -140,7 +148,7 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
     const side=held('KeyD')-held('KeyA')+moveX
     const forward=held('KeyW')-held('KeyS')+moveZ
     const fast=held('ShiftLeft') || held('ShiftRight')
-    const speed=flying ? (fast ? 22 : 7) : walk.boarded ? 1.18 : (fast ? 4.75 : 2.15)
+    const speed=flying ? (fast ? 22 : 7) : walk.boarded ? 1.18 : (fast ? 4.75 : bodycam ? 1.6 : 2.15)
     const flat=forward*(flying ? Math.cos(pitch) : 1)
     const sin=Math.sin(yaw), cos=Math.cos(yaw)
     wish.set(side*cos-flat*sin,flying ? forward*Math.sin(pitch)+held('KeyE')-held('KeyQ') : 0,-side*sin-flat*cos)
@@ -150,7 +158,8 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
     if (flying) {
       const p=camera.position.addScaledVector(velocity,dt)
       p.y=Math.max(.24, Math.min(150,p.y))
-    } else walk.move(dt,velocity.x*dt,velocity.z*dt,trainX,doorOpen)
+      return 0
+    } else return walk.move(dt,velocity.x*dt,velocity.z*dt,trainX,doorOpen)
   }
 
   return {

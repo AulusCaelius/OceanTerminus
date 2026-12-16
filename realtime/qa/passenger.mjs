@@ -8,7 +8,7 @@ const id=process.argv[2]
 assert(/^[a-z0-9_-]+$/i.test(id||''))
 const dir=root+'/validation/realtime/'+id
 mkdirSync(dir)
-const location=(process.env.PREVIEW||'http://127.0.0.1:4176')+'/'
+const location=(process.env.PREVIEW||'http://127.0.0.1:4176')+'/index.html'
 const {browser,page,device,events,requests}=await openBrowser({width:1440,height:932,dpr:2})
 const report={device,location,started:new Date().toISOString(),events,requests,log:[],keys:[],passed:false}
 const save=()=>writeFileSync(dir+'/session.json',JSON.stringify(report,null,2))
@@ -45,7 +45,7 @@ async function mark(tag,where){
   return s
 }
 const waitFor=async (text,timeout=35000)=>page.waitForFunction(v=>document.querySelector('[data-do=train]').textContent.startsWith(v),text,{timeout})
-const on='车厢内',off='自由漫游'
+const on='车厢内',off='第一人称'
 try{
   await page.goto(location)
   await page.waitForSelector('#load[hidden]',{state:'attached',timeout:32000})
@@ -56,10 +56,10 @@ try{
   assert.equal(start.mode,'view')
   await page.locator('[data-do=walk]').click()
   await page.waitForTimeout(500)
-  await hold('w',2450)
+  await hold('w',3290)
   await hold('ArrowRight',1008)
   await mark('02-door',off)
-  await hold('w',1400)
+  await hold('w',1570)
   await mark('03-board',on)
   await hold('ArrowLeft',1045)
   await mark('04-aisle',on)
@@ -84,7 +84,7 @@ try{
   await waitFor('可上车')
   const reopen=await mark('11-reopen',on)
   assert(reopen.t-closing.t>57000)
-  await hold('w',1340)
+  await hold('w',1570)
   await mark('12-exit',off)
   await key('Escape')
   await key('r')

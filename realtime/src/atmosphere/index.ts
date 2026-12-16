@@ -66,10 +66,10 @@ export function createAtmosphere(
     update(elapsed: number, _dt: number) {
       climate.update(elapsed)
     },
-    render() {
+    render(bodycam=false,dt=0,reduced=false) {
       if (disposed) return
       ocean.capture()
-      post.render()
+      post.render(bodycam,dt,reduced)
     },
     getSettings() {
       return {

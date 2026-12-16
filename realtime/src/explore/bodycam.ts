@@ -1,0 +1,53 @@
+import { Euler, Quaternion, Vector3, type PerspectiveCamera } from 'three'
+
+// The walking motor owns the collision eye. Only displace the rendered pose.
+// A full gait cycle has two contacts and a slower side-to-side weight shift.
+export function createBodycam(camera:PerspectiveCamera) {
+  const origin=new Vector3(), orientation=new Quaternion()
+  const offset=new Euler(0,0,0,'YXZ'), tilt=new Quaternion()
+  let phase=0, strength=0, lean=0, previousYaw=0, initialized=false
+  const pose={height:0,sway:0,roll:0,contact:0}
+  function reset(){
+    phase=strength=lean=0
+    initialized=false
+    pose.height=pose.sway=pose.roll=pose.contact=0
+  }
+  function apply(dt:number,travel:number,reduced:boolean) {
+    origin.copy(camera.position)
+    orientation.copy(camera.quaternion)
+    offset.setFromQuaternion(orientation,'YXZ')
+    const yaw=offset.y
+    const delta=yaw-previousYaw
+    pose.contact=0
+    if(dt>0) {
+      const speed=Math.min(4.75,travel/dt)
+      const stride=.56+.17*speed
+      const old=phase
+      phase+=Math.PI*travel/stride
+      if(Math.floor(phase/Math.PI)!==Math.floor(old/Math.PI))pose.contact=Math.min(1,speed/2)
+      const weight=Math.min(1,speed/1.55)*(1+.19*Math.max(0,speed-1.6))
+      strength+=(weight-strength)*(1-Math.exp(-dt*13))
+      const rate=initialized?Math.atan2(Math.sin(delta),Math.cos(delta))/dt:0
+      lean+=(Math.max(-1,Math.min(1,rate*.43))-lean)*(1-Math.exp(-dt*9))
+      initialized=true
+    }
+    previousYaw=yaw
+    // Tuck through the low train doorway. Keep the head inside the collision margin.
+    const clearance=Math.max(0,Math.min(1,(origin.z-.24)/.72))
+    const gain=reduced?0:strength*(.36+.64*clearance)
+    pose.height=.075*clearance-gain*(.024*Math.cos(2*phase)+.004*Math.cos(4*phase-.6))
+    pose.sway=.022*gain*Math.cos(phase-.3)
+    pose.roll=.009*gain*Math.cos(phase+.3)+(reduced?0:.012*lean)
+    camera.position.x+=Math.cos(yaw)*pose.sway
+    camera.position.z-=Math.sin(yaw)*pose.sway
+    camera.position.y+=pose.height
+    offset.set(.005*gain*Math.sin(2*phase-.4),.003*gain*Math.sin(phase),pose.roll)
+    camera.quaternion.multiply(tilt.setFromEuler(offset))
+  }
+  function restore(){
+    camera.position.copy(origin)
+    camera.quaternion.copy(orientation)
+    camera.updateMatrixWorld()
+  }
+  return {apply,restore,reset,pose}
+}

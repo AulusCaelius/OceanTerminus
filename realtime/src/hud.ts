@@ -4,11 +4,11 @@ import type { Quality } from './atmosphere'
 import type { Service } from './world/rail'
 
 export type Mode='view'|'walk'|'fly'|'film'
-export type Action='home'|'next'|'previous'|'choose'|'settings'|'quiet'|'stats'|'sound'|'day'|'walk'|'film'|'fly'|'motion'|'train'|'exit'|'lock'|'photo'
+export type Action='home'|'next'|'previous'|'choose'|'settings'|'quiet'|'stats'|'sound'|'day'|'walk'|'film'|'fly'|'motion'|'train'|'exit'|'lock'|'photo'|'bodycam'
 type Controls={action:(a:Action)=>void,choose:(i:number)=>void,time:(v:number)=>void,quality:(q:Quality)=>void,water:(q:Quality)=>void,auto:(v:boolean)=>void,compact:(v:boolean)=>void,canPack:boolean}
 interface Status {
   index:number; mode:Mode; hour:number; sound:boolean; stopped:boolean; running:boolean; train:Service
-  riding:boolean; sceneName:string; stats:boolean; fps:number; width:number; height:number; calls:number
+  bodycam:boolean; riding:boolean; sceneName:string; stats:boolean; fps:number; width:number; height:number; calls:number
   quality:Quality; reflection:Quality; auto:boolean; compact:boolean
 }
 const shapes={
@@ -60,7 +60,7 @@ export function createHud(canvas:HTMLCanvasElement,controls:Controls,hidden:bool
       <div class="actions">
         ${btn('motion','暂停动态 · 空格',icon('pause'))}
         ${btn('film','电影巡游 · C',icon('film')+'<span>电影巡游</span>','pill')}
-        ${btn('walk','开始漫游 · W',icon('walk')+'<span>开始漫游</span>','pill primary')}
+        ${btn('walk','第一人称 · W',icon('walk')+'<span>第一人称</span>','pill primary')}
         ${btn('exit','退出漫游或电影',icon('exit')+'<span>返回站台</span>','pill')}
       </div>
     </div>
@@ -68,7 +68,7 @@ export function createHud(canvas:HTMLCanvasElement,controls:Controls,hidden:bool
     <output class="notice" role="status"></output>
     <div class="metrics" hidden></div>
     <i class="reticle"></i>
-    
+
     <dialog aria-labelledby="settings-heading" id="options">
       <div class="paper">
         <button class="close" aria-label="关闭设置">${icon('exit')}</button>
@@ -82,6 +82,7 @@ export function createHud(canvas:HTMLCanvasElement,controls:Controls,hidden:bool
         </div>
         <label class="auto"><input type="checkbox" id="auto">自动调整分辨率 <small id="resolution"></small></label>
         <label class="auto" id="packing" hidden><input type="checkbox" id="compact">节省显存 <small>略降色彩精度</small></label>
+        <label class="auto"><input type="checkbox" id="bodycam">步行记录仪 <small>广角、步伐与自动曝光 · B</small></label>
         <hr><h3>探索小岛</h3>
         <p><kbd>WASD</kbd> 移动，按住 <kbd>Shift</kbd> 快走。鼠标、拖动或方向键环顾，<kbd>Esc</kbd> 释放鼠标。</p>
         <p>朝绿色标记走，开门时可上车。穿过候车厅，顺石阶上山到神社，或从西港沿小径去灯塔。</p>
@@ -109,6 +110,8 @@ export function createHud(canvas:HTMLCanvasElement,controls:Controls,hidden:bool
   const dialog=find<HTMLDialogElement>('#options'),sights=find<HTMLDialogElement>('#sights')
   const hour=find<HTMLInputElement>('#hour'),quality=find<HTMLSelectElement>('#quality')
   const reflection=find<HTMLSelectElement>('#reflection'),auto=find<HTMLInputElement>('#auto')
+  const bodycam=find<HTMLInputElement>('#bodycam')
+  bodycam.onchange=()=>controls.action('bodycam')
   const compact=find<HTMLInputElement>('#compact')
   find('#packing').hidden=!controls.canPack
   const notice=find('.notice'),metrics=find('.metrics')
@@ -195,7 +198,7 @@ export function createHud(canvas:HTMLCanvasElement,controls:Controls,hidden:bool
       return
     }
     const map:Record<string,Action>={
-      KeyM:'sound', KeyH:'quiet', KeyP:'stats', KeyT:'day', KeyF:'fly', KeyC:'film',
+      KeyB:'bodycam',KeyM:'sound', KeyH:'quiet', KeyP:'stats', KeyT:'day', KeyF:'fly', KeyC:'film',
       Space:'motion',KeyR:'home',KeyG:'photo',
     }
     if(lastMode==='view'||lastMode==='film'){
@@ -245,12 +248,12 @@ export function createHud(canvas:HTMLCanvasElement,controls:Controls,hidden:bool
       copy(find('.place'),name)
       copy(find('.eyebrow'),pad(s.index+1)+'  /  08')
       sights.querySelectorAll('button[data-view]').forEach((e,i)=>e.setAttribute('aria-current',String(i===s.index)))
-      if(s.mode==='walk')notify(media.matches?'左侧移动 · 右侧环顾':'WASD 移动 · 鼠标环顾 · Esc 释放指针',3600)
+      if(s.mode==='walk')notify(media.matches?'左侧移动 · 右侧环顾':document.pointerLockElement===canvas?'WASD 移动 · Esc 释放鼠标 · B 切换镜头':'WASD 移动 · 点击锁定鼠标 · B 切换镜头',4200)
       if(s.mode==='fly')notify('WASD 飞行 · Q 降低 · E 升高 · F 落地')
       reveal()
     }
-    copy(find('.compass b'),s.mode==='film'?s.sceneName:s.mode==='fly'?'自由飞行':s.riding?'车厢内':'自由漫游')
-    copy(find('.compass small'),s.mode==='film'?'电影巡游':s.mode==='fly'?'Q / E　升降':s.riding?'沿过道前往另一节车厢':'沿海岸线')
+    copy(find('.compass b'),s.mode==='film'?s.sceneName:s.mode==='fly'?'自由飞行':s.riding?'车厢内':s.bodycam?'第一人称':'自由漫游')
+    copy(find('.compass small'),s.mode==='film'?'电影巡游':s.mode==='fly'?'Q / E　升降':s.riding?'沿过道前往另一节车厢':s.bodycam?'记录仪 · B 切换':'沿海岸线')
     copy(button('film'),s.mode==='film'?'退出巡游':'电影巡游')
     label('film',s.mode==='film'?'退出巡游 · C':'电影巡游 · C')
     label('motion',s.stopped?'继续动态 · 空格':'暂停动态 · 空格')
@@ -268,6 +271,7 @@ export function createHud(canvas:HTMLCanvasElement,controls:Controls,hidden:bool
     copy(find('#resolution'),res)
     if(!hour.matches(':active')) hour.value=String(s.hour)
     copy(find('#hhmm'),time)
+    bodycam.checked=s.bodycam
     quality.value=s.quality;reflection.value=s.reflection;auto.checked=s.auto;compact.checked=s.compact
     metrics.hidden=!s.stats
     if(s.stats)copy(metrics,s.fps.toFixed(1)+' FPS    '+res+'    '+s.calls+' calls')

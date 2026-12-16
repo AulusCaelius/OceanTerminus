@@ -1,6 +1,6 @@
 # 海边终着站 · Ocean Terminus
 
-**[▶ 沿线影集 · Gallery](https://auluscaelius.github.io/OceanTerminus/)**　·　[进入 3D 场景](https://auluscaelius.github.io/OceanTerminus/index.html)　·　[夕照商店街](https://auluscaelius.github.io/OceanTerminus/?view=street&hour=17.45)　·　[夜间巡游](https://auluscaelius.github.io/OceanTerminus/?film&hour=20.5)
+**[▶ 沿线影集 · Gallery](https://auluscaelius.github.io/OceanTerminus/)**　·　[第一人称步行](https://auluscaelius.github.io/OceanTerminus/?bodycam)　·　[进入 3D 场景](https://auluscaelius.github.io/OceanTerminus/index.html)　·　[夕照商店街](https://auluscaelius.github.io/OceanTerminus/?view=street&hour=17.45)　·　[夜间巡游](https://auluscaelius.github.io/OceanTerminus/?film&hour=20.5)
 
 ![Station platform](preview/platform.jpg)
 
@@ -26,25 +26,28 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 | Language | Files | Bytes | Share |
 |---|---:|---:|---:|
-| TypeScript | 46 | 285,119 | 42.1% |
-| JavaScript | 47 | 234,538 | 34.6% |
-| Python | 17 | 104,347 | 15.4% |
-| CSS | 3 | 20,690 | 3.1% |
+| TypeScript | 47 | 292,344 | 42.3% |
+| JavaScript | 49 | 240,402 | 34.8% |
+| Python | 17 | 104,347 | 15.1% |
+| CSS | 3 | 20,690 | 3.0% |
 | C++ | 1 | 11,692 | 1.7% |
-| HTML | 4 | 10,107 | 1.5% |
+| HTML | 4 | 10,113 | 1.5% |
 | GLSL | 1 | 6,035 | 0.9% |
-| Shell | 6 | 5,084 | 0.8% |
+| Shell | 6 | 5,084 | 0.7% |
 
 ## 操作 · Controls
 
 | 按键 | 操作 |
 |---|---|
+| B | 记录仪广角 / 平稳步行 · Bodycam / steady view |
 | WASD / Shift | 行走与快走 · Walk / run |
 | 鼠标 / Esc | 环顾与释放指针 · Look / release |
 | 1–8 / R | 切换机位与回站 · Viewpoints / reset |
 | M / T | 环境声音与时段 · Sound / time of day |
 | C / Space | 电影巡游与暂停 · Tour / pause |
 | G / H / P | 保存图片、隐藏界面、性能 · Screenshot / HUD / stats |
+
+从影集点击「第一人称」进入，单击画面锁定鼠标。镜头随实际步幅起伏，穿过低矮车门时自动降低视高。按 M 开启脚步与环境声。开启系统的减少动态效果可停用头部晃动。
 
 触屏左侧移动，右侧环顾。首次加载约 20 MB，需要支持 WebGL 2 和浮点颜色缓冲的浏览器。若运行不流畅，可在右上角设置降低反射或画质。
 

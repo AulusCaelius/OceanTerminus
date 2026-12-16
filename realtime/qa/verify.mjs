@@ -229,7 +229,7 @@ await check('touch',{width:390,height:844,dpr:2,isMobile:true,hasTouch:true},asy
   mark('Small phone bounds')
 })
 await check('public',{reducedMotion:'reduce'},async({page,go,button,snap,mark})=>{
-  await go('')
+  await go('index.html')
   assert.equal(await page.evaluate(()=>typeof window.ocean),'undefined')
   assert(await page.locator('#hud.stopped').count())
   assert(await page.locator('#auto').isChecked())

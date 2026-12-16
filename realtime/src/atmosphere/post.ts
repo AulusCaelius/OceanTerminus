@@ -109,9 +109,33 @@ const blur = /* glsl */ `
     gl_FragColor = vec4(sum,1.0);
   }`
 
+// Log-average metering in linear HDR, before bloom. Accumulate EV in two
+// 1x1 RGBA16F targets; no synchronous GPU readback or full-size extra pass.
+const meter = /* glsl */ `
+  uniform sampler2D uColor, uPrevious;
+  uniform float uDelta, uDay;
+  void main(){
+    float sum=0.0, weights=0.0;
+    for(int j=0;j<8;j++) for(int i=0;i<12;i++){
+      vec2 p=(vec2(float(i),float(j))+0.5)/vec2(12.0,8.0);
+      vec2 q=p-vec2(0.5,0.46);
+      float w=1.0/(1.0+13.0*dot(q,q));
+      vec3 sampleRGB=texture2D(uColor,p).rgb;
+      float y=dot(sampleRGB,vec3(.2126,.7152,.0722));
+      sum+=w*log2(clamp(y,.012,1.6));
+      weights+=w;
+    }
+    float target=clamp((log2(mix(.055,.245,uDay))-sum/weights)*.68,-.82,1.15);
+    float ev=texture2D(uPrevious,vec2(.5)).r;
+    float speed=target<ev?4.2:1.65;
+    float nextEV=uDelta<0.0?target:mix(ev,target,1.0-exp(-speed*uDelta));
+    gl_FragColor=vec4(nextEV,0.0,0.0,1.0);
+  }`
+
 const composite = /* glsl */ `
   ${depthFunctions}
-  uniform sampler2D uColor, uAO, uGlow;
+  uniform sampler2D uColor, uAO, uGlow, uExposure;
+  uniform float uBody, uNoise;
   uniform vec2 uAOSize;
   uniform float uHasAO, uBloom, uDay, uGrade, uAA;
   float luma(vec3 c) { return dot(c,vec3(0.2126,0.7152,0.0722)); }
@@ -123,10 +147,10 @@ const composite = /* glsl */ `
     return vec2(s.r * w, w);
   }
 
-  float ambient() {
-    vec2 pos = tex * uAOSize - 0.5;
+  float ambient(vec2 uv) {
+    vec2 pos = uv * uAOSize - 0.5;
     vec2 i = floor(pos) + 0.5, f = fract(pos);
-    float z = depthAt(tex);
+    float z = depthAt(uv);
     vec2 sum = bilateral(i, z, (1.0-f.x)*(1.0-f.y)) +
       bilateral(i + vec2(1.0,0.0), z, f.x*(1.0-f.y)) +
       bilateral(i + vec2(0.0,1.0), z, (1.0-f.x)*f.y) +
@@ -134,26 +158,39 @@ const composite = /* glsl */ `
     return sum.x / max(0.09,sum.y);
   }
 
-  vec3 edgeFilter(vec3 c) {
+  vec3 edgeFilter(vec3 c,vec2 uv) {
     vec2 x = vec2(uPixel.x,0.0), y = vec2(0.0,uPixel.y);
-    float l = luma(texture2D(uColor,tex-x).rgb);
-    float r = luma(texture2D(uColor,tex+x).rgb);
-    float t = luma(texture2D(uColor,tex+y).rgb);
-    float b = luma(texture2D(uColor,tex-y).rgb);
+    float l = luma(texture2D(uColor,uv-x).rgb);
+    float r = luma(texture2D(uColor,uv+x).rgb);
+    float t = luma(texture2D(uColor,uv+y).rgb);
+    float b = luma(texture2D(uColor,uv-y).rgb);
     vec2 tangent = vec2(t-b,r-l);
     float energy = length(tangent);
     vec2 offset = tangent * uPixel * 0.64 / max(0.001,energy);
-    vec3 pair = (texture2D(uColor,tex-offset).rgb + texture2D(uColor,tex+offset).rgb)*0.5;
+    vec3 pair = (texture2D(uColor,uv-offset).rgb + texture2D(uColor,uv+offset).rgb)*0.5;
     return mix(c, pair, 0.74 * smoothstep(0.035,0.18,energy));
   }
 
   void main() {
-    vec3 rgb = texture2D(uColor,tex).rgb;
-    if (uAA > 0.0) rgb = edgeFilter(rgb);
-    if (uHasAO > 0.0) rgb *= 1.0 - vec3(1.0,0.94,0.84) * ambient();
-    if (uBloom > 0.0) rgb += texture2D(uGlow,tex).rgb * uBloom;
+    vec2 uv=tex;
+    vec2 sensor=(tex-.5)*2.0;
+    vec2 aspect=uPixel.yx/max(uPixel.x,uPixel.y);
+    float radius=dot(sensor*aspect,sensor*aspect)/dot(aspect,aspect);
+    // Inverse barrel projection, cropped so even corner taps stay in bounds.
+    if(uBody>0.0) uv=.5+(tex-.5)*(.918+.076*radius);
+    vec3 rgb = texture2D(uColor,uv).rgb;
+    if (uAA > 0.0) rgb = edgeFilter(rgb,uv);
+    if (uHasAO > 0.0) rgb *= 1.0 - vec3(1.0,0.94,0.84) * ambient(uv);
+    if (uBloom > 0.0) rgb += texture2D(uGlow,uv).rgb * uBloom;
     rgb = max(rgb, vec3(0.0));
-    if (uGrade > 0.0) {
+    if (uBody>0.0) {
+      rgb*=exp2(texture2D(uExposure,vec2(.5)).r);
+      rgb*=1.0-.27*radius*radius;
+      float gray=luma(rgb);
+      rgb=mix(vec3(gray),rgb,.81);
+      rgb=rgb*vec3(.987,1.0,1.014)+vec3(.001,.002,.003);
+      rgb*=mix(.78,1.08,smoothstep(0.,.32,gray));
+    } else if (uGrade > 0.0) {
       float y = luma(rgb);
       rgb = mix(vec3(y),rgb,1.048);
       rgb = max(rgb,vec3(0.0));
@@ -173,6 +210,13 @@ const composite = /* glsl */ `
     #include <colorspace_fragment>
     float dither = fract(52.9829189 * fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715)))) - 0.5;
     gl_FragColor.rgb += dither / 255.0;
+    if(uBody>0.0){
+      vec3 p=fract(vec3(gl_FragCoord.xyx+uNoise)*vec3(.1031,.1030,.0973));
+      p+=dot(p,p.yzx+33.33);
+      float grain=fract((p.x+p.y)*p.z)-.5;
+      float tone=luma(gl_FragColor.rgb);
+      gl_FragColor.rgb+=grain*mix(.055,.016,smoothstep(.08,.88,tone));
+    }
   }`
 
 type Effects = { ao: boolean, contact: boolean, bloom: boolean, grade: boolean }
@@ -192,7 +236,11 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
   ao.texture.name = 'Terminus • occlusion & linear depth'
   bloom.texture.name = 'Terminus • bloom'
   intermediate.texture.name = 'Terminus • horizontal blur'
+  let exposure=new WebGLRenderTarget(1,1,{type:HalfFloatType,depthBuffer:false})
+  let previous=exposure.clone(),clock=0
   const uniforms = {
+    uExposure:{value:exposure.texture}, uPrevious:{value:previous.texture},
+    uBody:{value:0}, uNoise:{value:0}, uDelta:{value:0},
     uPixel: { value: new Vector2() },
     uZ: { value: z },
     uColor: { value: color.texture },
@@ -221,6 +269,7 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
   const blurPass = pass('Terminus • bloom blur', blur, {
     uSource: { value: bloom.texture }, uAxis: { value: new Vector2() },
   })
+  const metering=pass('Terminus • automatic exposure',meter)
   const output = pass('Terminus • print', composite)
   const tri = new Mesh(geometry, output)
   tri.frustumCulled = false
@@ -286,7 +335,7 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
     renderer.setRenderTarget(target)
     renderer.render(screen,ortho)
   }
-  function render() {
+  function render(bodycam:boolean,dt:number,reduced:boolean) {
     renderer.setRenderTarget(color)
     renderer.render(scene,camera)
     uniforms.uContact.value = effects.contact && quality === 'high' ? climate.sun.shadow.intensity : 0
@@ -303,6 +352,18 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
       blurPass.uniforms.uAxis.value.set(0, 1.5 / bloom.height)
       draw(blurPass,bloom)
     }
+    if(bodycam){
+      uniforms.uDelta.value=uniforms.uBody.value?dt:-1
+      clock=(clock+dt)%32
+      uniforms.uNoise.value=reduced?0:Math.floor(clock*24)
+      uniforms.uPrevious.value=previous.texture
+      draw(metering,exposure)
+      uniforms.uExposure.value=exposure.texture
+      const old=previous
+      previous=exposure
+      exposure=old
+    }
+    uniforms.uBody.value=Number(bodycam)
     draw(output,null)
   }
   setQuality(quality)
@@ -311,6 +372,7 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
     get compact() { return color.texture.type === UnsignedInt101111Type },
     settings() {
       return {
+        bodycam: !!uniforms.uBody.value,
         storage: color.texture.type === UnsignedInt101111Type ? 'R11F_G11F_B10F' : 'RGBA16F',
         samples: color.samples, edgeFilter: !color.samples, ambientTaps: uniforms.uHasAO.value * uniforms.uCount.value,
         aoSize: [ao.width, ao.height], contact: !!uniforms.uContact.value && !!uniforms.uHasAO.value,
@@ -319,7 +381,7 @@ export function createPost(renderer: WebGLRenderer, scene: Scene, camera: Perspe
     },
     dispose() {
       geometry.dispose()
-      for (const item of [color, ao, bloom, intermediate, aoPass, brightPass, blurPass, output]) item.dispose()
+      for (const item of [metering, exposure, previous, color, ao, bloom, intermediate, aoPass, brightPass, blurPass, output]) item.dispose()
     },
   }
 }

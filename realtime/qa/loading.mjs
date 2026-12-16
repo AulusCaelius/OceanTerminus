@@ -1,7 +1,7 @@
 import {openBrowser,root} from './browser.mjs'
 import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
-const [name,url='http://127.0.0.1:4176/']=process.argv.slice(2)
+const [name,url='http://127.0.0.1:4176/index.html']=process.argv.slice(2)
 assert(/^[\w-]+$/.test(name))
 const dir=root+'/validation/release/'+name
 mkdirSync(dir,{recursive:true})

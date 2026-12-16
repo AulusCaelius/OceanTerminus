@@ -91,6 +91,7 @@ export function createWalk(ground: ReturnType<typeof buildGround>, pos: Vector3)
     if (riding) pos.x+=trainX-previousX
     previousX=trainX
     const open=doorOpen>=.95 && Math.abs(trainX)<.01
+    let travel=0
     if (!open && pos.z<edge && pos.z>-.36) {
       // Don't leave the eye inside a closing leaf, even after a timeline seek.
       const target=riding ? -.38 : .25
@@ -98,6 +99,7 @@ export function createWalk(ground: ReturnType<typeof buildGround>, pos: Vector3)
       pos.z+=(target-pos.z)*nudge
       footY=boardingEyeBase(pos.z)
     } else if (dx || dz) {
+      const startX=pos.x,startZ=pos.z
       // Bound travel per collision test even at 10 FPS. Resolve the free axis
       // separately at a collision to let diagonal movement slide along walls.
       const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/(riding ? .044 : .055)))
@@ -108,8 +110,10 @@ export function createWalk(ground: ReturnType<typeof buildGround>, pos: Vector3)
         if (sx && advance(pos.x+sx,pos.z,trainX,open)) continue
         if (side) advance(pos.x,pos.z+side,trainX,open)
       }
+      travel=Math.hypot(pos.x-startX,pos.z-startZ)
     }
     pos.y+=(footY+eyeHeight-pos.y)*(1-Math.exp(-dt*15))
+    return travel
   }
 
   return { place, move, get boarded() { return riding } }

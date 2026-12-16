@@ -103,9 +103,21 @@ export function buildSoundscape(ctx:BaseAudioContext, now:()=>number = () => ctx
     strike(t,733,level*.27,.002,.075,.64)
   }
 
+  function footfall(t:number,level:number,aboard:boolean){
+    const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain()
+    src.buffer=bed
+    filter.type='lowpass'
+    filter.frequency.setValueAtTime(aboard?680:1350,t)
+    filter.frequency.exponentialRampToValueAtTime(145,t+.11)
+    gain.gain.setValueAtTime(0,t)
+    gain.gain.linearRampToValueAtTime(.17*level,t+.009)
+    gain.gain.exponentialRampToValueAtTime(.0001,t+.18)
+    src.connect(filter).connect(gain).connect(main)
+    src.start(t,t%8,.19)
+  }
   let oldX=NaN, oldDoor=0, oldSpeed=0, travelled=0, hiss=0
   let lastFrame=-1
-  function update(dt:number,camera:PerspectiveCamera,trainX:number,speed:number,door:number) {
+  function update(dt:number,camera:PerspectiveCamera,trainX:number,speed:number,door:number,step=0) {
     const t=now()
     const x=camera.position.x,z=camera.position.z,y=camera.position.y
     const v=Math.abs(speed)
@@ -114,6 +126,7 @@ export function buildSoundscape(ctx:BaseAudioContext, now:()=>number = () => ctx
     const dz=-.9-z
     const d=Math.hypot(dx,y-1.8,dz)
     const aboard=dx===0 && z<-.17 && z>-1.72 && y>1 && y<2.9
+    if(step>0)footfall(t,step,aboard)
     const q=camera.quaternion
     // Right vector from the live view, avoiding stale matrixWorld on a camera switch.
     const rightX=1-2*(q.y*q.y+q.z*q.z), rightZ=2*(q.x*q.z-q.w*q.y)
@@ -226,8 +239,8 @@ export function createSound() {
       wanted=enabled
       sync()
     },
-    update(dt:number,camera:PerspectiveCamera,trainX:number,speed:number,doorOpen:number) {
-      if (wanted && !document.hidden && ctx?.state==='running') sound?.update(dt,camera,trainX,speed,doorOpen)
+    update(dt:number,camera:PerspectiveCamera,trainX:number,speed:number,doorOpen:number,step=0) {
+      if (wanted && !document.hidden && ctx?.state==='running') sound?.update(dt,camera,trainX,speed,doorOpen,step)
     },
     get audible() { return wanted && !document.hidden && ctx?.state==='running' },
     dispose() {
