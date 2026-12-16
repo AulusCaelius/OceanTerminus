@@ -7,14 +7,23 @@
   <meta name="description" content="海边终着站。搭乘一列绿色电车，漫步在樱花、木造站房和春日海岸之间。">
   <title>海边终着站 · Ocean Terminus</title>
   <link rel="icon" href="data:,">
-  <style>*{box-sizing:border-box}html,body,#world{width:100%;height:100%;margin:0;overflow:hidden}body{color:#fff;background:#153c3e;font-family:system-ui,sans-serif}canvas{outline:none;display:block}#load{text-align:center;background:#153c3e;place-content:center;gap:16px;display:grid;position:absolute;inset:0}#load[hidden]{display:none}#load strong{letter-spacing:.15em;font:500 30px Songti SC,serif}#load progress{accent-color:#e9ca96;width:270px;max-width:80vw;height:4px}#load small{color:#f4e8d8;font-size:13px}</style>
-  <script type="module" crossorigin src="./assets/index-DqFbdLe7.js"></script>
+  <style>*{box-sizing:border-box}html,body,#world{width:100%;height:100%;margin:0;overflow:hidden}body{color:#fff;background:#153c3e;font-family:system-ui,sans-serif}canvas{outline:none;display:block}#load{text-align:center;background:#153c3e;place-content:center;gap:16px;display:grid;position:absolute;inset:0}#load[hidden]{display:none}#load strong{letter-spacing:.15em;font:500 30px Songti SC,serif}#load{z-index:10;background:radial-gradient(at 50% 30%,#22565a,#102f34);justify-items:center}#load [hidden]{display:none}#load .meter{font-variant-numeric:tabular-nums;width:min(80vw,380px)}#load .line{justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;display:flex}#load b{color:#ffdb97;font-size:21px}#load progress{appearance:none;background:#ffffff35;border:0;border-radius:8px;width:100%;height:10px;display:block;overflow:hidden}#load progress::-webkit-progress-bar{background:0 0}#load progress::-webkit-progress-value{background:#ffdb97;border-radius:8px}#load progress::-moz-progress-bar{background:#ffdb97;border-radius:8px}#load .detail{color:#cae5e4;margin-top:12px;font-size:13px;display:block}#load svg{color:#fffaf0;width:58px}#load svg circle{animation:1.6s ease-in-out infinite alternate shine}@keyframes shine{to{opacity:.45}}@media (prefers-reduced-motion:reduce){#load svg circle{animation:none}}#load small{color:#f4e8d8;font-size:13px}</style>
+  <script type="module" crossorigin src="./assets/index--hx9eMt8.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-BnuC7SLg.js">
   <link rel="stylesheet" crossorigin href="./assets/index-Bg4AmFCg.css">
 </head>
 <body>
   <main id="world"></main>
   <aside id="hud" hidden></aside>
-  <div id="load" role="status"><strong>海边终着站</strong><progress max="100" value="4"></progress><small>正在准备海岸线…</small><button hidden type="button">重新加载</button></div>
+  <div id="load">
+    <svg aria-hidden="true" viewBox="0 0 56 48" fill="none"><circle cx="28" cy="15" r="11" fill="#ffdb97"/><path d="M3 31q6-5 12 0t12 0 12 0 12 0M9 39q6-5 12 0t12 0 12 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <strong>海边终着站</strong>
+    <div class="meter">
+      <div class="line"><small role="status">正在启动场景…</small><b aria-hidden="true">0%</b></div>
+      <progress aria-label="场景加载进度" max="100" value="0"></progress>
+      <span class="detail">正在加载渲染引擎…</span>
+    </div>
+    <button hidden type="button">重新加载</button>
+  </div>
 </body>
 </html>
