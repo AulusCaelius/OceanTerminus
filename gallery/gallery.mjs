@@ -109,6 +109,7 @@ async function start(){
     if(movie) {
       if(!video.hasAttribute('poster'))video.poster=video.dataset.poster
       document.title='从午后到晚灯 · 海边终着站'
+      $('#live').firstChild.textContent='电影巡游'
       $('#live').href='../?film'
       return
     }
@@ -120,7 +121,8 @@ async function start(){
     const [label,hour]=periods[sky]
     const current='media/'+id+'-'+sky+'.png'
     $('#album').href='#'+id+'/'+(split?'compare':sky)
-    $('#live').href='../?view='+id+'&hour='+hour
+    $('#live').firstChild.textContent='第一人称'
+    $('#live').href='../?bodycam&view='+id+'&hour='+hour
     $('#number').textContent=pad(index+1)
     $('#name').textContent=name
     $('#kana').textContent=jp

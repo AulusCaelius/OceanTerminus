@@ -163,7 +163,7 @@ async function show(){
       $('#trail').textContent=style.title
       $('#distance').textContent=route.metres.toFixed(1)+' m'
       $('#brief').textContent=style.brief
-      $('#live').href='../?view=walk&hour='+(route.key==='park'?'20.5':'15')
+      $('#live').href='../?bodycam&view=walk&hour='+(route.key==='park'?'20.5':'15')
       for(const key of ['#border','#current'])$(key).setAttribute('d',line(route.path))
       pins.forEach(pin=>pin.remove())
       $('#stops').replaceChildren()
