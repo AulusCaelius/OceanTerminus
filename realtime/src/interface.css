@@ -1,0 +1,116 @@
+#hud{--paper:#fffaf0;--ink:#133e40;--zone:max(22px,min(3.2vw,4.3vh));--shadow:0 1px 6px #07233194;--film:#0c293d65;position:fixed;inset:0;color:var(--paper);pointer-events:none;user-select:none;-webkit-user-select:none;font-family:"PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+#hud::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#061c3057,transparent min(25vh,172px),transparent calc(100% - min(32vh,199px)),#06213387)}
+#hud [hidden],#load [hidden]{display:none!important}
+#load{justify-items:center;padding-inline:20px}
+#load small{max-width:min(35em,84vw);line-height:1.6;overflow-wrap:anywhere}
+#load button{min-height:42px;padding:0 24px;border-radius:24px;color:#133e40;background:#fffaf0;font-weight:600;font-size:14px}
+#load button:hover{background:#f7dda7}
+button,select,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:none;line-height:1;padding:0;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button:disabled{cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd87d;outline-offset:4px}
+#hud button,#hud dialog{pointer-events:auto}
+#hud svg{width:21px;height:21px;flex-shrink:0}
+#hud header,#hud .bottom{left:max(var(--zone),env(safe-area-inset-left));right:max(var(--zone),env(safe-area-inset-right));position:absolute;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#hud header{top:max(var(--zone),env(safe-area-inset-top))}
+#hud .bottom{bottom:max(var(--zone),env(safe-area-inset-bottom))}
+.brand{gap:14px;text-align:left;text-shadow:var(--shadow);font:700 clamp(20px,2vw,32px)/1.14 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.12em}
+#hud .brand .crest{width:51px;height:51px;filter:drop-shadow(0 2px 5px #173f5170)}
+.brand small{display:block;font:600 10px/1.45 "Avenir Next",system-ui;letter-spacing:.26em;margin-top:6px}
+#hud nav,.actions,.rail,.compass,.options-row{display:flex;align-items:center;gap:10px}
+#hud .rail{position:absolute;left:max(var(--zone),env(safe-area-inset-left));top:calc(max(var(--zone),env(safe-area-inset-top)) + 70px)}
+.round,.pill{font-size:14px;font-weight:550;letter-spacing:.025em;background:var(--film);box-shadow:inset 0 0 0 1px #ffffff50,0 2px 13px #041f3110;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px);text-shadow:0 1px 5px #0a1a2f61;border-radius:32px;height:45px;padding:0 18px;font-variant-numeric:tabular-nums;transition:background-color .2s,box-shadow .2s,transform .2s}
+.round{width:45px;padding:0}
+#hud .rail button{background:#11343989;padding:0 13px;height:32px;font-size:12px;gap:7px}
+#hud .rail svg{width:16px;height:16px}
+#hud .actions .pill{padding:0 24px;font-size:15px;height:49px;letter-spacing:.055em}
+#hud .primary{background:var(--paper);color:var(--ink);text-shadow:none}
+#hud nav.travel{gap:18px}
+.location{display:grid;grid-template-columns:1fr auto;gap:6px 8px;justify-items:start;text-align:left;text-shadow:var(--shadow)}
+.place,.compass b{font:600 23px/1.24 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.085em}
+.eyebrow,.compass small{grid-column:1/-1;font:600 11px/1.1 "Avenir Next",system-ui;letter-spacing:.16em}
+#hud .location svg{width:16px;height:16px}
+#hud .compass{display:none;align-items:flex-start;flex-direction:column;gap:5px;text-shadow:var(--shadow)}
+#hud[data-mode="view"] [data-do="exit"],#hud:not([data-mode="view"]) .travel,#hud:not([data-mode="view"]) [data-do="walk"],#hud[data-mode="film"] [data-do="exit"],#hud[data-mode="film"] .rail{display:none}
+#hud:not([data-mode="view"]) .compass{display:flex}
+.reticle{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5px;height:5px;background:#ffffffae;border-radius:50%;box-shadow:0 0 3px #0c3348}
+#hud.locked .reticle{display:block}
+#hud .metrics,#hud .notice{position:absolute;left:50%;transform:translateX(-50%);background:#0e2a39c9;padding:10px 20px;border-radius:20px;font-size:13px;white-space:nowrap}
+#hud .notice{bottom:16%;max-width:94%;white-space:normal;line-height:1.6;text-align:center}
+.notice:empty{display:none}
+#hud .metrics{top:19%;font:12px/1.2 monospace}
+#hud::before,#hud header,#hud .bottom,#hud .rail{transition:opacity .5s}
+#hud.quiet::before,#hud.quiet>*,#hud.faded::before,#hud.faded>header,#hud.faded .bottom,#hud.faded .rail{opacity:0;visibility:hidden}
+#hud dialog{color:var(--ink);background:var(--paper);padding:0;width:min(390px,calc(100vw - 32px));border-radius:24px;border:0;box-shadow:0 24px 100px #0005;max-height:calc(100dvh - 32px);overscroll-behavior:contain}
+#hud dialog::backdrop{background:#00162156;backdrop-filter:blur(3px)}
+.paper{padding:26px}
+.close{position:absolute;top:20px;right:20px;width:36px;height:36px;background:#15394110;border-radius:50%}
+#hud h2,#hud h3{margin:0 0 20px;font:700 23px "Songti SC",STSong,serif;letter-spacing:.08em}
+#hud h3{font-size:17px;margin-bottom:9px}
+.paper p{font-size:13px;line-height:1.7;letter-spacing:.02em;margin:6px 0}
+.paper kbd{font:bold 12px system-ui;padding:1px 4px;background:#14383910;border-radius:4px}
+.paper hr{border:0;border-top:1px solid #36686924;margin:18px auto}
+#hud .time,.grid,.auto,.periods{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:10px}
+#hud input{accent-color:#17655e}
+#hour{width:100%;margin:14px 0}
+#hhmm{font-variant-numeric:tabular-nums}
+.periods button,.plain{justify-content:center;height:38px;font-size:13px;background:#115b5110;flex:1;border-radius:10px}
+.periods{margin-bottom:20px}
+.grid label{flex:1;display:flex;align-items:center;justify-content:space-between}
+.grid select{padding:6px 10px;border:1px solid #173b4138;background:none;border-radius:8px;min-width:64px}
+.auto{margin:15px 0;justify-content:start;cursor:pointer;font-size:13px}
+.auto input{margin:0;width:17px;height:17px}
+.auto small{margin-left:auto;font-variant-numeric:tabular-nums;color:#45615f}
+.options-row{margin-top:18px}
+#hud .plain svg{width:17px;height:17px}
+.list{display:grid;gap:4px}
+.list button{padding:14px 10px;justify-content:flex-start;gap:14px;font-size:15px;border-radius:10px;min-height:44px}
+.list span{margin-left:auto;font-size:12px;opacity:.76}
+.list button[aria-current=true]{background:var(--ink);color:var(--paper)}
+.touch-hint{display:none}
+@media(hover:hover){
+  #hud .round:hover,#hud .pill:enabled:hover{background:#102c3abc;transform:translateY(-2px)}
+  #hud .primary:enabled:hover{background:#ffedbf}
+  #hud dialog button:not([aria-current=true]):hover{background:#19554320}
+}
+@media(pointer:coarse){.touch-hint{display:block}}
+@media(max-width:780px){
+  #hud{--zone:16px}
+  #hud nav,.actions{gap:6px}
+  #hud .actions .pill{padding:0 17px;height:44px;font-size:14px}
+  #hud nav.travel{gap:10px}
+  .round,.pill{height:41px;font-size:13px}
+  .pill{padding:0 12px;gap:6px}
+  .round{width:41px}
+  #hud .brand .crest{width:38px;height:38px}
+  #hud .rail{top:calc(max(var(--zone),env(safe-area-inset-top)) + 52px)}
+  .brand{gap:8px;font-size:19px}
+  .brand small{font-size:8px;margin-top:4px;letter-spacing:.18em}
+  .place,.compass b{font-size:19px}
+}
+@media(max-width:580px){
+  #hud .bottom{flex-direction:column;gap:18px}
+  #hud[data-mode=walk] .bottom,#hud[data-mode=fly] .bottom{align-items:flex-start}
+  #hud .actions{gap:9px}
+  #hud .actions .pill{padding:0 19px}
+  #hud .travel{justify-content:space-between;width:100%}
+  #hud .location{gap:4px 7px;justify-items:center}
+  #hud .compass{padding-left:9px}
+  #hud .brand .crest{display:none}
+  #hud .notice{bottom:25%;width:max-content}
+  #hud .rail{top:calc(max(var(--zone),env(safe-area-inset-top)) + 55px)}
+}
+@media(max-width:375px),(max-height:460px){
+  #hud{--zone:12px}
+  #hud .actions .pill{padding:0 11px;font-size:13px}
+  #hud .pill svg{width:17px;height:17px}
+  .round{height:37px;width:37px}
+  .place,.compass b{font-size:16px}
+  .brand{font-size:17px}
+  .paper{padding:20px}
+  .grid label{flex:1 1 auto;white-space:nowrap;gap:6px}
+  .grid select{min-width:56px;padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  #hud *,#hud::before{transition:none!important}
+}

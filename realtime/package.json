@@ -1,0 +1,27 @@
+{
+  "name": "ocean-terminus",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5176 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1 --port 4176 --strictPort",
+    "capture": "node qa/capture.mjs",
+    "bench": "node qa/benchmark.mjs",
+    "verify": "node qa/verify.mjs",
+    "film": "node qa/render.mjs",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "meshoptimizer": "1.1.1",
+    "playwright-core": "1.66.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  }
+}
