@@ -1,0 +1,19 @@
+{
+  "blender": "5.2.3 LTS",
+  "stage": "v4",
+  "sourceSHA256": "f902d44957287ee7ed850490bf1ce5b422019cb28a33514bc7aacdbe952f1831",
+  "glbSHA256": "27df371654a09b856f5c538632968b900b118a233be095f8b0996bf8f7cc1fce",
+  "fileBytes": 25622308,
+  "meshNodes": 289,
+  "primitives": 696,
+  "materials": 206,
+  "triangles": 755423,
+  "excluded": [
+    "Sakura_Petals",
+    "Sea_Bed",
+    "Sea_Foam",
+    "Sea_Water",
+    "Sky_Clouds_Cumulus_Hero",
+    "Sky_Seagulls"
+  ]
+}

@@ -1,0 +1,1713 @@
+{
+  "passed": true,
+  "device": {
+    "description": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
+    "dpr": 1,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "width": 1440,
+    "height": 810,
+    "version": "159.0.8154.60"
+  },
+  "log": [
+    {
+      "id": "platform",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253837,
+        2.16,
+        1.3295166498899411
+      ],
+      "direction": [
+        -0.9977138590379748,
+        -0.039280073190471484,
+        -0.0549921024666601
+      ],
+      "quaternion": [
+        -0.014267387281801281,
+        0.687241144305855,
+        0.013502651626328766,
+        0.726163707184811
+      ],
+      "fov": 64,
+      "elapsed": 7.93499999999999,
+      "railTime": 7.93499999999999,
+      "train": {
+        "t": 7.934999999999988,
+        "x": 0,
+        "speed": 0,
+        "door": 1,
+        "state": "可上车",
+        "next": 18,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": false,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 273,
+        "calls": 177,
+        "triangles": 2936282,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "step",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253837,
+        2.16,
+        1.3295166498899411
+      ],
+      "direction": [
+        5.546830995175713e-17,
+        -0.039280073190471484,
+        -0.9992282401184184
+      ],
+      "quaternion": [
+        -0.019643827040342822,
+        -2.7750219938979426e-17,
+        -5.452257267985711e-19,
+        0.9998070414130964
+      ],
+      "fov": 64,
+      "elapsed": 8.945489287614137,
+      "railTime": 8.945489287614137,
+      "train": {
+        "t": 8.945489287614137,
+        "x": 0,
+        "speed": 0,
+        "door": 1,
+        "state": "可上车",
+        "next": 17,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": false,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 349,
+        "calls": 50,
+        "triangles": 1059298,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "board",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253837,
+        2.4799999955793113,
+        -1.0548833494657412
+      ],
+      "direction": [
+        5.546830995175713e-17,
+        -0.039280073190471484,
+        -0.9992282401184184
+      ],
+      "quaternion": [
+        -0.019643827040342822,
+        -2.7750219938979426e-17,
+        -5.452257267985711e-19,
+        0.9998070414130964
+      ],
+      "fov": 64,
+      "elapsed": 10.82548928761413,
+      "railTime": 10.82548928761413,
+      "train": {
+        "t": 10.825489287614133,
+        "x": 0,
+        "speed": 0,
+        "door": 1,
+        "state": "可上车",
+        "next": 15,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 482,
+        "calls": 133,
+        "triangles": 2818669,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "aisle",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253837,
+        2.4799999999999995,
+        -1.0548833494657412
+      ],
+      "direction": [
+        -0.9992282401184183,
+        -0.03928007319047148,
+        -3.3306690738754706e-16
+      ],
+      "quaternion": [
+        -0.013890283308682078,
+        0.7069703388612597,
+        0.013890283308682076,
+        0.7069703388612598
+      ],
+      "fov": 64,
+      "elapsed": 11.872686838810726,
+      "railTime": 11.872686838810726,
+      "train": {
+        "t": 11.872686838810722,
+        "x": 0,
+        "speed": 0,
+        "door": 1,
+        "state": "可上车",
+        "next": 14,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 559,
+        "calls": 176,
+        "triangles": 2935530,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "cab",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -2.6981779205396,
+        2.48,
+        -1.0548833494657412
+      ],
+      "direction": [
+        -0.9992282401184183,
+        -0.03928007319047148,
+        -3.3306690738754706e-16
+      ],
+      "quaternion": [
+        -0.013890283308682078,
+        0.7069703388612597,
+        0.013890283308682076,
+        0.7069703388612598
+      ],
+      "fov": 64,
+      "elapsed": 13.952686838810719,
+      "railTime": 13.952686838810719,
+      "train": {
+        "t": 13.95268683881072,
+        "x": 0,
+        "speed": 0,
+        "door": 1,
+        "state": "可上车",
+        "next": 12,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 706,
+        "calls": 173,
+        "triangles": 2925197,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "open",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253822,
+        2.48,
+        -1.0548833494657412
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 17.079884390007322,
+      "railTime": 17.079884390007322,
+      "train": {
+        "t": 17.079884390007322,
+        "x": 0,
+        "speed": 0,
+        "door": 1,
+        "state": "可上车",
+        "next": 8,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 930,
+        "calls": 182,
+        "triangles": 3088242,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "closing",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253822,
+        2.48,
+        -1.0548833494657412
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 22.120000000000076,
+      "railTime": 22.120000000000076,
+      "train": {
+        "t": 22.120000000000076,
+        "x": 0,
+        "speed": 0,
+        "door": 0.5236763376584914,
+        "state": "关门",
+        "next": 3,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 1286,
+        "calls": 70,
+        "triangles": 1150072,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "closed",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253822,
+        2.48,
+        -1.0548833494657412
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 24.150000000000027,
+      "railTime": 24.150000000000027,
+      "train": {
+        "t": 24.150000000000034,
+        "x": 0,
+        "speed": 0,
+        "door": 0,
+        "state": "即将发车",
+        "next": 1,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 1432,
+        "calls": 70,
+        "triangles": 1150072,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "barrier",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.825801729426976,
+        2.4795672834944598,
+        -0.36013862126108626
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 25.51000000000004,
+      "railTime": 25.51000000000004,
+      "train": {
+        "t": 25.510000000000048,
+        "x": -0.015603806001593867,
+        "speed": -0.09075343105308509,
+        "door": 0,
+        "state": "离站",
+        "next": 52,
+        "inbound": false,
+        "out": true
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 1530,
+        "calls": 182,
+        "triangles": 3088242,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "outbound",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -25.804378003636394,
+        2.4795668912445015,
+        -0.36013862126108626
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 32.0000000000001,
+      "railTime": 32.0000000000001,
+      "train": {
+        "t": 32.0000000000001,
+        "x": -24.99418008021101,
+        "speed": -8.653261642519812,
+        "door": 0,
+        "state": "离站",
+        "next": 45,
+        "inbound": false,
+        "out": true
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 1985,
+        "calls": 141,
+        "triangles": 2640974,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "travel",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -92.7038033450144,
+        2.4795668912445015,
+        -0.36013862126108626
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 38.000000000000085,
+      "railTime": 38.000000000000085,
+      "train": {
+        "t": 38.000000000000085,
+        "x": -91.89360542158902,
+        "speed": -11.658172971825726,
+        "door": 0,
+        "state": "离站",
+        "next": 39,
+        "inbound": false,
+        "out": true
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 2405,
+        "calls": 99,
+        "triangles": 2126413,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "turn",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -148.8101979234254,
+        2.4795668912445015,
+        -0.36013862126108626
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 51.00000000000021,
+      "railTime": 51.00000000000021,
+      "train": {
+        "t": 51.00000000000023,
+        "x": -148,
+        "speed": 0,
+        "door": 0,
+        "state": "折返",
+        "next": 26,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 3315,
+        "calls": 78,
+        "triangles": 1572789,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "inbound",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -114.50325312573345,
+        2.4795668912445015,
+        -0.36013862126108626
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 62.00000000000018,
+      "railTime": 62.00000000000018,
+      "train": {
+        "t": 62.00000000000017,
+        "x": -113.69305520230806,
+        "speed": 9.933591171260026,
+        "door": 0,
+        "state": "进站",
+        "next": 15,
+        "inbound": true,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 4085,
+        "calls": 84,
+        "triangles": 1828923,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "arrival",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -1.181621105813706,
+        2.4795668912445015,
+        -0.36013862126108626
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 75.4999999999994,
+      "railTime": 75.4999999999994,
+      "train": {
+        "t": 75.4999999999994,
+        "x": -0.37142318238831495,
+        "speed": 0.717469143580977,
+        "door": 0,
+        "state": "进站",
+        "next": 2,
+        "inbound": true,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 5030,
+        "calls": 182,
+        "triangles": 3088242,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "reopen",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253909,
+        2.4795668912445015,
+        -0.36013862126108626
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 80.49999999999912,
+      "railTime": 80.49999999999912,
+      "train": {
+        "t": 3.499999999999119,
+        "x": 0,
+        "speed": 0,
+        "door": 1,
+        "state": "可上车",
+        "next": 22,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": true,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 5380,
+        "calls": 182,
+        "triangles": 3088242,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "alight",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253909,
+        2.1600000000323782,
+        2.2321947842810808
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 82.30999999999902,
+      "railTime": 82.30999999999902,
+      "train": {
+        "t": 5.309999999999022,
+        "x": 0,
+        "speed": 0,
+        "door": 1,
+        "state": "可上车",
+        "next": 20,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": false,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 5512,
+        "calls": 174,
+        "triangles": 3080450,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    },
+    {
+      "id": "wall",
+      "mode": "walk",
+      "stopped": false,
+      "railRunning": true,
+      "sceneName": "",
+      "shot": -1,
+      "eye": [
+        -0.8101979234253909,
+        2.16,
+        3.522971470765238
+      ],
+      "direction": [
+        -1.0098631258159806e-15,
+        -0.039280073190471484,
+        0.9992282401184183
+      ],
+      "quaternion": [
+        -9.926449124175141e-18,
+        0.9998070414130964,
+        0.019643827040342822,
+        5.052240436752476e-16
+      ],
+      "fov": 64,
+      "elapsed": 84.78999999999888,
+      "railTime": 84.78999999999888,
+      "train": {
+        "t": 7.789999999998884,
+        "x": 0,
+        "speed": 0,
+        "door": 1,
+        "state": "可上车",
+        "next": 18,
+        "inbound": false,
+        "out": false
+      },
+      "boarded": false,
+      "hallOpen": 0,
+      "audio": false,
+      "firstLoad": 861.5999999940395,
+      "baked": true,
+      "hour": 15,
+      "crates": 51,
+      "homes": 25,
+      "foliage": [
+        17140,
+        31454,
+        14992
+      ],
+      "grove": 192,
+      "shoreRocks": 1361,
+      "treeTops": 719,
+      "seed": 54201,
+      "fps": 0,
+      "settings": {
+        "quality": "high",
+        "hour": 15,
+        "resolution": [
+          1440,
+          810
+        ],
+        "shadowSize": 3072,
+        "shadowBuffer": 3072,
+        "shadowSpan": 54,
+        "storage": "RGBA16F",
+        "samples": 4,
+        "edgeFilter": false,
+        "ambientTaps": 12,
+        "aoSize": [
+          720,
+          405
+        ],
+        "contact": true,
+        "bloom": true,
+        "grade": true,
+        "reflection": "high",
+        "reflectionSize": [
+          720,
+          405
+        ],
+        "planarActive": true
+      },
+      "adaptive": false,
+      "scale": 1,
+      "dpr": 1,
+      "render": {
+        "frame": 5687,
+        "calls": 154,
+        "triangles": 3051614,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 86,
+        "textures": 26
+      },
+      "programs": 40
+    }
+  ],
+  "requests": [
+    {
+      "ts": 1797407127754,
+      "nav": "http://127.0.0.1:4176/?qa=1&still=1&ui=1&scale=1&hour=15"
+    },
+    {
+      "url": "http://127.0.0.1:4176/assets/ocean.glb",
+      "ts": 1797407127787,
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:4176/assets/harbour.glb",
+      "ts": 1797407127787,
+      "type": "fetch"
+    },
+    {
+      "url": "http://127.0.0.1:4176/assets/hall.glb",
+      "ts": 1797407127787,
+      "type": "fetch"
+    },
+    {
+      "ts": 1797407127798,
+      "complete": "http://127.0.0.1:4176/assets/hall.glb"
+    },
+    {
+      "ts": 1797407127798,
+      "complete": "http://127.0.0.1:4176/assets/harbour.glb"
+    },
+    {
+      "ts": 1797407127820,
+      "complete": "http://127.0.0.1:4176/assets/ocean.glb"
+    }
+  ],
+  "events": []
+}

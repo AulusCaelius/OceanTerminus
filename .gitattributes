@@ -1,0 +1,13 @@
+* text=auto
+*.glb binary
+*.bin binary
+*.jpg binary
+*.sh text eol=lf
+*.command text eol=lf
+*.mjs linguist-language=JavaScript
+*.glsl linguist-language=GLSL
+realtime/src/** linguist-vendored=false
+realtime/src/world/houses.ts linguist-generated=true
+realtime/public/assets/** linguist-generated=true
+validation/** linguist-generated=true
+realtime/package-lock.json linguist-generated=true

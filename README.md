@@ -8,6 +8,17 @@ Walk through a seaside town, ride a green train over the water and follow the st
 
 沿着站台的绿色标记上车，穿过两节车厢，等电车折返回站。也可以穿过木造候车厅，上山去神社，或沿海岸走到灯塔。
 
+## 项目结构 · Project map
+
+| 目录 | 内容 |
+|---|---|
+| [realtime/src](realtime/src) | TypeScript 应用、机位、列车时钟和操作界面 |
+| [atmosphere](realtime/src/atmosphere) · [world](realtime/src/world) | 天空、海水、灯光、GLSL 材质和场景装配 |
+| [explore](realtime/src/explore) | 人物移动、碰撞、上下车与空间音效 |
+| [tools/props](tools/props) · [tools/hall](tools/hall) | Blender Python 港口道具与候车厅生成器 |
+| [tools/blender](tools/blender) | GLB 导出、Meshopt 压缩、几何检查和 C++ 遮蔽烘焙 |
+| [realtime/qa](realtime/qa) · [tools/explore](tools/explore) | 浏览器测试、巡游视频渲染与路线回放 |
+
 ## 操作 · Controls
 
 | 按键 | 操作 |
@@ -41,9 +52,18 @@ npm --prefix realtime run build
 node realtime/serve.mjs
 ```
 
-Open [localhost:4176](http://127.0.0.1:4176/). Deploy the contents of `realtime/dist` as a static site. Run the geometry and navigation tests from the repository root with `node --test --test-concurrency=1 tools/explore/*.test.mjs`.
+Open [localhost:4176](http://127.0.0.1:4176/). Deploy the contents of `realtime/dist` as a static site. Run `sh tools/check.sh` from the repository root to build the app and verify the recorded journeys.
 
-[渲染技术说明](docs/ATMOSPHERE.md) · The public edition includes the real-time application, optimized GLB assets and tests. Original Blender working files and offline film are excluded.
+## 资产制作 · Asset pipeline
+
+[建模与重建指南](docs/AUTHORING.md)　·　[光照与海面](docs/ATMOSPHERE.md)
+
+```sh
+sh tools/rebuild.sh models  # Generate editable Blender scenes for the harbour and hall
+sh tools/rebuild.sh island  # Recompute and compare vertex occlusion from the shipped GLB
+```
+
+The generators use Blender 5.2.3 LTS. Island baking requires a C++17 compiler. The original island .blend files and pre-rendered film are excluded. You can run the viewer without Blender.
 
 ![Island](preview/island.jpg)
 

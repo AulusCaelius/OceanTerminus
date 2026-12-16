@@ -5,3 +5,11 @@ __pycache__/
 *.log
 validation/performance/
 validation/logs/
+/blender_work/
+/exports/
+*.blend*
+/validation/props/
+/validation/hall/
+/validation/blender/glb-*.json
+/validation/blender/occlusion-*.json
+/validation/film/

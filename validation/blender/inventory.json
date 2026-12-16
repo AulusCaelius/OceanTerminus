@@ -1,0 +1,6836 @@
+{
+ "Sea_Water": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -1600.0,
+    450.0
+   ],
+   [
+    -1200.0,
+    900.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "materials": [
+   "Mat_Sea_Water"
+  ],
+  "type": "MESH",
+  "polys": 272
+ },
+ "Sea_Bed": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -1600.0,
+    450.0
+   ],
+   [
+    -1200.0,
+    900.0
+   ],
+   [
+    -1.25,
+    -0.48
+   ]
+  ],
+  "materials": [
+   "Mat_Sea_Bed"
+  ],
+  "type": "MESH",
+  "polys": 42
+ },
+ "Platform_Breakwater_Body": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -16.0,
+    16.0
+   ],
+   [
+    -8.6,
+    0.0
+   ],
+   [
+    -0.6,
+    0.66
+   ]
+  ],
+  "materials": [
+   "Mat_Platform_Concrete",
+   "Mat_Platform_IronDark"
+  ],
+  "type": "MESH",
+  "polys": 204
+ },
+ "Platform_Deck": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -16.0,
+    16.0
+   ],
+   [
+    -8.6,
+    -0.28
+   ],
+   [
+    0.545,
+    0.6
+   ]
+  ],
+  "materials": [
+   "Mat_Platform_Deck"
+  ],
+  "type": "MESH",
+  "polys": 660
+ },
+ "Platform_Coping": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -16.0,
+    16.0
+   ],
+   [
+    -0.28,
+    0.0
+   ],
+   [
+    0.545,
+    0.6
+   ]
+  ],
+  "materials": [
+   "Mat_Platform_Coping"
+  ],
+  "type": "MESH",
+  "polys": 832
+ },
+ "Platform_TactileStrip": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -15.598,
+    15.598
+   ],
+   [
+    -0.56,
+    -0.28
+   ],
+   [
+    0.6,
+    0.6082
+   ]
+  ],
+  "materials": [
+   "Mat_Platform_Tactile"
+  ],
+  "type": "MESH",
+  "polys": 8944
+ },
+ "Platform_BackCurb": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -16.0,
+    16.0
+   ],
+   [
+    -8.75,
+    -8.6
+   ],
+   [
+    -0.5,
+    0.72
+   ]
+  ],
+  "materials": [
+   "Mat_Platform_Concrete"
+  ],
+  "type": "MESH",
+  "polys": 20
+ },
+ "Platform_EndRailing": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -15.912,
+    14.99
+   ],
+   [
+    -8.512,
+    -0.808
+   ],
+   [
+    0.6,
+    1.5
+   ]
+  ],
+  "materials": [
+   "Mat_Platform_IronDark"
+  ],
+  "type": "MESH",
+  "polys": 289
+ },
+ "Seawall_ToeApron": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -16.0,
+    16.0
+   ],
+   [
+    0.0,
+    0.0928
+   ],
+   [
+    -0.55,
+    0.089
+   ]
+  ],
+  "materials": [
+   "Mat_Seawall_WetStone"
+  ],
+  "type": "MESH",
+  "polys": 194
+ },
+ "Seawall_Riprap": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -17.1649,
+    -15.8773
+   ],
+   [
+    -8.3303,
+    -0.9939
+   ],
+   [
+    -0.5277,
+    0.2986
+   ]
+  ],
+  "materials": [
+   "Mat_Seawall_WetStone"
+  ],
+  "type": "MESH",
+  "polys": 240
+ },
+ "Track_Bed": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -420.0,
+    16.72
+   ],
+   [
+    0.16,
+    1.64
+   ],
+   [
+    -0.5,
+    -0.025
+   ]
+  ],
+  "materials": [
+   "Mat_Track_Bed"
+  ],
+  "type": "MESH",
+  "polys": 38
+ },
+ "Track_Sleepers": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -418.415,
+    16.649
+   ],
+   [
+    0.1904,
+    1.6098
+   ],
+   [
+    -0.08,
+    0.16
+   ]
+  ],
+  "materials": [
+   "Mat_Track_Sleeper"
+  ],
+  "type": "MESH",
+  "polys": 3156
+ },
+ "Track_TiePlates": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -81.834,
+    16.642
+   ],
+   [
+    0.268,
+    1.532
+   ],
+   [
+    0.16,
+    0.235
+   ]
+  ],
+  "materials": [
+   "Mat_Track_TiePlate",
+   "Mat_Track_GalvSteel"
+  ],
+  "type": "MESH",
+  "polys": 18432
+ },
+ "Track_MarineHardware": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -27.7559,
+    16.0024
+   ],
+   [
+    0.285,
+    1.6248
+   ],
+   [
+    0.072,
+    0.214
+   ]
+  ],
+  "materials": [
+   "Mat_Track_TiePlate",
+   "Mat_Track_GalvSteel"
+  ],
+  "type": "MESH",
+  "polys": 2380
+ },
+ "Track_Fishplates": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -37.415,
+    14.565
+   ],
+   [
+    0.345,
+    1.455
+   ],
+   [
+    0.214,
+    0.349
+   ]
+  ],
+  "materials": [
+   "Mat_Track_TiePlate",
+   "Mat_Track_GalvSteel",
+   "Mat_Platform_IronDark"
+  ],
+  "type": "MESH",
+  "polys": 3892
+ },
+ "Track_MarineBallast": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -14.9969,
+    4.5671
+   ],
+   [
+    0.0927,
+    1.7346
+   ],
+   [
+    -0.1302,
+    0.0239
+   ]
+  ],
+  "materials": [
+   "Mat_Seawall_WetStone"
+  ],
+  "type": "MESH",
+  "polys": 400
+ },
+ "Track_Rail_Inner": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -420.0,
+    16.72
+   ],
+   [
+    0.334,
+    0.466
+   ],
+   [
+    0.19,
+    0.35
+   ]
+  ],
+  "materials": [
+   "Mat_Track_RailHead",
+   "Mat_Track_RailBody",
+   "Mat_Track_RailWeb"
+  ],
+  "type": "MESH",
+  "polys": 338
+ },
+ "Track_Rail_Outer": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -420.0,
+    16.72
+   ],
+   [
+    1.334,
+    1.466
+   ],
+   [
+    0.19,
+    0.35
+   ]
+  ],
+  "materials": [
+   "Mat_Track_RailHead",
+   "Mat_Track_RailBody",
+   "Mat_Track_RailWeb"
+  ],
+  "type": "MESH",
+  "polys": 338
+ },
+ "Track_Terminus_Subgrade": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    14.78,
+    17.72
+   ],
+   [
+    0.02,
+    2.08
+   ],
+   [
+    -0.9,
+    0.8
+   ]
+  ],
+  "materials": [
+   "Mat_Platform_Concrete",
+   "Mat_Seawall_WetStone",
+   "Mat_Platform_Coping",
+   "Mat_Platform_IronDark"
+  ],
+  "type": "MESH",
+  "polys": 102
+ },
+ "Track_BufferStop": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    15.48,
+    17.04
+   ],
+   [
+    0.13,
+    1.67
+   ],
+   [
+    0.16,
+    1.815
+   ]
+  ],
+  "materials": [
+   "Mat_BufferStop_Steel",
+   "Mat_Track_GalvSteel",
+   "Mat_BufferStop_Chrome",
+   "Mat_BufferStop_Red",
+   "Mat_TrackSign_White",
+   "Mat_BufferStop_LampGlow"
+  ],
+  "type": "MESH",
+  "polys": 1398
+ },
+ "Catenary_ConcreteBases": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -402.34,
+    15.955
+   ],
+   [
+    -3.59,
+    -0.21
+   ],
+   [
+    -0.6,
+    0.88
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Concrete"
+  ],
+  "type": "MESH",
+  "polys": 440
+ },
+ "Catenary_TidalBands": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -402.352,
+    -17.148
+   ],
+   [
+    -0.902,
+    -0.198
+   ],
+   [
+    -0.02,
+    0.175
+   ]
+  ],
+  "materials": [
+   "Mat_Tidal_Barnacle"
+  ],
+  "type": "MESH",
+  "polys": 156
+ },
+ "Catenary_Masts": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -402.118,
+    15.918
+   ],
+   [
+    -1.89,
+    -0.31
+   ],
+   [
+    0.6,
+    6.425
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Steel"
+  ],
+  "type": "MESH",
+  "polys": 1164
+ },
+ "Catenary_Cantilevers": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -402.024,
+    15.835
+   ],
+   [
+    -3.4604,
+    1.08
+   ],
+   [
+    0.7165,
+    6.2751
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Steel"
+  ],
+  "type": "MESH",
+  "polys": 1228
+ },
+ "Catenary_Insulators": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -402.048,
+    15.85
+   ],
+   [
+    -2.0064,
+    0.956
+   ],
+   [
+    4.494,
+    6.2759
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Ceramic"
+  ],
+  "type": "MESH",
+  "polys": 1950
+ },
+ "Catenary_ContactWire": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -420.0,
+    15.3
+   ],
+   [
+    0.888,
+    0.912
+   ],
+   [
+    4.538,
+    4.562
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Wire"
+  ],
+  "type": "MESH",
+  "polys": 290
+ },
+ "Catenary_MessengerWire": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -420.0007,
+    15.3009
+   ],
+   [
+    0.889,
+    0.911
+   ],
+   [
+    4.949,
+    5.311
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Wire"
+  ],
+  "type": "MESH",
+  "polys": 1666
+ },
+ "Catenary_FeederWires": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -420.0004,
+    -17.4995
+   ],
+   [
+    -0.52,
+    -0.32
+   ],
+   [
+    5.1313,
+    5.7487
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Wire"
+  ],
+  "type": "MESH",
+  "polys": 1180
+ },
+ "Catenary_Droppers": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -414.0062,
+    14.3787
+   ],
+   [
+    0.888,
+    0.912
+   ],
+   [
+    4.55,
+    5.2527
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Wire",
+   "Mat_Catenary_Steel"
+  ],
+  "type": "MESH",
+  "polys": 603
+ },
+ "Track_Kilopost": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -15.6,
+    -15.2
+   ],
+   [
+    1.88,
+    2.28
+   ],
+   [
+    -0.55,
+    1.2
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Concrete",
+   "Mat_Tidal_Barnacle",
+   "Mat_TrackSign_White",
+   "Mat_TrackSign_Black"
+  ],
+  "type": "MESH",
+  "polys": 48
+ },
+ "Track_Kilopost_Label": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -15.3163,
+    -15.272
+   ],
+   [
+    2.0746,
+    2.165
+   ],
+   [
+    0.834,
+    0.9748
+   ]
+  ],
+  "materials": [
+   "Mat_TrackSign_Black"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Track_WhistleSign": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -23.71,
+    -23.29
+   ],
+   [
+    1.8628,
+    2.3339
+   ],
+   [
+    -0.55,
+    2.52
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Concrete",
+   "Mat_Tidal_Barnacle",
+   "Mat_TrackSign_White",
+   "Mat_TrackSign_Black"
+  ],
+  "type": "MESH",
+  "polys": 160
+ },
+ "Track_WhistleSign_Label": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -23.4639,
+    -23.4034
+   ],
+   [
+    2.0393,
+    2.166
+   ],
+   [
+    2.147,
+    2.3454
+   ]
+  ],
+  "materials": [
+   "Mat_TrackSign_Black"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Track_SpeedSign": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -38.7,
+    -38.3
+   ],
+   [
+    1.8617,
+    2.3328
+   ],
+   [
+    -0.55,
+    2.41
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Concrete",
+   "Mat_Tidal_Barnacle",
+   "Mat_TrackSign_White",
+   "Mat_TrackSign_Black"
+  ],
+  "type": "MESH",
+  "polys": 72
+ },
+ "Track_SpeedSign_Label": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -38.4841,
+    -38.3954
+   ],
+   [
+    2.0061,
+    2.2026
+   ],
+   [
+    2.091,
+    2.2382
+   ]
+  ],
+  "materials": [
+   "Mat_TrackSign_Black"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Track_HalfKmPost": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -56.19,
+    -55.81
+   ],
+   [
+    1.89,
+    2.27
+   ],
+   [
+    -0.55,
+    1.15
+   ]
+  ],
+  "materials": [
+   "Mat_Catenary_Concrete",
+   "Mat_Tidal_Barnacle",
+   "Mat_TrackSign_White",
+   "Mat_TrackSign_Black"
+  ],
+  "type": "MESH",
+  "polys": 36
+ },
+ "Sea_FoamCollars": {
+  "group": "Track_Sea",
+  "bounds": [
+   [
+    -170.4776,
+    17.8545
+   ],
+   [
+    -8.4502,
+    2.4479
+   ],
+   [
+    0.002,
+    0.006
+   ]
+  ],
+  "materials": [
+   "Mat_Sea_FoamCollar"
+  ],
+  "type": "MESH",
+  "polys": 448
+ },
+ "Station_Main_Plinth": {
+  "group": "Station",
+  "bounds": [
+   [
+    -1.15,
+    3.75
+   ],
+   [
+    -8.65,
+    -3.77
+   ],
+   [
+    0.6,
+    0.78
+   ]
+  ],
+  "materials": [
+   "Station_Mat_StonePlinth"
+  ],
+  "type": "MESH",
+  "polys": 540
+ },
+ "Station_Main_InteriorGlow": {
+  "group": "Station",
+  "bounds": [
+   [
+    -1.04,
+    3.64
+   ],
+   [
+    -8.52,
+    -4.06
+   ],
+   [
+    0.76,
+    3.22
+   ]
+  ],
+  "materials": [
+   "Station_Mat_InteriorShadow",
+   "Station_Mat_InteriorWood",
+   "Station_Mat_WarmWood",
+   "Station_Mat_InteriorGlow",
+   "Station_Mat_Timber",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_PaperWhite",
+   "Station_Mat_DarkIron",
+   "Station_Mat_RoofTealDark",
+   "Station_Mat_LampBulb"
+  ],
+  "type": "MESH",
+  "polys": 492
+ },
+ "Station_Main_Plaster": {
+  "group": "Station",
+  "bounds": [
+   [
+    -1.1,
+    3.7
+   ],
+   [
+    -8.6,
+    -4.0
+   ],
+   [
+    1.55,
+    5.3631
+   ]
+  ],
+  "materials": [
+   "Station_Mat_CreamPlaster"
+  ],
+  "type": "MESH",
+  "polys": 116
+ },
+ "Station_Main_Clapboard": {
+  "group": "Station",
+  "bounds": [
+   [
+    -1.12,
+    3.72
+   ],
+   [
+    -8.618,
+    -3.968
+   ],
+   [
+    0.775,
+    1.55
+   ]
+  ],
+  "materials": [
+   "Station_Mat_Clapboard",
+   "Station_Mat_DarkTimber"
+  ],
+  "type": "MESH",
+  "polys": 336
+ },
+ "Station_Main_TimberFrame": {
+  "group": "Station",
+  "bounds": [
+   [
+    -1.8837,
+    4.4837
+   ],
+   [
+    -9.12,
+    -3.436
+   ],
+   [
+    0.78,
+    5.3611
+   ]
+  ],
+  "materials": [
+   "Station_Mat_Timber",
+   "Station_Mat_DarkIron",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_WhiteTrim"
+  ],
+  "type": "MESH",
+  "polys": 4176
+ },
+ "Station_Main_DoorsWindows": {
+  "group": "Station",
+  "bounds": [
+   [
+    -1.09,
+    3.69
+   ],
+   [
+    -8.48,
+    -3.86
+   ],
+   [
+    0.77,
+    2.73
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkTimber",
+   "Station_Mat_WarmWood",
+   "Station_Mat_DarkIron",
+   "Station_Mat_Clapboard",
+   "Station_Mat_Glass",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_Timber"
+  ],
+  "type": "MESH",
+  "polys": 1254
+ },
+ "Station_Main_EaveLanterns": {
+  "group": "Station",
+  "bounds": [
+   [
+    0.132,
+    2.468
+   ],
+   [
+    -3.888,
+    -3.712
+   ],
+   [
+    2.786,
+    3.261
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_LanternWhite"
+  ],
+  "type": "MESH",
+  "polys": 1560
+ },
+ "Station_Roof_Main": {
+  "group": "Station",
+  "bounds": [
+   [
+    -2.0872,
+    4.6872
+   ],
+   [
+    -9.208,
+    -3.362
+   ],
+   [
+    3.1981,
+    5.45
+   ]
+  ],
+  "materials": [
+   "Station_Mat_KawaraTeal_A",
+   "Station_Mat_KawaraTeal_B",
+   "Station_Mat_KawaraTeal_C",
+   "Station_Mat_KawaraTeal_D",
+   "Station_Mat_RoofTealDark",
+   "Station_Mat_RoofDeck",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_WarmWood",
+   "Station_Mat_KawaraLip"
+  ],
+  "type": "MESH",
+  "polys": 14546
+ },
+ "Station_Roof_WhiteTrim": {
+  "group": "Station",
+  "bounds": [
+   [
+    -1.985,
+    4.585
+   ],
+   [
+    -9.178,
+    -3.392
+   ],
+   [
+    3.0961,
+    5.482
+   ]
+  ],
+  "materials": [
+   "Station_Mat_WhiteTrim",
+   "Station_Mat_DarkTimber"
+  ],
+  "type": "MESH",
+  "polys": 69
+ },
+ "Station_Roof_Ridge": {
+  "group": "Station",
+  "bounds": [
+   [
+    1.05,
+    1.55
+   ],
+   [
+    -9.262,
+    -3.308
+   ],
+   [
+    5.42,
+    6.1225
+   ]
+  ],
+  "materials": [
+   "Station_Mat_ShikkuiMortar",
+   "Station_Mat_RoofTealDark",
+   "Station_Mat_KawaraTeal_C",
+   "Station_Mat_PlaqueGold"
+  ],
+  "type": "MESH",
+  "polys": 3828
+ },
+ "Station_Gable_Sunburst": {
+  "group": "Station",
+  "bounds": [
+   [
+    0.951,
+    1.649
+   ],
+   [
+    -4.012,
+    -3.922
+   ],
+   [
+    4.571,
+    5.269
+   ]
+  ],
+  "materials": [
+   "Station_Mat_InteriorShadow",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_PlaqueGold"
+  ],
+  "type": "MESH",
+  "polys": 848
+ },
+ "Station_Roof_Gutters": {
+  "group": "Station",
+  "bounds": [
+   [
+    -2.087,
+    4.7495
+   ],
+   [
+    -9.1701,
+    -3.4
+   ],
+   [
+    0.605,
+    3.218
+   ]
+  ],
+  "materials": [
+   "Station_Mat_GutterCopper",
+   "Station_Mat_DarkIron"
+  ],
+  "type": "MESH",
+  "polys": 762
+ },
+ "Station_PlaqueMount": {
+  "group": "Station",
+  "bounds": [
+   [
+    -0.24,
+    2.84
+   ],
+   [
+    -4.01,
+    -3.88
+   ],
+   [
+    3.36,
+    4.4
+   ]
+  ],
+  "materials": [
+   "Station_Mat_Timber"
+  ],
+  "type": "MESH",
+  "polys": 48
+ },
+ "Station_Plaque_Board": {
+  "group": "Station",
+  "bounds": [
+   [
+    -0.47,
+    3.07
+   ],
+   [
+    -3.945,
+    -3.816
+   ],
+   [
+    3.59,
+    4.47
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkTimber",
+   "Station_Mat_PlaqueGreen"
+  ],
+  "type": "MESH",
+  "polys": 108
+ },
+ "Station_Plaque_Border": {
+  "group": "Station",
+  "bounds": [
+   [
+    -0.456,
+    3.056
+   ],
+   [
+    -3.835,
+    -3.776
+   ],
+   [
+    3.594,
+    4.466
+   ]
+  ],
+  "materials": [
+   "Station_Mat_PlaqueGold"
+  ],
+  "type": "MESH",
+  "polys": 716
+ },
+ "Station_Plaque_Medallions": {
+  "group": "Station",
+  "bounds": [
+   [
+    -0.284,
+    2.884
+   ],
+   [
+    -3.816,
+    -3.796
+   ],
+   [
+    3.916,
+    4.244
+   ]
+  ],
+  "materials": [
+   "Station_Mat_PlaqueGold"
+  ],
+  "type": "MESH",
+  "polys": 752
+ },
+ "Station_Plaque_TextJP": {
+  "group": "Station",
+  "bounds": [
+   [
+    0.7801,
+    1.83
+   ],
+   [
+    -3.8195,
+    -3.7885
+   ],
+   [
+    3.977,
+    4.2392
+   ]
+  ],
+  "materials": [
+   "Station_Mat_TextCream"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Station_Plaque_TextEN": {
+  "group": "Station",
+  "bounds": [
+   [
+    0.753,
+    1.8498
+   ],
+   [
+    -3.817,
+    -3.795
+   ],
+   [
+    3.7054,
+    3.7791
+   ]
+  ],
+  "materials": [
+   "Station_Mat_TextCream"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Station_Cafe_Structure": {
+  "group": "Station",
+  "bounds": [
+   [
+    3.7,
+    6.7
+   ],
+   [
+    -7.65,
+    -3.725
+   ],
+   [
+    0.5984,
+    3.06
+   ]
+  ],
+  "materials": [
+   "Station_Mat_StonePlinth",
+   "Station_Mat_InteriorShadow",
+   "Station_Mat_InteriorGlow",
+   "Station_Mat_InteriorWood",
+   "Station_Mat_WarmWood",
+   "Station_Mat_Timber",
+   "Station_Mat_DarkIron",
+   "Station_Mat_ClockBezel",
+   "Station_Mat_Clapboard",
+   "Station_Mat_CreamPlaster",
+   "Station_Mat_RoofTealDark",
+   "Station_Mat_LampBulb",
+   "Station_Mat_CeramicMug",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_Glass",
+   "Station_Mat_PaperWhite"
+  ],
+  "type": "MESH",
+  "polys": 1754
+ },
+ "Station_Roof_CafeWing": {
+  "group": "Station",
+  "bounds": [
+   [
+    3.7,
+    7.0203
+   ],
+   [
+    -7.8,
+    -3.802
+   ],
+   [
+    2.86,
+    3.1622
+   ]
+  ],
+  "materials": [
+   "Station_Mat_KawaraTeal_A",
+   "Station_Mat_KawaraTeal_B",
+   "Station_Mat_KawaraTeal_C",
+   "Station_Mat_KawaraTeal_D",
+   "Station_Mat_RoofTealDark",
+   "Station_Mat_RoofDeck",
+   "Station_Mat_WhiteTrim",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_KawaraLip"
+  ],
+  "type": "MESH",
+  "polys": 3392
+ },
+ "Station_Cafe_Gutter": {
+  "group": "Station",
+  "bounds": [
+   [
+    6.6572,
+    7.041
+   ],
+   [
+    -7.8001,
+    -3.84
+   ],
+   [
+    0.65,
+    2.906
+   ]
+  ],
+  "materials": [
+   "Station_Mat_GutterCopper",
+   "Station_Mat_DarkIron"
+  ],
+  "type": "MESH",
+  "polys": 218
+ },
+ "Station_Cafe_Awning": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.2,
+    6.85
+   ],
+   [
+    -4.0,
+    -3.236
+   ],
+   [
+    2.386,
+    2.95
+   ]
+  ],
+  "materials": [
+   "Station_Mat_AwningRed",
+   "Station_Mat_AwningCream",
+   "Station_Mat_AwningTrim"
+  ],
+  "type": "MESH",
+  "polys": 991
+ },
+ "Station_Cafe_Awning_Brackets": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.155,
+    6.895
+   ],
+   [
+    -4.0062,
+    -3.238
+   ],
+   [
+    2.43,
+    2.96
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_PlaqueGold"
+  ],
+  "type": "MESH",
+  "polys": 304
+ },
+ "Station_Cafe_Lamps": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.705,
+    5.795
+   ],
+   [
+    -3.885,
+    -3.615
+   ],
+   [
+    2.4375,
+    2.8
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_RoofTealDark",
+   "Station_Mat_LampBulb"
+  ],
+  "type": "MESH",
+  "polys": 124
+ },
+ "Station_Cafe_MenuBoard": {
+  "group": "Station",
+  "bounds": [
+   [
+    6.192,
+    6.648
+   ],
+   [
+    -3.9154,
+    -3.575
+   ],
+   [
+    0.5956,
+    1.49
+   ]
+  ],
+  "materials": [
+   "Station_Mat_WhiteTrim",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_WarmWood",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_Chalkboard"
+  ],
+  "type": "MESH",
+  "polys": 498
+ },
+ "Station_RearWing_Walls": {
+  "group": "Station",
+  "bounds": [
+   [
+    -7.345,
+    -1.1
+   ],
+   [
+    -8.05,
+    -4.3467
+   ],
+   [
+    0.6,
+    4.209
+   ]
+  ],
+  "materials": [
+   "Station_Mat_StonePlinth",
+   "Station_Mat_Clapboard",
+   "Station_Mat_CreamPlaster",
+   "Station_Mat_InteriorGlow",
+   "Station_Mat_InteriorShadow",
+   "Station_Mat_Timber",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_WarmWood",
+   "Station_Mat_Glass"
+  ],
+  "type": "MESH",
+  "polys": 641
+ },
+ "Station_Roof_RearWing": {
+  "group": "Station",
+  "bounds": [
+   [
+    -7.59,
+    -0.2165
+   ],
+   [
+    -8.3718,
+    -4.2282
+   ],
+   [
+    2.949,
+    4.65
+   ]
+  ],
+  "materials": [
+   "Station_Mat_KawaraTeal_A",
+   "Station_Mat_KawaraTeal_B",
+   "Station_Mat_KawaraTeal_C",
+   "Station_Mat_KawaraTeal_D",
+   "Station_Mat_RoofTealDark",
+   "Station_Mat_RoofDeck",
+   "Station_Mat_ShikkuiMortar",
+   "Station_Mat_GutterCopper",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_KawaraLip"
+  ],
+  "type": "MESH",
+  "polys": 11375
+ },
+ "Station_RearWing_WhiteTrim": {
+  "group": "Station",
+  "bounds": [
+   [
+    -7.53,
+    -1.1
+   ],
+   [
+    -8.272,
+    -4.238
+   ],
+   [
+    2.9055,
+    4.3
+   ]
+  ],
+  "materials": [
+   "Station_Mat_WhiteTrim",
+   "Station_Mat_GutterCopper",
+   "Station_Mat_DarkIron"
+  ],
+  "type": "MESH",
+  "polys": 308
+ },
+ "Station_Clock": {
+  "group": "Station",
+  "bounds": [
+   [
+    2.798,
+    3.702
+   ],
+   [
+    -4.02,
+    -3.578
+   ],
+   [
+    2.046,
+    3.38
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_ClockBezel",
+   "Station_Mat_ClockHands",
+   "Station_Mat_ClockDial",
+   "Station_Mat_ClockGlass"
+  ],
+  "type": "MESH",
+  "polys": 3868
+ },
+ "Station_PlatformSign_Frame": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.1389,
+    6.1611
+   ],
+   [
+    -3.442,
+    -3.318
+   ],
+   [
+    0.6,
+    2.024
+   ]
+  ],
+  "materials": [
+   "Station_Mat_SignTeal",
+   "Station_Mat_DarkIron"
+  ],
+  "type": "MESH",
+  "polys": 502
+ },
+ "Station_PlatformSign_Panel": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.18,
+    6.12
+   ],
+   [
+    -3.41,
+    -3.35
+   ],
+   [
+    0.95,
+    1.98
+   ]
+  ],
+  "materials": [
+   "Station_Mat_SignWhite"
+  ],
+  "type": "MESH",
+  "polys": 6
+ },
+ "Station_PlatformSign_Graphics": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.21,
+    6.06
+   ],
+   [
+    -3.353,
+    -3.342
+   ],
+   [
+    1.022,
+    1.825
+   ]
+  ],
+  "materials": [
+   "Station_Mat_SignTeal",
+   "Station_Mat_SignTextWhite"
+  ],
+  "type": "MESH",
+  "polys": 507
+ },
+ "Station_PlatformSign_TextJP": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.8717,
+    5.3916
+   ],
+   [
+    -3.3491,
+    -3.3439
+   ],
+   [
+    1.6596,
+    1.7991
+   ]
+  ],
+  "materials": [
+   "Station_Mat_SignTextDark"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Station_PlatformSign_TextKana": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.8936,
+    5.3886
+   ],
+   [
+    -3.3487,
+    -3.3443
+   ],
+   [
+    1.4386,
+    1.4949
+   ]
+  ],
+  "materials": [
+   "Station_Mat_SignTextDark"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Station_PlatformSign_TextEN": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.8167,
+    5.6059
+   ],
+   [
+    -3.3422,
+    -3.3374
+   ],
+   [
+    1.2002,
+    1.268
+   ]
+  ],
+  "materials": [
+   "Station_Mat_SignTextWhite"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Station_PlatformSign_Badge01": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.3712,
+    4.4714
+   ],
+   [
+    -3.3427,
+    -3.3383
+   ],
+   [
+    1.6102,
+    1.678
+   ]
+  ],
+  "materials": [
+   "Station_Mat_SignTextWhite"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Station_Props_Timetable": {
+  "group": "Station",
+  "bounds": [
+   [
+    2.655,
+    3.265
+   ],
+   [
+    -3.99,
+    -3.91
+   ],
+   [
+    0.938,
+    1.452
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkTimber",
+   "Station_Mat_SignTeal",
+   "Station_Mat_PaperWhite",
+   "Station_Mat_AwningRed",
+   "Station_Mat_TimetableGlass",
+   "Station_Mat_ClockHands"
+  ],
+  "type": "MESH",
+  "polys": 228
+ },
+ "Station_Props_Postbox": {
+  "group": "Station",
+  "bounds": [
+   [
+    3.465,
+    3.815
+   ],
+   [
+    -3.975,
+    -3.625
+   ],
+   [
+    0.6,
+    1.758
+   ]
+  ],
+  "materials": [
+   "Station_Mat_WhiteTrim",
+   "Station_Mat_StonePlinth",
+   "Station_Mat_DarkIron",
+   "Station_Mat_PostboxRed",
+   "Station_Mat_InteriorShadow",
+   "Station_Mat_PaperWhite"
+  ],
+  "type": "MESH",
+  "polys": 356
+ },
+ "Station_Props_Bench": {
+  "group": "Station",
+  "bounds": [
+   [
+    -3.4,
+    -1.75
+   ],
+   [
+    -4.54,
+    -4.01
+   ],
+   [
+    0.6,
+    1.395
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_WarmWood"
+  ],
+  "type": "MESH",
+  "polys": 858
+ },
+ "Station_Props_Planters": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.8558,
+    7.038
+   ],
+   [
+    -5.668,
+    -3.7074
+   ],
+   [
+    0.6,
+    1.6752
+   ]
+  ],
+  "materials": [
+   "Station_Mat_Terracotta",
+   "Station_Mat_Timber",
+   "Station_Mat_FoliageGreen",
+   "Station_Mat_HydrangeaBlue",
+   "Station_Mat_HydrangeaLav"
+  ],
+  "type": "MESH",
+  "polys": 4868
+ },
+ "Station_Props_VendingMachine": {
+  "group": "Station",
+  "bounds": [
+   [
+    -6.216,
+    -5.084
+   ],
+   [
+    -4.586,
+    -3.857
+   ],
+   [
+    0.6,
+    2.42
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_VendWhite",
+   "Station_Mat_VendBlue",
+   "Station_Mat_VendGlow",
+   "Station_Mat_SteelChrome",
+   "Station_Mat_TimetableGlass",
+   "Station_Mat_ICCardGlow",
+   "Station_Mat_InteriorShadow",
+   "Station_Mat_DrinkGreen",
+   "Station_Mat_DrinkOrange",
+   "Station_Mat_PostboxRed",
+   "Station_Mat_DrinkLemon",
+   "Station_Mat_BinCoral"
+  ],
+  "type": "MESH",
+  "polys": 992
+ },
+ "Station_Props_TrashBins": {
+  "group": "Station",
+  "bounds": [
+   [
+    -4.835,
+    -4.025
+   ],
+   [
+    -4.525,
+    -4.009
+   ],
+   [
+    0.6,
+    1.44
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_VendWhite",
+   "Station_Mat_BinBlue",
+   "Station_Mat_InteriorShadow",
+   "Station_Mat_BinCoral"
+  ],
+  "type": "MESH",
+  "polys": 290
+ },
+ "Station_Props_StandingTimetable": {
+  "group": "Station",
+  "bounds": [
+   [
+    -11.07,
+    -1.1
+   ],
+   [
+    -4.39,
+    -3.71
+   ],
+   [
+    0.6,
+    2.64
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkTimber",
+   "Station_Mat_DarkIron",
+   "Station_Mat_RoofTealDark",
+   "Station_Mat_SignTeal",
+   "Station_Mat_PaperWhite",
+   "Station_Mat_TimetableGlass",
+   "Station_Mat_ClockHands",
+   "Station_Mat_Timber",
+   "Station_Mat_StonePlinth",
+   "Station_Mat_KawaraTeal_A",
+   "Station_Mat_MapSea",
+   "Station_Mat_FoliageGreen",
+   "Station_Mat_PostboxRed"
+  ],
+  "type": "MESH",
+  "polys": 708
+ },
+ "Station_Props_WaitingZone": {
+  "group": "Station",
+  "bounds": [
+   [
+    -8.85,
+    11.45
+   ],
+   [
+    -4.45,
+    -3.95
+   ],
+   [
+    0.6,
+    1.395
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_WarmWood"
+  ],
+  "type": "MESH",
+  "polys": 1716
+ },
+ "Station_RearGate_Portal": {
+  "group": "Station",
+  "bounds": [
+   [
+    0.14,
+    3.5
+   ],
+   [
+    -8.78,
+    -8.46
+   ],
+   [
+    0.76,
+    2.76
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkTimber",
+   "Station_Mat_WarmWood",
+   "Station_Mat_Glass"
+  ],
+  "type": "MESH",
+  "polys": 282
+ },
+ "Station_RearGate_Lanes": {
+  "group": "Station",
+  "bounds": [
+   [
+    -0.08,
+    2.92
+   ],
+   [
+    -9.72,
+    -8.58
+   ],
+   [
+    0.6,
+    2.05
+   ]
+  ],
+  "materials": [
+   "Station_Mat_PlazaCurb",
+   "Station_Mat_StonePlinth",
+   "Station_Mat_Clapboard",
+   "Station_Mat_WarmWood",
+   "Station_Mat_TimetableGlass",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_SteelChrome",
+   "Station_Mat_DarkIron",
+   "Station_Mat_VendBlue",
+   "Station_Mat_ICCardGlow"
+  ],
+  "type": "MESH",
+  "polys": 834
+ },
+ "Station_RearGate_Sign": {
+  "group": "Station",
+  "bounds": [
+   [
+    -0.065,
+    2.665
+   ],
+   [
+    -9.025,
+    -8.794
+   ],
+   [
+    2.83,
+    3.77
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_PlaqueGreen",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_LanternWhite"
+  ],
+  "type": "MESH",
+  "polys": 638
+ },
+ "Station_RearGate_TextJP": {
+  "group": "Station",
+  "bounds": [
+   [
+    0.8424,
+    1.7521
+   ],
+   [
+    -8.889,
+    -8.879
+   ],
+   [
+    3.154,
+    3.2948
+   ]
+  ],
+  "materials": [
+   "Station_Mat_TextCream"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Station_Plaza_Paving": {
+  "group": "Station",
+  "bounds": [
+   [
+    -8.64,
+    10.64
+   ],
+   [
+    -12.94,
+    -7.408
+   ],
+   [
+    -0.45,
+    1.34
+   ]
+  ],
+  "materials": [
+   "Station_Mat_PlazaPaverA",
+   "Station_Mat_PlazaPaverB",
+   "Station_Mat_PlazaCurb",
+   "Station_Mat_StonePlinth"
+  ],
+  "type": "MESH",
+  "polys": 746
+ },
+ "Station_Plaza_Lamps": {
+  "group": "Station",
+  "bounds": [
+   [
+    -6.83,
+    8.43
+   ],
+   [
+    -11.88,
+    -10.67
+   ],
+   [
+    0.6,
+    3.7
+   ]
+  ],
+  "materials": [
+   "Station_Mat_DarkIron",
+   "Station_Mat_PlaqueGold",
+   "Station_Mat_LanternWhite",
+   "Station_Mat_RoofTealDark"
+  ],
+  "type": "MESH",
+  "polys": 440
+ },
+ "Station_Plaza_Planters": {
+  "group": "Station",
+  "bounds": [
+   [
+    -5.14,
+    7.74
+   ],
+   [
+    -12.19,
+    -10.51
+   ],
+   [
+    0.6,
+    1.6523
+   ]
+  ],
+  "materials": [
+   "Station_Mat_PlazaCurb",
+   "Station_Mat_FoliageGreen",
+   "Station_Mat_HydrangeaBlue",
+   "Station_Mat_HydrangeaLav",
+   "Station_Mat_WarmWood",
+   "Station_Mat_DarkIron"
+  ],
+  "type": "MESH",
+  "polys": 9672
+ },
+ "Station_Plaza_MapKiosk": {
+  "group": "Station",
+  "bounds": [
+   [
+    4.88,
+    6.92
+   ],
+   [
+    -9.93,
+    -9.17
+   ],
+   [
+    0.6,
+    2.72
+   ]
+  ],
+  "materials": [
+   "Station_Mat_Timber",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_KawaraTeal_A",
+   "Station_Mat_RoofTealDark",
+   "Station_Mat_MapSea",
+   "Station_Mat_FoliageGreen",
+   "Station_Mat_PaperWhite",
+   "Station_Mat_PostboxRed"
+  ],
+  "type": "MESH",
+  "polys": 278
+ },
+ "Station_Plaza_Bikes": {
+  "group": "Station",
+  "bounds": [
+   [
+    -7.8,
+    -5.7
+   ],
+   [
+    -11.36,
+    -9.64
+   ],
+   [
+    0.6,
+    1.594
+   ]
+  ],
+  "materials": [
+   "Station_Mat_SteelChrome",
+   "Station_Mat_DarkIron",
+   "Station_Mat_BikeMint",
+   "Station_Mat_DarkTimber",
+   "Station_Mat_WarmWood",
+   "Station_Mat_AwningCream"
+  ],
+  "type": "MESH",
+  "polys": 526
+ },
+ "Train_Wheel_Tread_B1_A1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -1.57,
+    -0.93
+   ],
+   [
+    0.355,
+    0.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B1_A1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -1.595,
+    -0.905
+   ],
+   [
+    0.44,
+    0.456
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B1_A1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -1.57,
+    -0.93
+   ],
+   [
+    1.355,
+    1.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B1_A1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -1.595,
+    -0.905
+   ],
+   [
+    1.344,
+    1.36
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B1_A2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -0.37,
+    0.27
+   ],
+   [
+    0.355,
+    0.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B1_A2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -0.395,
+    0.295
+   ],
+   [
+    0.44,
+    0.456
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B1_A2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -0.37,
+    0.27
+   ],
+   [
+    1.355,
+    1.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B1_A2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -0.395,
+    0.295
+   ],
+   [
+    1.344,
+    1.36
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B2_A1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.47,
+    -4.83
+   ],
+   [
+    0.355,
+    0.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B2_A1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.495,
+    -4.805
+   ],
+   [
+    0.44,
+    0.456
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B2_A1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.47,
+    -4.83
+   ],
+   [
+    1.355,
+    1.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B2_A1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.495,
+    -4.805
+   ],
+   [
+    1.344,
+    1.36
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B2_A2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -4.27,
+    -3.63
+   ],
+   [
+    0.355,
+    0.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B2_A2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -4.295,
+    -3.605
+   ],
+   [
+    0.44,
+    0.456
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B2_A2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -4.27,
+    -3.63
+   ],
+   [
+    1.355,
+    1.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B2_A2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -4.295,
+    -3.605
+   ],
+   [
+    1.344,
+    1.36
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B3_A1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -8.42,
+    -7.78
+   ],
+   [
+    0.355,
+    0.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B3_A1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -8.445,
+    -7.755
+   ],
+   [
+    0.44,
+    0.456
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B3_A1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -8.42,
+    -7.78
+   ],
+   [
+    1.355,
+    1.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B3_A1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -8.445,
+    -7.755
+   ],
+   [
+    1.344,
+    1.36
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B3_A2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -7.22,
+    -6.58
+   ],
+   [
+    0.355,
+    0.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B3_A2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -7.245,
+    -6.555
+   ],
+   [
+    0.44,
+    0.456
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B3_A2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -7.22,
+    -6.58
+   ],
+   [
+    1.355,
+    1.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B3_A2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -7.245,
+    -6.555
+   ],
+   [
+    1.344,
+    1.36
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B4_A1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.37,
+    -11.73
+   ],
+   [
+    0.355,
+    0.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B4_A1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.395,
+    -11.705
+   ],
+   [
+    0.44,
+    0.456
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B4_A1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.37,
+    -11.73
+   ],
+   [
+    1.355,
+    1.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B4_A1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.395,
+    -11.705
+   ],
+   [
+    1.344,
+    1.36
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B4_A2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -11.17,
+    -10.53
+   ],
+   [
+    0.355,
+    0.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B4_A2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -11.195,
+    -10.505
+   ],
+   [
+    0.44,
+    0.456
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Tread_B4_A2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -11.17,
+    -10.53
+   ],
+   [
+    1.355,
+    1.445
+   ],
+   [
+    0.35,
+    0.99
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Wheel_Flange_B4_A2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -11.195,
+    -10.505
+   ],
+   [
+    1.344,
+    1.36
+   ],
+   [
+    0.325,
+    1.015
+   ]
+  ],
+  "materials": [
+   "Train_Mat_WheelGunmetal"
+  ],
+  "type": "MESH",
+  "polys": 50
+ },
+ "Train_Bogie_Frames": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.421,
+    0.321
+   ],
+   [
+    0.161,
+    1.639
+   ],
+   [
+    0.375,
+    0.965
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_WheelGunmetal",
+   "Train_Mat_BrakeShoe",
+   "Train_Mat_WheelSteel",
+   "Train_Mat_PantoSteel",
+   "Train_Mat_HeadlightChrome"
+  ],
+  "type": "MESH",
+  "polys": 20232
+ },
+ "Train_Underbody_Equipment": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.5,
+    0.42
+   ],
+   [
+    0.22,
+    1.58
+   ],
+   [
+    0.59,
+    0.885
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_PanelSeam",
+   "Train_Mat_PantoSteel",
+   "Train_Mat_HeadlightChrome",
+   "Train_Mat_WheelSteel"
+  ],
+  "type": "MESH",
+  "polys": 1904
+ },
+ "Train_Underbody_WheelRailAO": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.195,
+    0.095
+   ],
+   [
+    0.373,
+    1.427
+   ],
+   [
+    0.3512,
+    0.3512
+   ]
+  ],
+  "materials": [
+   "Train_Mat_ContactAO"
+  ],
+  "type": "MESH",
+  "polys": 16
+ },
+ "Train_Underbody_WaterShadowAO": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.55,
+    0.52
+   ],
+   [
+    0.22,
+    1.58
+   ],
+   [
+    0.004,
+    0.004
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SleeperAO"
+  ],
+  "type": "MESH",
+  "polys": 6
+ },
+ "Train_SideSign_Text_C1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -3.0289,
+    -2.8924
+   ],
+   [
+    0.0608,
+    0.0636
+   ],
+   [
+    2.8714,
+    2.9047
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignText"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_SidePlate_Text_C1_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -3.0105,
+    -2.911
+   ],
+   [
+    0.0604,
+    0.064
+   ],
+   [
+    1.3884,
+    1.4281
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_SideSign_Text_C1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -3.0276,
+    -2.8911
+   ],
+   [
+    1.7394,
+    1.7422
+   ],
+   [
+    2.8714,
+    2.9047
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignText"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_SidePlate_Text_C1_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -3.009,
+    -2.9095
+   ],
+   [
+    1.738,
+    1.7416
+   ],
+   [
+    1.3884,
+    1.4281
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_Car1_Side_Green": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.9,
+    0.44
+   ],
+   [
+    0.068,
+    1.732
+   ],
+   [
+    0.88,
+    1.88
+   ]
+  ],
+  "materials": [
+   "Train_Mat_EnodenGreen"
+  ],
+  "type": "MESH",
+  "polys": 120
+ },
+ "Train_Car1_Side_Gold": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.9,
+    0.44
+   ],
+   [
+    0.06,
+    1.74
+   ],
+   [
+    0.948,
+    1.902
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CreamGoldTrim"
+  ],
+  "type": "MESH",
+  "polys": 1116
+ },
+ "Train_Car1_Side_Cream": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.9,
+    0.44
+   ],
+   [
+    0.068,
+    1.732
+   ],
+   [
+    1.88,
+    3.045
+   ]
+  ],
+  "materials": [
+   "Train_Mat_UpperCream"
+  ],
+  "type": "MESH",
+  "polys": 1376
+ },
+ "Train_Car1_Side_Glass": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.572,
+    0.334
+   ],
+   [
+    0.101,
+    1.699
+   ],
+   [
+    1.976,
+    2.724
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SkyGlass_Side"
+  ],
+  "type": "MESH",
+  "polys": 576
+ },
+ "Train_Car1_Side_CoverGlass": {
+  "group": "Train",
+  "bounds": [
+   [
+    -3.3,
+    -2.62
+   ],
+   [
+    0.059,
+    1.744
+   ],
+   [
+    2.838,
+    2.936
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGlass"
+  ],
+  "type": "MESH",
+  "polys": 12
+ },
+ "Train_Car1_Side_Frames": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.71,
+    0.35
+   ],
+   [
+    0.057,
+    1.746
+   ],
+   [
+    0.935,
+    2.952
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SilverTrim",
+   "Train_Mat_HeadlightChrome"
+  ],
+  "type": "MESH",
+  "polys": 2936
+ },
+ "Train_Car1_Side_Chrome": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.7326,
+    0.328
+   ],
+   [
+    0.0535,
+    1.754
+   ],
+   [
+    1.095,
+    2.1295
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadlightChrome"
+  ],
+  "type": "MESH",
+  "polys": 388
+ },
+ "Train_Car1_Side_Rubber": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.9,
+    0.44
+   ],
+   [
+    0.064,
+    1.739
+   ],
+   [
+    0.952,
+    2.936
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PanelSeam",
+   "Train_Mat_HeadsignDark",
+   "Train_Mat_CharcoalRubber"
+  ],
+  "type": "MESH",
+  "polys": 1436
+ },
+ "Train_Car1_Side_Crests": {
+  "group": "Train",
+  "bounds": [
+   [
+    -4.5043,
+    0.3043
+   ],
+   [
+    0.056,
+    1.744
+   ],
+   [
+    0.964,
+    1.454
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "MESH",
+  "polys": 608
+ },
+ "Train_Car1_Side_Hardware": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.9,
+    0.44
+   ],
+   [
+    0.057,
+    1.746
+   ],
+   [
+    1.03,
+    2.904
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_MarkerDarkRuby",
+   "Train_Mat_DoorCockRed"
+  ],
+  "type": "MESH",
+  "polys": 222
+ },
+ "Train_Int_C1_Light_1": {
+  "group": "Train",
+  "bounds": [
+   [
+    -4.09,
+    -4.09
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    2.64,
+    2.64
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Train_Int_C1_Light_2": {
+  "group": "Train",
+  "bounds": [
+   [
+    -2.97,
+    -2.97
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    2.64,
+    2.64
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Train_Int_C1_Light_3": {
+  "group": "Train",
+  "bounds": [
+   [
+    -1.85,
+    -1.85
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    2.64,
+    2.64
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Train_Int_C1_CabLight": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.24,
+    0.24
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    2.66,
+    2.66
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Train_Car1_Interior_Wood": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.84,
+    0.56
+   ],
+   [
+    0.124,
+    1.676
+   ],
+   [
+    1.08,
+    1.945
+   ]
+  ],
+  "materials": [
+   "Train_Mat_InteriorFloor",
+   "Train_Mat_InteriorWood"
+  ],
+  "type": "MESH",
+  "polys": 270
+ },
+ "Train_Car1_Interior_Walls": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.76,
+    0.625
+   ],
+   [
+    0.124,
+    1.676
+   ],
+   [
+    1.88,
+    3.04
+   ]
+  ],
+  "materials": [
+   "Train_Mat_InteriorCream"
+  ],
+  "type": "MESH",
+  "polys": 48
+ },
+ "Train_Car1_Interior_Seats": {
+  "group": "Train",
+  "bounds": [
+   [
+    -4.515,
+    0.18
+   ],
+   [
+    0.146,
+    1.654
+   ],
+   [
+    1.405,
+    2.16
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SeatMoquette"
+  ],
+  "type": "MESH",
+  "polys": 1404
+ },
+ "Train_Car1_Interior_Poles": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.64,
+    0.491
+   ],
+   [
+    0.1446,
+    1.6554
+   ],
+   [
+    1.1025,
+    2.865
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SilverTrim",
+   "Train_Mat_HeadlightChrome",
+   "Train_Mat_CastIron"
+  ],
+  "type": "MESH",
+  "polys": 1342
+ },
+ "Train_Car1_Interior_Straps": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.54,
+    0.597
+   ],
+   [
+    0.551,
+    1.46
+   ],
+   [
+    1.98,
+    2.2795
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HandStrapWhite"
+  ],
+  "type": "MESH",
+  "polys": 1622
+ },
+ "Train_Car1_Interior_DomeLights": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.5,
+    0.318
+   ],
+   [
+    0.64,
+    1.16
+   ],
+   [
+    2.822,
+    2.847
+   ]
+  ],
+  "materials": [
+   "Train_Mat_InteriorDomeLight"
+  ],
+  "type": "MESH",
+  "polys": 66
+ },
+ "Train_Car1_Interior_Cab": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.491,
+    0.6
+   ],
+   [
+    0.24,
+    1.56
+   ],
+   [
+    1.1,
+    2.69
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_CharcoalRubber",
+   "Train_Mat_HeadsignGold",
+   "Train_Mat_CabConsole",
+   "Train_Mat_HeadlightChrome",
+   "Train_Mat_CabGauge"
+  ],
+  "type": "MESH",
+  "polys": 876
+ },
+ "Train_Car1_Interior_PartGlass": {
+  "group": "Train",
+  "bounds": [
+   [
+    -0.244,
+    -0.236
+   ],
+   [
+    0.238,
+    1.562
+   ],
+   [
+    1.902,
+    2.64
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGlass"
+  ],
+  "type": "MESH",
+  "polys": 18
+ },
+ "Train_Car1_Roof": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.9,
+    0.704
+   ],
+   [
+    0.06,
+    1.74
+   ],
+   [
+    3.048,
+    3.38
+   ]
+  ],
+  "materials": [
+   "Train_Mat_RoofTealGreen"
+  ],
+  "type": "MESH",
+  "polys": 498
+ },
+ "Train_Car1_RainGutter": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.9,
+    0.708
+   ],
+   [
+    0.06,
+    1.74
+   ],
+   [
+    3.035,
+    3.082
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CreamGoldTrim"
+  ],
+  "type": "MESH",
+  "polys": 206
+ },
+ "Train_Car1_RoofEquipment": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.84,
+    0.236
+   ],
+   [
+    0.348,
+    1.452
+   ],
+   [
+    3.2808,
+    3.5844
+   ]
+  ],
+  "materials": [
+   "Train_Mat_RoofCatwalk",
+   "Train_Mat_CastIron",
+   "Train_Mat_RoofEquipment",
+   "Train_Mat_PanelSeam",
+   "Train_Mat_SilverTrim",
+   "Train_Mat_RoofCopper",
+   "Train_Mat_Porcelain"
+  ],
+  "type": "MESH",
+  "polys": 2156
+ },
+ "Train_Cab_Front_Green": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.44,
+    0.7
+   ],
+   [
+    0.068,
+    1.732
+   ],
+   [
+    0.88,
+    1.88
+   ]
+  ],
+  "materials": [
+   "Train_Mat_EnodenGreen"
+  ],
+  "type": "MESH",
+  "polys": 98
+ },
+ "Train_Cab_Front_FloorCap": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.44,
+    0.6
+   ],
+   [
+    0.22,
+    1.58
+   ],
+   [
+    0.88,
+    1.08
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron"
+  ],
+  "type": "MESH",
+  "polys": 6
+ },
+ "Train_Cab_Front_Pinstripes": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.44,
+    0.712
+   ],
+   [
+    0.06,
+    1.74
+   ],
+   [
+    0.948,
+    1.902
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CreamGoldTrim",
+   "Train_Mat_PanelSeam",
+   "Train_Mat_HeadsignGold",
+   "Train_Mat_HeadsignDark",
+   "Train_Mat_HeadlightChrome"
+  ],
+  "type": "MESH",
+  "polys": 694
+ },
+ "Train_NosePlate_Text_Front": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.7068,
+    0.7112
+   ],
+   [
+    0.8527,
+    0.9458
+   ],
+   [
+    1.3666,
+    1.4037
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_Cab_Front_Cream": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.44,
+    0.7
+   ],
+   [
+    0.068,
+    1.732
+   ],
+   [
+    1.88,
+    3.05
+   ]
+  ],
+  "materials": [
+   "Train_Mat_UpperCream"
+  ],
+  "type": "MESH",
+  "polys": 376
+ },
+ "Train_Cab_Front_WinFrames": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.606,
+    0.706
+   ],
+   [
+    0.18,
+    1.62
+   ],
+   [
+    1.96,
+    2.72
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SilverTrim"
+  ],
+  "type": "MESH",
+  "polys": 128
+ },
+ "Train_Cab_Front_WinGaskets": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.5994,
+    0.678
+   ],
+   [
+    0.197,
+    1.603
+   ],
+   [
+    1.977,
+    2.703
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CharcoalRubber"
+  ],
+  "type": "MESH",
+  "polys": 128
+ },
+ "Train_Cab_Front_WinGlass": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.6084,
+    0.664
+   ],
+   [
+    0.201,
+    1.599
+   ],
+   [
+    1.981,
+    2.699
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SkyGlass_Cab"
+  ],
+  "type": "MESH",
+  "polys": 36
+ },
+ "Train_Cab_Front_Wipers": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.6588,
+    0.6957
+   ],
+   [
+    0.255,
+    1.545
+   ],
+   [
+    1.96,
+    2.6133
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_HeadlightChrome",
+   "Train_Mat_CharcoalRubber"
+  ],
+  "type": "MESH",
+  "polys": 120
+ },
+ "Train_Headsign_Bezel_Front": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.676,
+    0.726
+   ],
+   [
+    0.448,
+    1.352
+   ],
+   [
+    2.766,
+    3.05
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "MESH",
+  "polys": 444
+ },
+ "Train_Headsign_Back_Front": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.682,
+    0.706
+   ],
+   [
+    0.478,
+    1.322
+   ],
+   [
+    2.796,
+    3.02
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignDark"
+  ],
+  "type": "MESH",
+  "polys": 6
+ },
+ "Train_Headsign_Glass_Front": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.719,
+    0.722
+   ],
+   [
+    0.478,
+    1.322
+   ],
+   [
+    2.796,
+    3.02
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGlass"
+  ],
+  "type": "MESH",
+  "polys": 6
+ },
+ "Train_Headsign_Text_Front": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.706,
+    0.716
+   ],
+   [
+    0.7408,
+    1.0562
+   ],
+   [
+    2.9054,
+    2.9835
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignText"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_Headsign_Sub_Front": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.708,
+    0.714
+   ],
+   [
+    0.7655,
+    1.0336
+   ],
+   [
+    2.8252,
+    2.8482
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignText"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_Cab_Front_Lamps": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.468,
+    0.722
+   ],
+   [
+    0.239,
+    1.561
+   ],
+   [
+    1.202,
+    3.43
+   ]
+  ],
+  "materials": [
+   "Train_Mat_RoofTealGreen",
+   "Train_Mat_HeadlightChrome",
+   "Train_Mat_HeadlightReflector",
+   "Train_Mat_HeadlightLens",
+   "Train_Mat_HeadsignGlass",
+   "Train_Mat_SilverTrim",
+   "Train_Mat_MarkerDarkRuby"
+  ],
+  "type": "MESH",
+  "polys": 766
+ },
+ "Train_Cab_Front_Skirt": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.438,
+    0.72
+   ],
+   [
+    0.082,
+    1.718
+   ],
+   [
+    0.445,
+    0.902
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_PantoSteel",
+   "Train_Mat_WheelSteel"
+  ],
+  "type": "MESH",
+  "polys": 634
+ },
+ "Train_Coupler_Front": {
+  "group": "Train",
+  "bounds": [
+   [
+    0.46,
+    0.941
+   ],
+   [
+    0.737,
+    1.1037
+   ],
+   [
+    0.5689,
+    0.872
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_WheelSteel",
+   "Train_Mat_PanelSeam",
+   "Train_Mat_PantoSteel",
+   "Train_Mat_CharcoalRubber"
+  ],
+  "type": "MESH",
+  "polys": 488
+ },
+ "Train_SideSign_Text_C2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -9.2089,
+    -9.0724
+   ],
+   [
+    0.0608,
+    0.0636
+   ],
+   [
+    2.8714,
+    2.9047
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignText"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_SidePlate_Text_C2_In": {
+  "group": "Train",
+  "bounds": [
+   [
+    -9.1905,
+    -9.091
+   ],
+   [
+    0.0604,
+    0.064
+   ],
+   [
+    1.3884,
+    1.4281
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_SideSign_Text_C2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -9.2076,
+    -9.0711
+   ],
+   [
+    1.7394,
+    1.7422
+   ],
+   [
+    2.8714,
+    2.9047
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignText"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_SidePlate_Text_C2_Out": {
+  "group": "Train",
+  "bounds": [
+   [
+    -9.189,
+    -9.0895
+   ],
+   [
+    1.738,
+    1.7416
+   ],
+   [
+    1.3884,
+    1.4281
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_Car2_Side_Green": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.54,
+    -6.15
+   ],
+   [
+    0.068,
+    1.732
+   ],
+   [
+    0.88,
+    1.88
+   ]
+  ],
+  "materials": [
+   "Train_Mat_EnodenGreen"
+  ],
+  "type": "MESH",
+  "polys": 120
+ },
+ "Train_Car2_Side_Gold": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.54,
+    -6.15
+   ],
+   [
+    0.06,
+    1.74
+   ],
+   [
+    0.948,
+    1.902
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CreamGoldTrim"
+  ],
+  "type": "MESH",
+  "polys": 1116
+ },
+ "Train_Car2_Side_Cream": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.54,
+    -6.15
+   ],
+   [
+    0.068,
+    1.732
+   ],
+   [
+    1.88,
+    3.045
+   ]
+  ],
+  "materials": [
+   "Train_Mat_UpperCream"
+  ],
+  "type": "MESH",
+  "polys": 1376
+ },
+ "Train_Car2_Side_Glass": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.434,
+    -6.528
+   ],
+   [
+    0.101,
+    1.699
+   ],
+   [
+    1.976,
+    2.724
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SkyGlass_Side"
+  ],
+  "type": "MESH",
+  "polys": 576
+ },
+ "Train_Car2_Side_CoverGlass": {
+  "group": "Train",
+  "bounds": [
+   [
+    -9.48,
+    -8.8
+   ],
+   [
+    0.059,
+    1.744
+   ],
+   [
+    2.838,
+    2.936
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGlass"
+  ],
+  "type": "MESH",
+  "polys": 12
+ },
+ "Train_Car2_Side_Frames": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.45,
+    -6.39
+   ],
+   [
+    0.057,
+    1.746
+   ],
+   [
+    0.935,
+    2.952
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SilverTrim",
+   "Train_Mat_HeadlightChrome"
+  ],
+  "type": "MESH",
+  "polys": 2936
+ },
+ "Train_Car2_Side_Chrome": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.428,
+    -6.3674
+   ],
+   [
+    0.0535,
+    1.754
+   ],
+   [
+    1.095,
+    2.1295
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadlightChrome"
+  ],
+  "type": "MESH",
+  "polys": 388
+ },
+ "Train_Car2_Side_Rubber": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.54,
+    -6.15
+   ],
+   [
+    0.064,
+    1.739
+   ],
+   [
+    0.952,
+    2.936
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PanelSeam",
+   "Train_Mat_HeadsignDark",
+   "Train_Mat_CharcoalRubber"
+  ],
+  "type": "MESH",
+  "polys": 1436
+ },
+ "Train_Car2_Side_Crests": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.4043,
+    -7.5957
+   ],
+   [
+    0.056,
+    1.744
+   ],
+   [
+    0.964,
+    1.454
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "MESH",
+  "polys": 608
+ },
+ "Train_Car2_Side_Hardware": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.54,
+    -6.15
+   ],
+   [
+    0.057,
+    1.746
+   ],
+   [
+    1.03,
+    2.904
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_MarkerDarkRuby",
+   "Train_Mat_DoorCockRed"
+  ],
+  "type": "MESH",
+  "polys": 222
+ },
+ "Train_Int_C2_Light_1": {
+  "group": "Train",
+  "bounds": [
+   [
+    -10.25,
+    -10.25
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    2.64,
+    2.64
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Train_Int_C2_Light_2": {
+  "group": "Train",
+  "bounds": [
+   [
+    -9.13,
+    -9.13
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    2.64,
+    2.64
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Train_Int_C2_Light_3": {
+  "group": "Train",
+  "bounds": [
+   [
+    -8.01,
+    -8.01
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    2.64,
+    2.64
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Train_Int_C2_CabLight": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.34,
+    -12.34
+   ],
+   [
+    0.9,
+    0.9
+   ],
+   [
+    2.66,
+    2.66
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Train_Car2_Interior_Wood": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.66,
+    -6.21
+   ],
+   [
+    0.124,
+    1.676
+   ],
+   [
+    1.08,
+    1.945
+   ]
+  ],
+  "materials": [
+   "Train_Mat_InteriorFloor",
+   "Train_Mat_InteriorWood"
+  ],
+  "type": "MESH",
+  "polys": 270
+ },
+ "Train_Car2_Interior_Walls": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.725,
+    -6.29
+   ],
+   [
+    0.124,
+    1.676
+   ],
+   [
+    1.88,
+    3.04
+   ]
+  ],
+  "materials": [
+   "Train_Mat_InteriorCream"
+  ],
+  "type": "MESH",
+  "polys": 48
+ },
+ "Train_Car2_Interior_Seats": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.28,
+    -7.585
+   ],
+   [
+    0.146,
+    1.654
+   ],
+   [
+    1.405,
+    2.16
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SeatMoquette"
+  ],
+  "type": "MESH",
+  "polys": 1404
+ },
+ "Train_Car2_Interior_Poles": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.591,
+    -6.41
+   ],
+   [
+    0.1446,
+    1.6554
+   ],
+   [
+    1.1025,
+    2.865
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SilverTrim",
+   "Train_Mat_HeadlightChrome",
+   "Train_Mat_CastIron"
+  ],
+  "type": "MESH",
+  "polys": 1342
+ },
+ "Train_Car2_Interior_Straps": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.697,
+    -6.51
+   ],
+   [
+    0.551,
+    1.46
+   ],
+   [
+    1.98,
+    2.2795
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HandStrapWhite"
+  ],
+  "type": "MESH",
+  "polys": 1622
+ },
+ "Train_Car2_Interior_DomeLights": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.418,
+    -6.55
+   ],
+   [
+    0.64,
+    1.16
+   ],
+   [
+    2.822,
+    2.847
+   ]
+  ],
+  "materials": [
+   "Train_Mat_InteriorDomeLight"
+  ],
+  "type": "MESH",
+  "polys": 66
+ },
+ "Train_Car2_Interior_Cab": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.7,
+    -6.559
+   ],
+   [
+    0.24,
+    1.56
+   ],
+   [
+    1.1,
+    2.69
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_CharcoalRubber",
+   "Train_Mat_HeadsignGold",
+   "Train_Mat_CabConsole",
+   "Train_Mat_HeadlightChrome",
+   "Train_Mat_CabGauge"
+  ],
+  "type": "MESH",
+  "polys": 876
+ },
+ "Train_Car2_Interior_PartGlass": {
+  "group": "Train",
+  "bounds": [
+   [
+    -11.864,
+    -11.856
+   ],
+   [
+    0.238,
+    1.562
+   ],
+   [
+    1.902,
+    2.64
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGlass"
+  ],
+  "type": "MESH",
+  "polys": 18
+ },
+ "Train_Car2_Roof": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.804,
+    -6.15
+   ],
+   [
+    0.06,
+    1.74
+   ],
+   [
+    3.048,
+    3.38
+   ]
+  ],
+  "materials": [
+   "Train_Mat_RoofTealGreen"
+  ],
+  "type": "MESH",
+  "polys": 498
+ },
+ "Train_Car2_RainGutter": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.808,
+    -6.15
+   ],
+   [
+    0.06,
+    1.74
+   ],
+   [
+    3.035,
+    3.082
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CreamGoldTrim"
+  ],
+  "type": "MESH",
+  "polys": 206
+ },
+ "Train_Car2_RoofEquipment": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.316,
+    -6.2
+   ],
+   [
+    0.348,
+    1.452
+   ],
+   [
+    3.2808,
+    3.5844
+   ]
+  ],
+  "materials": [
+   "Train_Mat_RoofCatwalk",
+   "Train_Mat_CastIron",
+   "Train_Mat_RoofEquipment",
+   "Train_Mat_PanelSeam",
+   "Train_Mat_SilverTrim",
+   "Train_Mat_RoofCopper",
+   "Train_Mat_Porcelain"
+  ],
+  "type": "MESH",
+  "polys": 2156
+ },
+ "Train_Cab_Rear_Green": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.8,
+    -12.54
+   ],
+   [
+    0.068,
+    1.732
+   ],
+   [
+    0.88,
+    1.88
+   ]
+  ],
+  "materials": [
+   "Train_Mat_EnodenGreen"
+  ],
+  "type": "MESH",
+  "polys": 98
+ },
+ "Train_Cab_Rear_FloorCap": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.7,
+    -12.54
+   ],
+   [
+    0.22,
+    1.58
+   ],
+   [
+    0.88,
+    1.08
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron"
+  ],
+  "type": "MESH",
+  "polys": 6
+ },
+ "Train_Cab_Rear_Pinstripes": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.812,
+    -12.54
+   ],
+   [
+    0.06,
+    1.74
+   ],
+   [
+    0.948,
+    1.902
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CreamGoldTrim",
+   "Train_Mat_PanelSeam",
+   "Train_Mat_HeadsignGold",
+   "Train_Mat_HeadsignDark",
+   "Train_Mat_HeadlightChrome"
+  ],
+  "type": "MESH",
+  "polys": 694
+ },
+ "Train_NosePlate_Text_Rear": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.8112,
+    -12.8068
+   ],
+   [
+    0.8542,
+    0.9473
+   ],
+   [
+    1.3666,
+    1.4037
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_Cab_Rear_Cream": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.8,
+    -12.54
+   ],
+   [
+    0.068,
+    1.732
+   ],
+   [
+    1.88,
+    3.05
+   ]
+  ],
+  "materials": [
+   "Train_Mat_UpperCream"
+  ],
+  "type": "MESH",
+  "polys": 376
+ },
+ "Train_Cab_Rear_WinFrames": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.806,
+    -12.706
+   ],
+   [
+    0.18,
+    1.62
+   ],
+   [
+    1.96,
+    2.72
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SilverTrim"
+  ],
+  "type": "MESH",
+  "polys": 128
+ },
+ "Train_Cab_Rear_WinGaskets": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.778,
+    -12.6994
+   ],
+   [
+    0.197,
+    1.603
+   ],
+   [
+    1.977,
+    2.703
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CharcoalRubber"
+  ],
+  "type": "MESH",
+  "polys": 128
+ },
+ "Train_Cab_Rear_WinGlass": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.764,
+    -12.7084
+   ],
+   [
+    0.201,
+    1.599
+   ],
+   [
+    1.981,
+    2.699
+   ]
+  ],
+  "materials": [
+   "Train_Mat_SkyGlass_Cab"
+  ],
+  "type": "MESH",
+  "polys": 36
+ },
+ "Train_Cab_Rear_Wipers": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.7957,
+    -12.7588
+   ],
+   [
+    0.255,
+    1.545
+   ],
+   [
+    1.96,
+    2.6133
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_HeadlightChrome",
+   "Train_Mat_CharcoalRubber"
+  ],
+  "type": "MESH",
+  "polys": 120
+ },
+ "Train_Headsign_Bezel_Rear": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.826,
+    -12.776
+   ],
+   [
+    0.448,
+    1.352
+   ],
+   [
+    2.766,
+    3.05
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_HeadsignGold"
+  ],
+  "type": "MESH",
+  "polys": 444
+ },
+ "Train_Headsign_Back_Rear": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.806,
+    -12.782
+   ],
+   [
+    0.478,
+    1.322
+   ],
+   [
+    2.796,
+    3.02
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignDark"
+  ],
+  "type": "MESH",
+  "polys": 6
+ },
+ "Train_Headsign_Glass_Rear": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.822,
+    -12.819
+   ],
+   [
+    0.478,
+    1.322
+   ],
+   [
+    2.796,
+    3.02
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignGlass"
+  ],
+  "type": "MESH",
+  "polys": 6
+ },
+ "Train_Headsign_Text_Rear": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.816,
+    -12.806
+   ],
+   [
+    0.7438,
+    1.0592
+   ],
+   [
+    2.9054,
+    2.9835
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignText"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_Headsign_Sub_Rear": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.814,
+    -12.808
+   ],
+   [
+    0.7664,
+    1.0345
+   ],
+   [
+    2.8252,
+    2.8482
+   ]
+  ],
+  "materials": [
+   "Train_Mat_HeadsignText"
+  ],
+  "type": "FONT",
+  "polys": 0
+ },
+ "Train_Cab_Rear_Lamps": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.822,
+    -12.568
+   ],
+   [
+    0.239,
+    1.561
+   ],
+   [
+    1.202,
+    3.43
+   ]
+  ],
+  "materials": [
+   "Train_Mat_RoofTealGreen",
+   "Train_Mat_HeadlightChrome",
+   "Train_Mat_MarkerDarkRuby",
+   "Train_Mat_TailRed",
+   "Train_Mat_HeadsignGlass",
+   "Train_Mat_SilverTrim"
+  ],
+  "type": "MESH",
+  "polys": 766
+ },
+ "Train_Cab_Rear_Skirt": {
+  "group": "Train",
+  "bounds": [
+   [
+    -12.82,
+    -12.538
+   ],
+   [
+    0.082,
+    1.718
+   ],
+   [
+    0.445,
+    0.902
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_PantoSteel",
+   "Train_Mat_WheelSteel"
+  ],
+  "type": "MESH",
+  "polys": 634
+ },
+ "Train_Coupler_Rear": {
+  "group": "Train",
+  "bounds": [
+   [
+    -13.041,
+    -12.56
+   ],
+   [
+    0.737,
+    1.1037
+   ],
+   [
+    0.5689,
+    0.872
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_WheelSteel",
+   "Train_Mat_PanelSeam",
+   "Train_Mat_PantoSteel",
+   "Train_Mat_CharcoalRubber"
+  ],
+  "type": "MESH",
+  "polys": 488
+ },
+ "Train_Bulkheads_End": {
+  "group": "Train",
+  "bounds": [
+   [
+    -6.21,
+    -5.84
+   ],
+   [
+    0.068,
+    1.732
+   ],
+   [
+    0.88,
+    3.06
+   ]
+  ],
+  "materials": [
+   "Train_Mat_EnodenGreen",
+   "Train_Mat_UpperCream",
+   "Train_Mat_CastIron"
+  ],
+  "type": "MESH",
+  "polys": 78
+ },
+ "Train_Gangway_Bellows": {
+  "group": "Train",
+  "bounds": [
+   [
+    -6.2245,
+    -5.8155
+   ],
+   [
+    0.218,
+    1.582
+   ],
+   [
+    0.787,
+    3.4834
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CharcoalRubber",
+   "Train_Mat_PanelSeam",
+   "Train_Mat_CastIron",
+   "Train_Mat_PantoSteel"
+  ],
+  "type": "MESH",
+  "polys": 1506
+ },
+ "Train_Gangway_Coupler": {
+  "group": "Train",
+  "bounds": [
+   [
+    -6.29,
+    -5.76
+   ],
+   [
+    0.812,
+    0.988
+   ],
+   [
+    0.75,
+    0.87
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_WheelSteel"
+  ],
+  "type": "MESH",
+  "polys": 72
+ },
+ "Train_Pantograph_1_Insulators": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.49,
+    -4.91
+   ],
+   [
+    0.53,
+    1.27
+   ],
+   [
+    3.327,
+    3.501
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_Porcelain",
+   "Train_Mat_RoofCopper"
+  ],
+  "type": "MESH",
+  "polys": 438
+ },
+ "Train_Pantograph_1_Base": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.48,
+    -4.92
+   ],
+   [
+    0.54,
+    1.26
+   ],
+   [
+    3.4799,
+    3.5501
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_CastIron",
+   "Train_Mat_WheelSteel"
+  ],
+  "type": "MESH",
+  "polys": 1148
+ },
+ "Train_Pantograph_1_Linkage": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.844,
+    -4.556
+   ],
+   [
+    0.54,
+    1.26
+   ],
+   [
+    3.498,
+    4.5228
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_WheelSteel"
+  ],
+  "type": "MESH",
+  "polys": 880
+ },
+ "Train_Pantograph_Collector_1": {
+  "group": "Train",
+  "bounds": [
+   [
+    -5.274,
+    -5.126
+   ],
+   [
+    0.4085,
+    1.3915
+   ],
+   [
+    4.4785,
+    4.542
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_RoofCopper",
+   "Train_Mat_CarbonStrip"
+  ],
+  "type": "MESH",
+  "polys": 242
+ },
+ "Train_Pantograph_2_Insulators": {
+  "group": "Train",
+  "bounds": [
+   [
+    -7.69,
+    -7.11
+   ],
+   [
+    0.53,
+    1.27
+   ],
+   [
+    3.327,
+    3.501
+   ]
+  ],
+  "materials": [
+   "Train_Mat_CastIron",
+   "Train_Mat_Porcelain",
+   "Train_Mat_RoofCopper"
+  ],
+  "type": "MESH",
+  "polys": 438
+ },
+ "Train_Pantograph_2_Base": {
+  "group": "Train",
+  "bounds": [
+   [
+    -7.68,
+    -7.12
+   ],
+   [
+    0.54,
+    1.26
+   ],
+   [
+    3.4799,
+    3.5501
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_CastIron",
+   "Train_Mat_WheelSteel"
+  ],
+  "type": "MESH",
+  "polys": 1148
+ },
+ "Train_Pantograph_2_Linkage": {
+  "group": "Train",
+  "bounds": [
+   [
+    -8.044,
+    -6.756
+   ],
+   [
+    0.54,
+    1.26
+   ],
+   [
+    3.498,
+    4.5228
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_WheelSteel"
+  ],
+  "type": "MESH",
+  "polys": 880
+ },
+ "Train_Pantograph_Collector_2": {
+  "group": "Train",
+  "bounds": [
+   [
+    -7.474,
+    -7.326
+   ],
+   [
+    0.4085,
+    1.3915
+   ],
+   [
+    4.4785,
+    4.542
+   ]
+  ],
+  "materials": [
+   "Train_Mat_PantoSteel",
+   "Train_Mat_RoofCopper",
+   "Train_Mat_CarbonStrip"
+  ],
+  "type": "MESH",
+  "polys": 242
+ },
+ "Sakura_FG_TreePit": {
+  "group": "Environment",
+  "bounds": [
+   [
+    7.34,
+    8.22
+   ],
+   [
+    -4.14,
+    -3.42
+   ],
+   [
+    0.58,
+    0.78
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_TreePitCurb",
+   "Mat_Sakura_TreePitSoil"
+  ],
+  "type": "MESH",
+  "polys": 222
+ },
+ "Sakura_FG_Trunk": {
+  "group": "Environment",
+  "bounds": [
+   [
+    2.6169,
+    9.1296
+   ],
+   [
+    -4.1956,
+    -2.415
+   ],
+   [
+    0.5229,
+    5.889
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_Bark"
+  ],
+  "type": "MESH",
+  "polys": 2516
+ },
+ "Sakura_FG_Canopy_Core": {
+  "group": "Environment",
+  "bounds": [
+   [
+    2.2098,
+    9.089
+   ],
+   [
+    -4.2968,
+    -2.2926
+   ],
+   [
+    2.5842,
+    6.0585
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_Canopy_Core"
+  ],
+  "type": "MESH",
+  "polys": 5440
+ },
+ "Sakura_FG_Blossoms_Shadow": {
+  "group": "Environment",
+  "bounds": [
+   [
+    2.1044,
+    9.254
+   ],
+   [
+    -4.5764,
+    -2.3111
+   ],
+   [
+    2.3233,
+    5.7495
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_Fronds_Shadow"
+  ],
+  "type": "MESH",
+  "polys": 19740
+ },
+ "Sakura_FG_Blossoms_Mid": {
+  "group": "Environment",
+  "bounds": [
+   [
+    1.8531,
+    9.6167
+   ],
+   [
+    -4.5307,
+    -2.0342
+   ],
+   [
+    2.8233,
+    6.1888
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_Fronds_Mid"
+  ],
+  "type": "MESH",
+  "polys": 27768
+ },
+ "Sakura_FG_Blossoms_Highlight": {
+  "group": "Environment",
+  "bounds": [
+   [
+    2.1462,
+    9.5637
+   ],
+   [
+    -4.4377,
+    -2.0304
+   ],
+   [
+    2.9768,
+    6.3373
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_Fronds_Highlight"
+  ],
+  "type": "MESH",
+  "polys": 24156
+ },
+ "Sakura_BG_Trunk": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -18.8488,
+    -10.3696
+   ],
+   [
+    -13.0941,
+    -11.4425
+   ],
+   [
+    -0.4386,
+    5.7527
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_Bark"
+  ],
+  "type": "MESH",
+  "polys": 366
+ },
+ "Sakura_BG_Blossoms": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -21.7472,
+    -9.0954
+   ],
+   [
+    -13.2541,
+    -10.7797
+   ],
+   [
+    3.6454,
+    6.2924
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_BG_Core"
+  ],
+  "type": "MESH",
+  "polys": 1440
+ },
+ "Sakura_BG_FloretCards": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -22.4161,
+    -8.2963
+   ],
+   [
+    -13.8789,
+    -10.2503
+   ],
+   [
+    3.1377,
+    6.726
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_BG_Fronds"
+  ],
+  "type": "MESH",
+  "polys": 14364
+ },
+ "Sakura_Petals": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -11.5104,
+    9.8202
+   ],
+   [
+    -1.2992,
+    8.9636
+   ],
+   [
+    0.005,
+    5.769
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_Petal_Animated"
+  ],
+  "type": "MESH",
+  "polys": 0
+ },
+ "UtilityPole_Left": {
+  "group": "Environment",
+  "bounds": [
+   [
+    7.2338,
+    7.4662
+   ],
+   [
+    -2.03,
+    -1.15
+   ],
+   [
+    -0.42,
+    6.29
+   ]
+  ],
+  "materials": [
+   "Mat_UtilityPole_Concrete",
+   "Mat_UtilityPole_Dark",
+   "Mat_UtilityPole_Steel",
+   "Mat_UtilityPole_WarnWhite",
+   "Mat_UtilityPole_WarnRed",
+   "Mat_UtilityPole_Insulator"
+  ],
+  "type": "MESH",
+  "polys": 1062
+ },
+ "UtilityPole_Wires": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -17.5023,
+    11.5011
+   ],
+   [
+    -1.9591,
+    -0.3209
+   ],
+   [
+    3.7295,
+    5.7605
+   ]
+  ],
+  "materials": [
+   "Mat_Utility_Wire"
+  ],
+  "type": "MESH",
+  "polys": 888
+ },
+ "Sky_Clouds_Cumulus_Hero": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -120.0709,
+    -67.5041
+   ],
+   [
+    -49.6063,
+    -31.1084
+   ],
+   [
+    8.7863,
+    21.5677
+   ]
+  ],
+  "materials": [
+   "Mat_Cloud_HeroCumulus"
+  ],
+  "type": "MESH",
+  "polys": 15674
+ },
+ "Sky_Seagulls": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -55.5597,
+    -7.1579
+   ],
+   [
+    -17.8325,
+    -5.3553
+   ],
+   [
+    7.4328,
+    14.8773
+   ]
+  ],
+  "materials": [
+   "Mat_Seagull_White",
+   "Mat_Seagull_Shadow",
+   "Mat_Seagull_Wingtip",
+   "Mat_Seagull_Beak",
+   "Mat_Seagull_BeakTip",
+   "Mat_Seagull_Eye"
+  ],
+  "type": "MESH",
+  "polys": 1470
+ },
+ "Coast_Island_Enoshima": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -391.2177,
+    -300.7823
+   ],
+   [
+    -169.4804,
+    -66.5196
+   ],
+   [
+    -2.2,
+    15.063
+   ]
+  ],
+  "materials": [
+   "Mat_Coast_Island_Enoshima"
+  ],
+  "type": "MESH",
+  "polys": 504
+ },
+ "Coast_Lighthouse_Enoshima": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -346.9359,
+    -345.0641
+   ],
+   [
+    -118.96,
+    -117.04
+   ],
+   [
+    10.6,
+    17.57
+   ]
+  ],
+  "materials": [
+   "Mat_Coast_Lighthouse_White",
+   "Mat_Coast_Lighthouse_Beacon",
+   "Mat_Coast_Lighthouse_Cap"
+  ],
+  "type": "MESH",
+  "polys": 62
+ },
+ "Coast_Peninsula_Izu": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -512.1775,
+    -411.8225
+   ],
+   [
+    -37.1817,
+    229.1817
+   ],
+   [
+    -2.2,
+    23.7975
+   ]
+  ],
+  "materials": [
+   "Mat_Coast_Peninsula_Far"
+  ],
+  "type": "MESH",
+  "polys": 588
+ },
+ "Coast_Sailboats": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -231.6261,
+    -116.1797
+   ],
+   [
+    -59.5654,
+    75.0461
+   ],
+   [
+    -0.275,
+    6.0625
+   ]
+  ],
+  "materials": [
+   "Mat_Sailboat_Hull",
+   "Mat_Sailboat_Sail",
+   "Mat_Sailboat_Wake"
+  ],
+  "type": "MESH",
+  "polys": 52
+ },
+ "Env_Left_Planter": {
+  "group": "Environment",
+  "bounds": [
+   [
+    7.42,
+    9.15
+   ],
+   [
+    -5.65,
+    -3.48
+   ],
+   [
+    0.6,
+    0.8
+   ]
+  ],
+  "materials": [
+   "Mat_Env_PlanterWood",
+   "Mat_Env_Soil"
+  ],
+  "type": "MESH",
+  "polys": 228
+ },
+ "Env_Left_HydrangeaLeaves": {
+  "group": "Environment",
+  "bounds": [
+   [
+    7.0701,
+    9.2068
+   ],
+   [
+    -5.5146,
+    -3.3663
+   ],
+   [
+    0.6707,
+    1.3044
+   ]
+  ],
+  "materials": [
+   "Mat_Env_HydrangeaLeaf"
+  ],
+  "type": "MESH",
+  "polys": 810
+ },
+ "Env_Left_Hydrangeas_Blue": {
+  "group": "Environment",
+  "bounds": [
+   [
+    7.2851,
+    8.888
+   ],
+   [
+    -5.2139,
+    -3.5501
+   ],
+   [
+    0.953,
+    1.3052
+   ]
+  ],
+  "materials": [
+   "Mat_Env_HydrangeaBlue"
+  ],
+  "type": "MESH",
+  "polys": 5018
+ },
+ "Env_Left_Hydrangeas_Violet": {
+  "group": "Environment",
+  "bounds": [
+   [
+    7.4049,
+    9.0063
+   ],
+   [
+    -5.099,
+    -3.594
+   ],
+   [
+    0.9893,
+    1.3225
+   ]
+  ],
+  "materials": [
+   "Mat_Env_HydrangeaViolet"
+  ],
+  "type": "MESH",
+  "polys": 3088
+ },
+ "Env_Left_Hydrangeas_Pink": {
+  "group": "Environment",
+  "bounds": [
+   [
+    7.7868,
+    8.9895
+   ],
+   [
+    -5.186,
+    -3.7318
+   ],
+   [
+    1.0361,
+    1.3228
+   ]
+  ],
+  "materials": [
+   "Mat_Env_HydrangeaPink"
+  ],
+  "type": "MESH",
+  "polys": 1930
+ },
+ "Env_Left_CoastalGrass": {
+  "group": "Environment",
+  "bounds": [
+   [
+    7.3528,
+    9.1674
+   ],
+   [
+    -5.2312,
+    -3.4004
+   ],
+   [
+    0.76,
+    1.0992
+   ]
+  ],
+  "materials": [
+   "Mat_Env_CoastalGrass"
+  ],
+  "type": "MESH",
+  "polys": 112
+ },
+ "Sea_Foam": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -44.0,
+    2.4
+   ],
+   [
+    -3.2886,
+    4.189
+   ],
+   [
+    0.008,
+    0.011
+   ]
+  ],
+  "materials": [
+   "Mat_Sea_Foam"
+  ],
+  "type": "MESH",
+  "polys": 160
+ },
+ "Enoshima_Terrain": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -108.0,
+    72.0
+   ],
+   [
+    -128.0,
+    -8.6
+   ],
+   [
+    -2.2,
+    23.3872
+   ]
+  ],
+  "materials": [
+   "Mat_Enoshima_Terrain"
+  ],
+  "type": "MESH",
+  "polys": 7904
+ },
+ "Enoshima_Breakwater_Harbor": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -34.56,
+    47.06
+   ],
+   [
+    -16.55,
+    -2.51
+   ],
+   [
+    -1.79,
+    3.29
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_Seawall",
+   "Mat_Eno_QuayCoping",
+   "Mat_Eno_Bollard",
+   "Mat_Eno_HempRope",
+   "Mat_Eno_FishCrateBlue",
+   "Mat_Eno_HarborAwningRed",
+   "Mat_Eno_HarborAwningWhite",
+   "Mat_Eno_Timber"
+  ],
+  "type": "MESH",
+  "polys": 2512
+ },
+ "Enoshima_Harbor_KeiTruck": {
+  "group": "Environment",
+  "bounds": [
+   [
+    19.9825,
+    23.6459
+   ],
+   [
+    -12.1522,
+    -9.4508
+   ],
+   [
+    0.59,
+    2.376
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_KeiTruckWhite",
+   "Mat_Eno_KeiTruckDark",
+   "Mat_Eno_WindowGlass",
+   "Mat_Eno_FishCrateBlue",
+   "Mat_Eno_WarmLamp"
+  ],
+  "type": "MESH",
+  "polys": 266
+ },
+ "Enoshima_Tetrapods": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -91.5872,
+    64.9823
+   ],
+   [
+    -71.8013,
+    -1.2526
+   ],
+   [
+    -1.4032,
+    2.6793
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_Tetrapod"
+  ],
+  "type": "MESH",
+  "polys": 5152
+ },
+ "Enoshima_SeaRocks": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -93.8919,
+    67.0021
+   ],
+   [
+    -97.5881,
+    -15.109
+   ],
+   [
+    -2.8003,
+    3.8677
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_SeaRock"
+  ],
+  "type": "MESH",
+  "polys": 840
+ },
+ "Enoshima_ShoreFoam": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -98.2209,
+    68.9969
+   ],
+   [
+    -124.0482,
+    0.2254
+   ],
+   [
+    0.016,
+    0.022
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_ShoreFoam"
+  ],
+  "type": "MESH",
+  "polys": 410
+ },
+ "Enoshima_CoastalPark": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -71.6462,
+    -38.6434
+   ],
+   [
+    -50.1182,
+    -13.5978
+   ],
+   [
+    0.47,
+    4.9122
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_ParkWalkway",
+   "Mat_Eno_QuayCoping",
+   "Mat_Eno_ParkBenchWood",
+   "Mat_Eno_Bollard",
+   "Mat_Eno_WarmLamp"
+  ],
+  "type": "MESH",
+  "polys": 330
+ },
+ "Enoshima_Harbor_Boats": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -29.4916,
+    41.0023
+   ],
+   [
+    -8.4418,
+    -2.1677
+   ],
+   [
+    -0.26,
+    3.05
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_BoatWhite",
+   "Mat_Eno_BoatCobalt",
+   "Mat_Eno_BoatRed"
+  ],
+  "type": "MESH",
+  "polys": 128
+ },
+ "Enoshima_Nakamise_Street": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -7.5671,
+    4.1358
+   ],
+   [
+    -68.4571,
+    -12.0883
+   ],
+   [
+    -0.2715,
+    15.8236
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_NakamisePave",
+   "Mat_Eno_Stone",
+   "Mat_Eno_Bollard",
+   "Mat_Eno_WarmLamp"
+  ],
+  "type": "MESH",
+  "polys": 1212
+ },
+ "Enoshima_Bronze_Torii": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -2.5,
+    4.5135
+   ],
+   [
+    -15.2244,
+    -13.1756
+   ],
+   [
+    -0.0684,
+    6.7832
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_BronzeTorii",
+   "Mat_Eno_Stone",
+   "Mat_Eno_Gold"
+  ],
+  "type": "MESH",
+  "polys": 226
+ },
+ "Enoshima_Shrine_Hetsumiya": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -10.7,
+    2.3
+   ],
+   [
+    -79.3,
+    -67.84
+   ],
+   [
+    12.8,
+    25.8119
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_Vermilion",
+   "Mat_Eno_WallWhite",
+   "Mat_Eno_RoofIndigo",
+   "Mat_Eno_Stone",
+   "Mat_Eno_Gold"
+  ],
+  "type": "MESH",
+  "polys": 321
+ },
+ "Enoshima_Town_Foundations": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -50.2964,
+    45.0234
+   ],
+   [
+    -65.0878,
+    -12.8724
+   ],
+   [
+    -2.84,
+    11.9641
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_Stone"
+  ],
+  "type": "MESH",
+  "polys": 306
+ },
+ "Enoshima_Town_WallsWhite": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -50.0948,
+    39.3885
+   ],
+   [
+    -64.9071,
+    -13.4101
+   ],
+   [
+    0.56,
+    16.7941
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_WallWhite"
+  ],
+  "type": "MESH",
+  "polys": 402
+ },
+ "Enoshima_Town_WallsCedar": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -38.2098,
+    44.8255
+   ],
+   [
+    -64.2282,
+    -13.0531
+   ],
+   [
+    0.56,
+    16.7941
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_WallCedar"
+  ],
+  "type": "MESH",
+  "polys": 234
+ },
+ "Enoshima_Town_RoofsGrey": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -47.7215,
+    19.2849
+   ],
+   [
+    -64.8391,
+    -12.6753
+   ],
+   [
+    2.97,
+    19.1821
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_RoofGrey"
+  ],
+  "type": "MESH",
+  "polys": 453
+ },
+ "Enoshima_Town_RoofsIndigo": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -33.5515,
+    29.6712
+   ],
+   [
+    -56.1795,
+    -12.1427
+   ],
+   [
+    2.97,
+    15.799
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_RoofIndigo"
+  ],
+  "type": "MESH",
+  "polys": 660
+ },
+ "Enoshima_Town_RoofsTeal": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -38.908,
+    39.9267
+   ],
+   [
+    -65.4239,
+    -12.4911
+   ],
+   [
+    2.94,
+    18.7728
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_RoofCharcoalTeal"
+  ],
+  "type": "MESH",
+  "polys": 441
+ },
+ "Enoshima_Town_RoofsBronze": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -50.8166,
+    45.536
+   ],
+   [
+    -64.6265,
+    -13.8211
+   ],
+   [
+    2.94,
+    19.2181
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_RoofBronzeBrown"
+  ],
+  "type": "MESH",
+  "polys": 495
+ },
+ "Enoshima_Town_TimberDetails": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -48.7699,
+    42.9682
+   ],
+   [
+    -64.191,
+    -12.7337
+   ],
+   [
+    1.355,
+    15.2141
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_Timber"
+  ],
+  "type": "MESH",
+  "polys": 1460
+ },
+ "Enoshima_Town_ACUnits": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -47.9091,
+    44.3238
+   ],
+   [
+    -61.1784,
+    -12.7657
+   ],
+   [
+    0.9,
+    15.7173
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_ACCream"
+  ],
+  "type": "MESH",
+  "polys": 554
+ },
+ "Enoshima_Town_MetalBalconies": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -48.1041,
+    44.2356
+   ],
+   [
+    -63.6628,
+    -12.6827
+   ],
+   [
+    1.0088,
+    16.3391
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_MetalDark"
+  ],
+  "type": "MESH",
+  "polys": 2496
+ },
+ "Enoshima_Town_Windows": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -47.8759,
+    42.8633
+   ],
+   [
+    -63.2159,
+    -13.1167
+   ],
+   [
+    1.4,
+    16.2241
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_WindowGlass"
+  ],
+  "type": "MESH",
+  "polys": 498
+ },
+ "Enoshima_Town_ShopGlow": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -7.9357,
+    3.6734
+   ],
+   [
+    -63.7669,
+    -17.3792
+   ],
+   [
+    1.9645,
+    14.1441
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_WarmLamp"
+  ],
+  "type": "MESH",
+  "polys": 296
+ },
+ "Enoshima_Town_LanternsRed": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -7.4384,
+    3.4516
+   ],
+   [
+    -57.7018,
+    -21.4194
+   ],
+   [
+    3.6545,
+    12.4033
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_LanternCoral"
+  ],
+  "type": "MESH",
+  "polys": 120
+ },
+ "Enoshima_Town_SolarPanels": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -42.195,
+    35.1773
+   ],
+   [
+    -49.5566,
+    -14.085
+   ],
+   [
+    4.1896,
+    12.4103
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_SolarPanel"
+  ],
+  "type": "MESH",
+  "polys": 36
+ },
+ "Enoshima_Nakamise_Vending": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -6.741,
+    2.3142
+   ],
+   [
+    -46.6478,
+    -21.7744
+   ],
+   [
+    2.235,
+    9.3975
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_FishCrateBlue",
+   "Mat_Eno_HarborAwningRed",
+   "Mat_Eno_WallWhite",
+   "Mat_Eno_WarmLamp"
+  ],
+  "type": "MESH",
+  "polys": 432
+ },
+ "Enoshima_Town_PolesWires": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -19.22,
+    38.72
+   ],
+   [
+    -54.0991,
+    -16.29
+   ],
+   [
+    -0.04,
+    12.0488
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_Bollard",
+   "Mat_Eno_InsulatorWhite"
+  ],
+  "type": "MESH",
+  "polys": 1494
+ },
+ "Enoshima_Town_Noren": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -7.6545,
+    3.3472
+   ],
+   [
+    -63.3395,
+    -17.6806
+   ],
+   [
+    3.3145,
+    14.0841
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_NorenIndigo",
+   "Mat_Eno_NorenRed",
+   "Mat_Eno_NorenOchre",
+   "Mat_Eno_NorenCream",
+   "Mat_Eno_NorenEmerald"
+  ],
+  "type": "MESH",
+  "polys": 480
+ },
+ "Enoshima_Woods_PineDark": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -94.006,
+    52.5149
+   ],
+   [
+    -118.1859,
+    -12.6884
+   ],
+   [
+    2.5594,
+    26.8226
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_PineDark"
+  ],
+  "type": "MESH",
+  "polys": 28720
+ },
+ "Enoshima_Woods_CamphorLit": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -93.2071,
+    52.8499
+   ],
+   [
+    -119.9565,
+    -20.6358
+   ],
+   [
+    2.6442,
+    27.1698
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_CamphorLit"
+  ],
+  "type": "MESH",
+  "polys": 23360
+ },
+ "Enoshima_Woods_SunOlive": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -93.5729,
+    53.355
+   ],
+   [
+    -120.7759,
+    -20.3005
+   ],
+   [
+    2.557,
+    27.3744
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_SunOlive"
+  ],
+  "type": "MESH",
+  "polys": 23360
+ },
+ "Enoshima_Shrubs": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -90.5364,
+    50.3209
+   ],
+   [
+    -116.4641,
+    -14.149
+   ],
+   [
+    0.4447,
+    24.0834
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_ShrubGreen"
+  ],
+  "type": "MESH",
+  "polys": 12720
+ },
+ "Enoshima_Woods_Trunks": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -91.0183,
+    50.2843
+   ],
+   [
+    -117.0831,
+    -13.638
+   ],
+   [
+    0.1302,
+    25.1876
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_WoodTrunk"
+  ],
+  "type": "MESH",
+  "polys": 3882
+ },
+ "Enoshima_AccentSakura_Trunks": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -11.6938,
+    5.656
+   ],
+   [
+    -72.4373,
+    -15.0411
+   ],
+   [
+    0.0994,
+    21.1305
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_Bark"
+  ],
+  "type": "MESH",
+  "polys": 290
+ },
+ "Enoshima_AccentSakura_Core": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -13.0545,
+    6.729
+   ],
+   [
+    -73.6818,
+    -14.1848
+   ],
+   [
+    3.083,
+    22.6613
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_BG_Core"
+  ],
+  "type": "MESH",
+  "polys": 2000
+ },
+ "Enoshima_AccentSakura_Blossoms": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -13.84,
+    7.2408
+   ],
+   [
+    -74.5965,
+    -13.5015
+   ],
+   [
+    2.6042,
+    23.2978
+   ]
+  ],
+  "materials": [
+   "Mat_Sakura_BG_Fronds"
+  ],
+  "type": "MESH",
+  "polys": 13350
+ },
+ "Enoshima_SeaCandle": {
+  "group": "Environment",
+  "bounds": [
+   [
+    -82.368,
+    -73.632
+   ],
+   [
+    -90.368,
+    -81.632
+   ],
+   [
+    12.0,
+    25.982
+   ]
+  ],
+  "materials": [
+   "Mat_Eno_SeaCandleWhite",
+   "Mat_Eno_SeaCandleGlass",
+   "Mat_Eno_SeaCandleBeacon",
+   "Mat_Eno_Stone"
+  ],
+  "type": "MESH",
+  "polys": 1278
+ },
+ "MainCamera": {
+  "group": "Camera",
+  "bounds": [
+   [
+    12.2,
+    12.2
+   ],
+   [
+    10.6,
+    10.6
+   ],
+   [
+    2.28,
+    2.28
+   ]
+  ],
+  "materials": [],
+  "type": "CAMERA",
+  "polys": 0
+ },
+ "Sun_Key": {
+  "group": "Camera",
+  "bounds": [
+   [
+    16.0,
+    16.0
+   ],
+   [
+    12.0,
+    12.0
+   ],
+   [
+    14.0,
+    14.0
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Light_SkyFill": {
+  "group": "Camera",
+  "bounds": [
+   [
+    -10.0,
+    -10.0
+   ],
+   [
+    10.0,
+    10.0
+   ],
+   [
+    16.0,
+    16.0
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ },
+ "Light_SeaBounce": {
+  "group": "Camera",
+  "bounds": [
+   [
+    4.0,
+    4.0
+   ],
+   [
+    18.0,
+    18.0
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "materials": [],
+  "type": "LIGHT",
+  "polys": 0
+ }
+}
