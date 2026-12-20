@@ -33,13 +33,17 @@ void paintFinish(inout vec3 albedo, inout float rgh, vec3 p, vec3 n, float kind)
   float ground=(1.-smoothstep(.54,.91,p.y))*(1.-smoothstep(.6,.9,up));
   float salt=smoothstep(.42,.82,rough.g+stains*.75);
   if(kind<1.5) {
-    // Pigmented timber with alternating growth bands on cross and vertical beams.
+    // Sun-bleached weathered cedar with vertical growth bands, silvering highlights & damp lower sills.
     vec2 axis=kind>.5 ? uv.yx:uv;
     float g=texture(uGrain,axis*vec2(.58,1.12)).b;
-    albedo*=1.+.67*(g-.53)+.14*dust+.27*stains;
+    float grainFine=texture(uGrain,axis*vec2(1.45,3.2)).r-.5;
+    float silver=smoothstep(.45,.92,g)*smoothstep(.6,2.8,uv.y)*(.45+.55*salt);
+    float sillDamp=(1.-smoothstep(.0,.58+rough.g*.12,p.y))*(1.-smoothstep(.55,.85,up));
+    albedo*=1.+.67*(g-.53)+.16*dust+.29*stains+.10*grainFine;
+    albedo=mix(albedo,albedo*vec3(.92,.91,.88)+vec3(.048,.042,.034),silver*.36);
     albedo+=vec3(.046,.029,.018)*smoothstep(.68,.98,g)*salt;
-    albedo*=1.-ground*(.12+salt*.17);
-    rgh+=.24*(g-.45);
+    albedo*=1.-ground*(.18+salt*.19)-sillDamp*.18;
+    rgh+=.24*(g-.45)+silver*.08;
     if (abs(p.z+.9)<.82 && abs(p.y-1.105)<.022 && up>.85) {
       float seam=joint((p.z+.9)/.108,.009);
       float plank=texture(uGrain,vec2(floor((p.z+.9)/.108)*.31,p.x*.083)).g;
@@ -51,11 +55,17 @@ void paintFinish(inout vec3 albedo, inout float rgh, vec3 p, vec3 n, float kind)
       rgh-=.175*wet;
     }
   } else if(kind<2.5) {
-    // Coastal aggregate in the cement and chalk walls.
-    albedo*=1.+.22*dust+.16*stains-.155*pits-.075*salt;
-    albedo=mix(albedo,albedo*vec3(.46,.56,.52),ground*(.36+salt*.51));
-    albedo=mix(albedo,albedo*vec3(.33,.55,.52),.68*(1.-smoothstep(.0,.33+rough.g*.09,p.y)));
-    rgh+=dust*.12;
+    // Aged Showa coastal plaster: rainwater runoff streaks, warm ivory-ochre patina, hairline checks & mossy plinth skirt.
+    float rainStreak=texture(uGrain,vec2(uv.x*.92,uv.y*.095)).b;
+    float eaveWash=smoothstep(.42,.86,rainStreak)*(1.-smoothstep(.55,.9,up));
+    float hair=1.-smoothstep(.0,.035,abs(texture(uGrain,uv*.43+vec2(.17,.41)).a-.51));
+    float ochrePatch=smoothstep(.35,.82,broad.r+stains*.4);
+    albedo*=1.+.22*dust+.18*stains-.155*pits-.075*salt;
+    albedo=mix(albedo,albedo*vec3(.96,.90,.80),ochrePatch*.24);
+    albedo*=1.-eaveWash*.14-hair*.045;
+    albedo=mix(albedo,albedo*vec3(.46,.56,.50),ground*(.38+salt*.51));
+    albedo=mix(albedo,albedo*vec3(.33,.54,.49),.68*(1.-smoothstep(.0,.36+rough.g*.10,p.y)));
+    rgh+=dust*.12+eaveWash*.10;
   } else if(kind<3.5) {
     // Concrete with expansion gaps, stains from sea spray and lighter edges.
     float panel=joint(uv.x/1.65,.0029)+joint(uv.y/1.08,.0033);
@@ -70,9 +80,12 @@ void paintFinish(inout vec3 albedo, inout float rgh, vec3 p, vec3 n, float kind)
     albedo*=1.+.032*dust+.045*stains-.13*skirt;
     rgh+=.026*rough.g+.07*stains+skirt*.10;
   } else if(kind<5.5) {
-    // Roof clay, slate and patinated copper.
-    albedo*=1.+.24*stains+.11*dust-.125*salt;
-    rgh+=.13*dust;
+    // Weathered roof clay, slate and patinated copper with coastal lichen flecks.
+    float lichen=smoothstep(.68,.93,texture(uGrain,uv*.37+vec2(.22,.61)).g)*(0.5+0.5*salt);
+    float fadeTone=smoothstep(.35,.85,broad.r)-.5;
+    albedo*=1.+.26*stains+.13*dust-.125*salt+.12*fadeTone;
+    albedo=mix(albedo,vec3(.39,.44,.32),lichen*.22);
+    rgh+=.15*dust+lichen*.08;
   } else if(kind<6.5) {
     float coast=1.-smoothstep(.17,.91,p.y+stains);
     float mixed=texture(uGrain,p.xz*.048).g;
@@ -121,16 +134,23 @@ void paintFinish(inout vec3 albedo, inout float rgh, vec3 p, vec3 n, float kind)
     float t=sin(x*6.283185);
     float fade=1.-smoothstep(.16,.66,fwidth(x));
     float shadow=.29*joint(z,.031)+.31*joint(x,.029);
-    albedo*=1.+.22*stains+.18*dust+fade*.16*t-shadow;
-    rgh+=.15*stains-.08*fade*t;
+    float tileVar=texture(uGrain,vec2(floor(x)*.173,floor(z)*.241)).g-.5;
+    float valleyMoss=smoothstep(.62,.92,broad.a)*(joint(z,.055)+.6*joint(x,.045));
+    albedo*=1.+.24*stains+.18*dust+fade*.16*t-shadow+.16*tileVar;
+    albedo=mix(albedo,vec3(.35,.41,.29),min(valleyMoss*.36,.36));
+    rgh+=.15*stains-.08*fade*t+valleyMoss*.1;
   } else if(kind>7.5) {
     bool stairs=kind>8.5;
     vec2 grid=uv/(stairs?vec2(.58,.344):vec2(.66,.302));
     grid.x+=mod(floor(grid.y),2.)*.5;
     float stone=texture(uGrain,floor(grid)*.083).g;
     float edge=min(1.,joint(grid.x,.008)+joint(grid.y,.016));
-    albedo*=1.+.39*(stone-.50)+.31*stains+.19*dust-.136*pits-.36*edge;
-    albedo*=1.-ground*(.16+.17*salt);
+    float mortarMoss=smoothstep(.48,.86,broad.g)*edge*(.45+.55*ground);
+    float saltFleck=smoothstep(.76,.94,rough.r)*salt*.14;
+    albedo*=1.+.41*(stone-.50)+.32*stains+.19*dust-.136*pits-.38*edge;
+    albedo=mix(albedo,vec3(.28,.36,.25),mortarMoss*.55);
+    albedo+=vec3(.07,.07,.065)*saltFleck;
+    albedo*=1.-ground*(.18+.17*salt);
     if(stairs)albedo=mix(albedo,albedo*vec3(.81,.84,.84),.51);
   } else {
     albedo*=1.+.09*daylightDust;

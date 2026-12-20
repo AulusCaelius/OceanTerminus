@@ -5,6 +5,8 @@ import { cases } from './display'
 import { houses } from './houses'
 import { joinery, origin } from './kit'
 import { curtains, market } from './shops'
+import { isEnterableShop } from './enterableSpec'
+import { buildFramedSign, type PosterId } from './posterLibrary'
 import type { createExplorer } from '../explore'
 
 type Visitor=ReturnType<typeof createExplorer>
@@ -35,6 +37,9 @@ export function dressTown(scene:Scene,model:Object3D,explorer:Visitor) {
   const print=market(),cloth=curtains(),trim=joinery(), base=plinth(model)
   const half=pi/2, timber=0x684431,dark=0x442f27,metal=0x394654,tile=0x35475a,beige=0xf0e5cd
   const goods=stalls(trim,explorer)
+  const enamelSigns:ReturnType<typeof buildFramedSign>[]=[]
+  const enamelIds:PosterId[]=['enamel-ramune','enamel-local-miso','enamel-tackle','enamel-railway-pass']
+  const copper=0x8f5b3a,tin=0x6b7478,rust=0x7c4a36,bamboo=0xb89c62,leafCol=0x456e3f,potCol=0x9e5940
   let homes=0
   for(let i=0;i<16;i++){
     const j=i>>1, side=i%2?1:-1
@@ -46,22 +51,70 @@ export function dressTown(scene:Scene,model:Object3D,explorer:Visitor) {
     const y=base(x,sz,w,d,yaw)
     if(!Number.isFinite(y) || Math.abs(y-slope(z)-.12)>.002)throw Error('商店定位异常 '+i)
     const p=origin(x,y,sz,yaw), face=yaw+pi,D=d*.5
+    const enterable=isEnterableShop(i)
     const box=(u:number,v:number,depth:number,W:number,H:number,L:number,col:number)=>trim.box(p(u,v,D+depth),W,H,L,yaw,col)
     goods.installShop(i,p,D,w,yaw)
     // Shop door windows, real transoms and timber grids stand proud of the painted displays.
-    print.display[cases[i]](...p(0,1.151,D+.066),.799*w,1.91,face)
+    if(!enterable)print.display[cases[i]](...p(0,1.151,D+.066),.799*w,1.91,face)
     for(let k=-4;k<=4;k++){
-      box(k*.10*w,1.14,.096,.042,1.95,.058,dark)
-      box(k*.10*w,.46,.101,.069,.62,.06,timber)
+      const lu=k*.10*w
+      if(enterable && Math.abs(lu)<.85)continue
+      box(lu,1.14,.096,.042,1.95,.058,dark)
+      box(lu,.46,.101,.069,.62,.06,timber)
     }
-    for(const h of [.225,.81,1.61,2.084]) box(0,h,.096,.82*w,.054,.07,timber)
+    if(!enterable){
+      for(const h of [.225,.81,1.61,2.084]) box(0,h,.096,.82*w,.054,.07,timber)
+    }else{
+      // Keep top transom beam & flanking rails, clear central doorway |u| < 0.85m
+      box(0,2.084,.096,.82*w,.054,.07,timber)
+      for(const s of [-1,1]){
+        const sw=.41*w-.85
+        if(sw>.08){
+          const cx=s*(.85+sw*.5)
+          for(const h of [.225,.81,1.61])box(cx,h,.096,sw,.054,.07,timber)
+        }
+      }
+    }
     for(let k=-8;k<=8;k++)box(k*.05*w,1.879,.103,.016,.46,.035,dark)
-    for(let k=0;k<4;k++)box((k-1.5)*.20*w,.52,.081,.19*w,.48,.026,i%2?0x81523d:0x936849)
-    for(const u of [-.025,.025]) box(u*w,1.08,.145,.024,.29,.036,0xc8a45b)
+    for(let k=0;k<4;k++){
+      const pu=(k-1.5)*.20*w
+      if(enterable && Math.abs(pu)<.85)continue
+      box(pu,.52,.081,.19*w,.48,.026,i%2?0x81523d:0x936849)
+    }
+    if(!enterable)for(const u of [-.025,.025]) box(u*w,1.08,.145,.024,.29,.036,0xc8a45b)
     for(let k=-2;k<=2;k++)cloth.hang(i,k,p(k*.145*w,1.88,D+.287),.128*w,face)
     print.signs[i](...p(.43*w,tall?2.38:1.88,D+.269),.297,1.164,face)
-    // A-frame panel is slightly rotated on the floor in the source.
-    print.menus[i](...p(-.36*w,.54,D+.58),.427,.681,face+.18)
+    // A-frame panel is tucked to the far left for enterable shops.
+    print.menus[i](...p((enterable?-.42:-.36)*w,.54,D+.58),.427,.681,face+.18)
+    // Showa lived-in exterior trim: rainwater downspout, electric meter, rolled sudare blind, plants/milk box
+    const pipeU=side*(.49*w)
+    trim.rod(p(pipeU,.05,D+.09),p(pipeU,tall?4.4:2.55,D+.09),.032,i%2?copper:metal)
+    for(const sv of [.6,1.8,tall?3.2:2.3])box(pipeU,sv,.09,.09,.04,.09,metal)
+    box(-pipeU*.92,1.62,.085,.22,.28,.11,0xc9ccc4) // round vintage electric meter box
+    trim.rod(p(-pipeU*.92,1.65,D+.145),p(-pipeU*.92,1.65,D+.165),.075,0x344248)
+    if(i%3===1 && !enterable)box(0,2.24,.18,.68*w,.12,.11,bamboo) // rolled sudare blind
+    if(tall && i%2===0){
+      // 2nd-floor laundry pole & hung towels
+      trim.rod(p(-.38*w,3.55,D+.28),p(.38*w,3.55,D+.28),.018,0xc4c8c4)
+      for(let t=-1;t<=1;t+=2)box(t*.18*w,3.26,.28,.34,.54,.025,t<0?0xe8ecf0:0xcadce6)
+    }
+    if(!enterable && i%4===2){
+      // Wooden milk box & stacked beverage crates tucked beside plinth
+      box(-.43*w,.22,.22,.34,.42,.26,0x9e3b2e)
+      box(-.43*w,.58,.14,.22,.26,.16,0xd8d2c4)
+    }
+    if(!enterable && i%3===0){
+      // Potted coastal plant stand near edge
+      trim.rod(p(.43*w,.02,D+.26),p(.43*w,.28,D+.26),.13,potCol)
+      trim.rod(p(.43*w,.28,D+.26),p(.43*w,.52,D+.26),.18,leafCol)
+    }
+    if(i%4===1){
+      // Vintage parked bicycle tucked off the walking lane
+      const bu=-side*.44*w,bd=.42
+      for(const wx of [-.28,.28])trim.rod(p(bu+wx,.24,D+bd),p(bu+wx,.24,D+bd+.04),.22,0x22262a)
+      trim.rod(p(bu-.28,.24,D+bd),p(bu+.22,.56,D+bd),.018,0x35697a)
+      trim.rod(p(bu+.28,.24,D+bd),p(bu+.22,.72,D+bd),.018,0xc2c8cc)
+    }
     for(const edge of [-1,1]){
       box(edge*(.5*w-.055),1.34,.024,.097,2.63,.119,timber)
       box(edge*(.41*w+.047),1.23,.045,.104,2.31,.127,dark)
@@ -81,6 +134,12 @@ export function dressTown(scene:Scene,model:Object3D,explorer:Visitor) {
       print.adverts[i%4](...wall(.39,1.52,.028),.936,1.414,signYaw)
       trim.box(wall(.39,1.52,.008),1.008,1.48,.032,yaw-side*half,timber)
       trim.box(wall(.39,2.28,.065),1.17,.063,.212,yaw-side*half,tile)
+      // Retro Showa enamel billboard mounted on weathered side wall
+      const en=buildFramedSign({id:enamelIds[i%enamelIds.length],style:'enamel',width:.58})
+      en.group.position.set(...wall(-0.92,1.62,.04))
+      en.group.rotation.y=signYaw
+      scene.add(en.group)
+      enamelSigns.push(en)
       for(let r=0;r<6;r++)trim.box(wall(1.12+.12*r,1.36,.021),.045,2.47,.055,yaw-side*half,timber)
     }
     // Brackets extend in front of the facade, high enough to clear the lane.
@@ -175,6 +234,14 @@ export function dressTown(scene:Scene,model:Object3D,explorer:Visitor) {
       box(.477,1.31,.093,.206,.255,.168,0xb33530)
       box(.477,1.353,.18,.159,.029,.017,0x312d29)
     }
+    // Showa lived-in house trim: rainwater downspout, electric meter, rust-patinated tin awning, plants
+    trim.rod(p(-w*.49,.05,D+.08),p(-w*.49,floors===2?4.8:2.45,D+.08),.028,homes%2?copper:metal)
+    box(w*.38,1.52,.07,.20,.26,.10,0xc6cac2)
+    if(homes%3===0)box(-w*.18,2.14,.26,1.35,.06,.48,homes%2?rust:tin) // tin side awning
+    if(homes%3===1){
+      trim.rod(p(-.42*w,.02,D+.22),p(-.42*w,.24,D+.22),.12,potCol)
+      trim.rod(p(-.42*w,.24,D+.22),p(-.42*w,.46,D+.22),.17,leafCol)
+    }
     if(x===14.5)print.paint(...p(-2.71,1.64,D+.077),.626,.43,a+pi)
   }
   trailMarkers(print.draw,trim,explorer)
@@ -187,6 +254,6 @@ export function dressTown(scene:Scene,model:Object3D,explorer:Visitor) {
       atlas.material.emissiveIntensity=.113+.56*(1-day)
       lanterns(day);panels.update(seconds,day)
     },
-    dispose(){atlas.map.dispose();panels.dispose()}
+    dispose(){atlas.map.dispose();panels.dispose();for(const s of enamelSigns)s.dispose()}
   }
 }

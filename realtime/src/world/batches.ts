@@ -5,8 +5,9 @@ import { materials, recipe, type Finish } from './materials'
 import { railHeight } from './track'
 import { createRail } from './rail'
 import { entranceDoors } from './doors'
+import { inRoomShellCutout } from './enterableSpec'
 
-type Part = { geo:BufferGeometry, sliding:boolean, ao?:Uint8Array, paint:ReturnType<typeof recipe> }
+type Part = { geo:BufferGeometry, sliding:boolean, cutout:boolean, ao?:Uint8Array, paint:ReturnType<typeof recipe> }
 type Batch = { parent:Group, finish:Finish, region:string, parts:Part[] }
 
 function district(name:string) {
@@ -45,6 +46,7 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
     const name=node.userData.name || node.name
     if (/^(Sea_FoamCollars|Enoshima_ShoreFoam|Enoshima_Town_Noren)$/.test(name)) return
     if (/^(Enoshima_Harbor_(Boats|KeiTruck)|Station_Plaza_Bikes|Station_Main_InteriorGlow)$/.test(name)) return
+    if (/^Track_(BufferStop|Terminus_Subgrade)$/.test(name)) return
     if(name==='Enoshima_Breakwater_Harbor' && obj.material.name.endsWith('FishCrateBlue'))return
     // Keep the crown volume, replace the flat solid front florets with cutout sprays at their vertices.
     if (/^Sakura_FG_Blossoms_|^Sakura_BG_FloretCards$|^Enoshima_AccentSakura_Blossoms$/.test(name)) return
@@ -66,7 +68,8 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
       const p=geo.getAttribute('position')
       for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)-.44*MathUtils.clamp((.3-p.getZ(i))/1.1,0,1))
     }
-    groups.get(key)!.parts.push({geo,paint,ao:visibility.get(obj),sliding:name==='Station_Main_DoorsWindows'})
+    const cutout=/^Enoshima_Town_(WallsWhite|WallsCedar|Windows|ShopGlow|TimberDetails)$/.test(name)
+    groups.get(key)!.parts.push({geo,paint,cutout,ao:visibility.get(obj),sliding:name==='Station_Main_DoorsWindows'})
     kinds[region]=(kinds[region]||0)+1
   })
 
@@ -83,10 +86,24 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
     const idx=count>65534 ? new Uint32Array(triIndices) : new Uint16Array(triIndices)
     let off=0,tail=0
     const positions=new BufferAttribute(p,3)
-    for (const {geo,paint,ao,sliding} of parts) {
+    for (const {geo,paint,cutout,ao,sliding} of parts) {
       const pos=geo.getAttribute('position'),normal=geo.getAttribute('normal'),uv=geo.getAttribute('uv')
       const nidx=geo.index, total=nidx?nidx.count:pos.count
-      for(let i=0;i<total;i++) idx[tail++]=off+(nidx?nidx.getX(i):i)
+      const triStart=tail
+      for(let i=0;i<total;i+=3){
+        const ia=nidx?nidx.getX(i):i
+        const ib=nidx?nidx.getX(i+1):i+1
+        const ic=nidx?nidx.getX(i+2):i+2
+        if(cutout){
+          const cx=(pos.getX(ia)+pos.getX(ib)+pos.getX(ic))/3
+          const cy=(pos.getY(ia)+pos.getY(ib)+pos.getY(ic))/3
+          const cz=(pos.getZ(ia)+pos.getZ(ib)+pos.getZ(ic))/3
+          if(inRoomShellCutout(cx,cy,cz))continue
+        }
+        idx[tail++]=off+ia
+        idx[tail++]=off+ib
+        idx[tail++]=off+ic
+      }
       // The short-range bake is static within each moving assembly. Avoid dark wedges on large faces.
       const strength=paint.glow>.2 || finish==='glass' || finish==='contact' ? 0 :
         finish==='leaf'?.17 : paint.style===3||paint.style===6?.09 : paint.style===4?.15 : .284
@@ -107,11 +124,11 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
         style[k+3]=Math.round(paint.glow*127.5)
         if (finish==='contact' && uv) { style[k+2]=uv.getX(i)*255;style[k+3]=uv.getY(i)*255 }
       }
-      if(sliding)doors.register(positions,idx,tail-total,tail)
+      if(sliding)doors.register(positions,idx,triStart,tail)
       if(finish==='cloth') {
         // Every rectangular curtain is 68 cm tall. A panel's upper edge stays tied to its rod.
-        for(let i=0;i<total;i+=3) {
-          const a=idx[tail-total+i],b=idx[tail-total+i+1],c=idx[tail-total+i+2]
+        for(let i=triStart;i<tail;i+=3) {
+          const a=idx[i],b=idx[i+1],c=idx[i+2]
           const top=Math.max(p[a*3+1],p[b*3+1],p[c*3+1])
           for(const v of [a,b,c]) if(top-p[v*3+1]>.34) style[4*v+3]=255
         }
@@ -122,7 +139,7 @@ export function assemble(scene:Scene,source:Group,visibility:WeakMap<Mesh,Uint8A
     result.setAttribute('normal',new BufferAttribute(n,3,true))
     result.setAttribute('color',new BufferAttribute(c,3,true))
     result.setAttribute('custom',new BufferAttribute(style,4,true))
-    result.setIndex(new BufferAttribute(idx,1))
+    result.setIndex(new BufferAttribute(tail<idx.length?idx.subarray(0,tail):idx,1))
     if(parent.name.startsWith('Axle ')) {
       result.computeBoundingBox()
       result.boundingBox!.getCenter(acc)

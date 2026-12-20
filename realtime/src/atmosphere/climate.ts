@@ -3,8 +3,10 @@ import {
   PCFShadowMap, Vector3,
   type PerspectiveCamera, type Scene, type WebGLRenderer,
 } from 'three'
+import { createSeasonController, type Season, type Weather } from './seasons'
 
 export type Quality = 'low' | 'medium' | 'high'
+export type { Season, Weather } from './seasons'
 
 // All radiance is linear. World space is in metres, with +Y up and the sea at y=0.
 export function createClimate(renderer: WebGLRenderer, scene: Scene, camera: PerspectiveCamera) {
@@ -33,6 +35,7 @@ export function createClimate(renderer: WebGLRenderer, scene: Scene, camera: Per
   shadow.normalBias = 0.014
   shadow.radius = 1.2
 
+  const seasonCtrl = createSeasonController()
   const uniforms = {
     uSeconds: { value: 0 },
     uSunDir: { value: new Vector3() },
@@ -41,21 +44,21 @@ export function createClimate(renderer: WebGLRenderer, scene: Scene, camera: Per
     uDusk: { value: 0 },
     uHorizon: { value: fog.color.clone() },
     uZenith: { value: new Color() },
+    ...seasonCtrl.uniforms,
   }
   const key = new Vector3()
   const tmp = new Color()
+  const tmpB = new Color()
   function mix(out: Color, night: number, twilight: number, day: number, light: number, warm: number) {
     return out.setHex(night).lerp(tmp.setHex(day), light).lerp(tmp.setHex(twilight), warm)
   }
-  let lastHour = NaN
+  let currentHour = 15
   let lastShadowUpdate = -Infinity
   let quality: Quality = 'high'
   function markShadowsDirty() {
     renderer.shadowMap.needsUpdate = true
   }
-  function setTime(hour: number) {
-    if (!Number.isFinite(hour) || hour === lastHour) return
-    lastHour = hour
+  function applyAtmosphere(hour: number) {
     const angle = (hour - 12) * Math.PI / 12
     // South-facing arc. Keep the afternoon glint and woodwork lit from the seaward side.
     const sx = Math.sin(angle)
@@ -67,24 +70,72 @@ export function createClimate(renderer: WebGLRenderer, scene: Scene, camera: Per
     const daylight = MathUtils.smoothstep(ray.y, -0.06, 0.15)
     uniforms.uDay.value = day
     uniforms.uDusk.value = dusk
-    mix(uniforms.uHorizon.value, 0x35456d, 0xf6b395, 0xaad7f8, day, dusk)
-    mix(uniforms.uZenith.value, 0x07132d, 0x354986, 0x176ac8, day, dusk)
-    mix(uniforms.uSunTint.value, 0x9cbfff, 0xffb16e, 0xfff3dc, day, dusk)
-    mix(fill.color, 0x92bbff, 0xffcbb5, 0xb4d6ff, day, dusk * 0.55)
-    mix(fill.groundColor, 0x7785bd, 0xbc7c69, 0xeccbab, day, dusk)
-    fill.intensity = 0.16 + 1.24 * day - 0.18 * dusk
-    scene.environmentIntensity = 0.045 + 0.28 * day - 0.08 * dusk
+    mix(uniforms.uHorizon.value, 0x2d4370, 0xf8a782, 0xaad7f8, day, dusk)
+    mix(uniforms.uZenith.value, 0x081633, 0x2f3f7d, 0x176ac8, day, dusk)
+    mix(uniforms.uSunTint.value, 0xc0d8ff, 0xffad6b, 0xfff3dc, day, dusk)
+    mix(fill.color, 0x9bc4ff, 0xffc6ae, 0xb4d6ff, day, dusk * 0.55)
+    mix(fill.groundColor, 0x5e76a8, 0xb87668, 0xeccbab, day, dusk)
+
+    // Subtle seasonal atmosphere palette shifts (spring stays untouched as baseline).
+    const sm = uniforms.uSeasonMix.value
+    if (sm.y > 0.001) {
+      // Summer: crisp azure zenith & brighter sunlit warmth
+      uniforms.uZenith.value.lerp(tmpB.setHex(0x0c5cd6), sm.y * day * 0.45)
+      uniforms.uHorizon.value.lerp(tmpB.setHex(0xbbe6ff), sm.y * day * 0.25)
+    }
+    if (sm.z > 0.001) {
+      // Autumn: golden warm horizon & amber sun
+      uniforms.uHorizon.value.lerp(tmpB.setHex(0xf3caa0), sm.z * day * 0.35)
+      uniforms.uSunTint.value.lerp(tmpB.setHex(0xffd7a3), sm.z * day * 0.38)
+    }
+    if (sm.w > 0.001) {
+      // Winter: cool crisp silver-blue
+      uniforms.uHorizon.value.lerp(tmpB.setHex(0xc8dcf0), sm.w * day * 0.38)
+      uniforms.uZenith.value.lerp(tmpB.setHex(0x2a4f8a), sm.w * day * 0.35)
+      uniforms.uSunTint.value.lerp(tmpB.setHex(0xeaf2ff), sm.w * day * 0.4)
+    }
+
+    // Overcast / Rain / Snow / Storm cloud cover modulation
+    const ov = uniforms.uOvercast.value
+    const sn = uniforms.uSnow.value
+    const flash = uniforms.uLightning.value
+    if (ov > 0.001) {
+      const stormDark = MathUtils.clamp((ov - 0.65) / 0.30, 0, 1) * (1 - sn * 0.8)
+      const cloudHorizon = tmp.setHex(sn > 0.4 ? 0xcad6e2 : 0x8ea1ae).lerp(tmpB.setHex(0x41505e), stormDark)
+      const cloudZenith = tmp.setHex(sn > 0.4 ? 0x8699ad : 0x5c7080).lerp(tmpB.setHex(0x212c38), stormDark)
+      const cloudDayScale = 0.22 + 0.78 * day
+      cloudHorizon.multiplyScalar(cloudDayScale)
+      cloudZenith.multiplyScalar(cloudDayScale)
+      uniforms.uHorizon.value.lerp(cloudHorizon, ov * 0.82)
+      uniforms.uZenith.value.lerp(cloudZenith, ov * 0.86)
+      fill.color.lerp(cloudHorizon, ov * 0.6)
+      uniforms.uSunTint.value.lerp(tmp.setHex(0xd4e0eb), ov * 0.65)
+    }
+
+    if (flash > 0.005) {
+      uniforms.uHorizon.value.lerp(tmpB.setHex(0xc8e0ff), flash * 0.45)
+      uniforms.uZenith.value.lerp(tmpB.setHex(0x9ab8e8), flash * 0.35)
+    }
+
+    fill.intensity = (0.24 + 1.16 * day - 0.14 * dusk) * (1 - ov * 0.22) + flash * 0.65
+    scene.environmentIntensity = (0.075 + 0.25 * day - 0.06 * dusk) * (1 - ov * 0.28)
     sun.color.copy(uniforms.uSunTint.value)
     // Hand off the one shadow map only when neither light is contributing.
     // Fade the shadow mask too: the sea and contact pass read it independently.
     const moonlight = (1 - day) * (1 - MathUtils.smoothstep(ray.y, -0.19, -0.06))
-    sun.intensity = 0.22 * moonlight + daylight * (3.38 - 0.62 * dusk)
+    const directAtten = 1 - ov * 0.72
+    sun.intensity = (0.34 * moonlight + daylight * (3.38 - 0.62 * dusk)) * directAtten + flash * 1.4
     shadow.intensity = MathUtils.smoothstep(sun.intensity, 0, 0.095)
     key.copy(ray)
     if (ray.y < -0.06) key.negate()
     key.y = Math.max(0.07, key.y)
     key.normalize()
     markShadowsDirty()
+  }
+  function setTime(hour: number) {
+    if (!Number.isFinite(hour) || hour === currentHour) return
+    currentHour = hour
+    applyAtmosphere(currentHour)
   }
   function setQuality(value: Quality) {
     quality = value
@@ -100,22 +151,36 @@ export function createClimate(renderer: WebGLRenderer, scene: Scene, camera: Per
   const up = new Vector3()
   const north = new Vector3(0, 1, 0)
   const eye = new Vector3()
-  function update(elapsed: number) {
+  function update(elapsed: number, dt = 0) {
     uniforms.uSeconds.value = elapsed
+    if (seasonCtrl.update(elapsed, dt)) {
+      applyAtmosphere(currentHour)
+    }
     camera.getWorldPosition(eye)
-    // Keep the same texels under the station when walking. As the camera climbs,
-    // expand the footprint and move its centre continuously towards the look point.
+    // Smoothly track camera & look-ahead focus across the entire ~1380m island loop.
+    // Expand the footprint and shift further ahead as the camera climbs.
     const flight = MathUtils.smoothstep(eye.y, 20, 64)
     // The upper part of a downward viewing ray is above the warm marine haze.
     const warm = uniforms.uDusk.value
-    fog.density = 0.00260 * (1 - flight * (0.15 + 0.22 * warm))
+    const ov = uniforms.uOvercast.value
+    const baseFog = 0.00260 + ov * 0.0014 + Math.max(0, ov - 0.65) * 0.0066
+    fog.density = baseFog * (1 - flight * (0.15 + 0.22 * warm))
     fog.color.copy(uniforms.uHorizon.value).lerp(uniforms.uZenith.value, 0.20 * flight * warm)
-    const half = 27 + 85 * flight
+    const half = 30 + 95 * flight
     const step = (2 * half) / shadow.mapSize.x
-    const slack = (n: number, margin: number) => n - MathUtils.clamp(n, -margin, margin)
-    anchor.set(slack(eye.x, 13), Math.max(2, eye.y - 1.3), 3 + slack(eye.z - 3, 15))
+    camera.getWorldDirection(focus)
+    const nearAhead = 12
+    const maxNear = half * 0.45
+    const aheadX = focus.x * nearAhead
+    const aheadZ = focus.z * nearAhead
+    const aheadLen = Math.hypot(aheadX, aheadZ)
+    const nearScale = aheadLen > maxNear ? maxNear / aheadLen : 1
+    anchor.set(
+      eye.x + aheadX * nearScale,
+      Math.max(1.5, Math.min(eye.y * 0.35 + 1.2, 10)),
+      eye.z + aheadZ * nearScale,
+    )
     if (flight > 0) {
-      camera.getWorldDirection(focus)
       const limit = half * (0.86 + 0.64 * MathUtils.smoothstep(-focus.y, 0.05, 0.36))
       const distance = Math.min(limit, (eye.y - 7) / Math.max(0.28, -focus.y))
       focus.multiplyScalar(distance).add(eye)
@@ -124,7 +189,7 @@ export function createClimate(renderer: WebGLRenderer, scene: Scene, camera: Per
     }
     right.crossVectors(north, key).normalize()
     up.crossVectors(key, right)
-    const snap = step * (flight > 0 ? 4 : 20)
+    const snap = step * (flight > 0 ? 4 : 8)
     const tx = Math.round(anchor.dot(right) / snap) * snap
     const ty = Math.round(anchor.dot(up) / snap) * snap
     const tz = Math.round(anchor.dot(key) / 2) * 2
@@ -149,11 +214,15 @@ export function createClimate(renderer: WebGLRenderer, scene: Scene, camera: Per
     lastShadowUpdate = elapsed
   }
 
+  applyAtmosphere(currentHour)
   setQuality('high')
-  setTime(15)
-  update(0)
+  update(0, 0)
   return {
     sun, uniforms, markShadowsDirty, setTime, setQuality, update,
+    setSeason(s: Season) { seasonCtrl.setSeason(s) },
+    setWeather(w: Weather) { seasonCtrl.setWeather(w) },
+    setWaveScale(scale: number | null) { seasonCtrl.setWaveScale(scale) },
+    getClimateState: seasonCtrl.getState,
     dispose() {
       scene.remove(sun, sun.target, fill)
       scene.fog = oldFog

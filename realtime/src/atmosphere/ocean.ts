@@ -11,6 +11,7 @@ const surfaceVertex = /* glsl */ `
   #include <common>
   #include <shadowmap_pars_vertex>
   uniform float uSeconds;
+  uniform float uWaveAmp;
   varying vec3 vSea;
   varying vec2 vSlope;
 
@@ -24,13 +25,19 @@ const surfaceVertex = /* glsl */ `
     float dist = length(position.xz);
     float nearFade = 1.0 - smoothstep(14.0, 68.0, dist);
     float farFade = 1.0 - smoothstep(75.0, 240.0, dist);
-    vec3 swell = wave(xz, vec2(0.22,0.67),0.051,0.3)
-               + wave(xz, vec2(-0.47,0.37),0.037,2.9);
+    float amp = max(0.35, uWaveAmp);
+    vec3 swell = wave(xz, vec2(0.22,0.67),0.051 * amp,0.3)
+               + wave(xz, vec2(-0.47,0.37),0.037 * amp,2.9);
+    // Long-period rolling swell when seas build up (> 1.15).
+    float heavy = smoothstep(1.15, 2.95, amp);
+    swell += heavy * (wave(xz, vec2(0.09, 0.24), 0.24 * amp * 0.65, 1.4)
+                    + wave(xz, vec2(-0.14, 0.17), 0.14 * amp * 0.55, 4.1));
     swell *= farFade;
-    swell += nearFade * (wave(xz,vec2(0.63,1.65),0.018,2.1)
-                     + wave(xz,vec2(-1.63,1.43),0.012,1.1));
+    swell += nearFade * (wave(xz,vec2(0.63,1.65),0.018 * amp,2.1)
+                     + wave(xz,vec2(-1.63,1.43),0.012 * amp,1.1));
     float rail = abs(xz.y + 1.34) + max(0.0, xz.x - 17.0);
-    float damping = mix(0.20, 1.0, smoothstep(0.6, 5.8, rail));
+    // Keep damping low near the track & sleepers so storm swells never clip the rail.
+    float damping = mix(0.16, 1.0, smoothstep(0.9, 9.5, rail));
     vSea = vec3(xz.x, damping * swell.x, xz.y);
     vSlope = damping * swell.yz;
     vec4 worldPosition = vec4(vSea, 1.0);
@@ -89,8 +96,14 @@ const surfaceFragment = /* glsl */ `
     float shoal = mix(min(shore, railDist * 1.5),
                       min(shore * 1.95, max(0.0,railDist - 0.70) * 2.15),route);
     float headland = smoothstep(265.0,295.0,-p.x) * smoothstep(5.0,11.0,railDist);
+    // Smooth analytical shoal/foam distances for the island-loop stations (matching loopRoute.ts).
+    float sk02Causeway = length(max(abs(p - vec2(-112.0, -1.34)) - vec2(18.0, 3.2), vec2(0.0)));
+    float sk03Quay = length(max(abs(p - vec2(-270.0, 98.66)) - vec2(10.0, 22.0), vec2(0.0)));
+    float sk04Island = length((p - vec2(-22.0, 198.66)) * vec2(0.68, 1.0)) - 22.0;
+    float sk05Pier = length(max(abs(p - vec2(160.0, 98.66)) - vec2(6.5, 16.0), vec2(0.0)));
+    float loopLandmark = min(min(sk02Causeway, sk03Quay), min(max(0.0, sk04Island), sk05Pier));
     float shelfWidth = 13.5 + outer * (shelf * 10.0 - 2.3) + 7.0 * headland;
-    float shallow = 1.0 - smoothstep(0.28,shelfWidth,shoal);
+    float shallow = 1.0 - smoothstep(0.28,shelfWidth,min(shoal, loopLandmark * 1.15));
     float fade = 1.0 - smoothstep(18.0, 210.0, dist);
     vec4 c = texture2D(uField, p * vec2(0.019,0.035) + vec2(0.083,-0.021) * t * 0.17);
     vec2 bend = (c.ar - 0.5) * vec2(0.69,0.34);
@@ -111,6 +124,10 @@ const surfaceFragment = /* glsl */ `
     vec3 body = mix(vec3(0.006,0.094,0.46),vec3(0.009,0.28,0.64),
                     smoothstep(0.0,0.50,depth));
     body = mix(body,vec3(0.020,0.57,0.63),smoothstep(0.43,1.0,depth));
+    // Seasonal water hue (spring/summer bright turquoise-azure, autumn deep emerald-indigo, winter cool steel-blue).
+    body = mix(body, body * vec3(0.84, 0.94, 0.98) + vec3(0.008, 0.018, 0.036), uSeasonMix.z * 0.6);
+    body = mix(body, body * vec3(0.76, 0.86, 1.02) + vec3(0.014, 0.024, 0.038), uSeasonMix.w * 0.65);
+    body = mix(body, vec3(0.08, 0.14, 0.18), uOvercast * 0.55);
     body *= 0.96 + 0.17*(a.a + b.a - 1.0) + 0.7 * n.z + 0.24 * outer * shelf;
     body *= vec3(1.0,1.0 - outer * shallow * 0.18,1.0 - outer * shallow * 0.10);
     body *= tint * waterLight * mix(vec3(0.73,0.53,1.04),vec3(1.0),uDay);
@@ -132,8 +149,10 @@ const surfaceFragment = /* glsl */ `
         * (0.47 + 1.45 * a.b) * fade;
     float strokes = smoothstep(0.69,0.84,crest) * (0.32 + 0.3 * c.a);
     color += uSunTint * (sunDisc + sparkle + strokes) * shadow * uDay;
-    float lunar = pow(max(0.0,dot(r,-uSunDir)),270.0);
-    color += vec3(0.53,0.73,1.0) * (lunar * 0.64 + sparkle * 0.081) * shadow * (1.0 - uDay);
+    float moonAlign = max(0.0, dot(r, -uSunDir));
+    float lunarDisc = 1.35 * pow(moonAlign, 360.0) + 0.34 * pow(moonAlign, 42.0);
+    float moonPath = smoothstep(0.66, 0.85, crest) * (0.38 + 0.42 * c.a) * (0.28 + 0.72 * pow(moonAlign, 10.0));
+    color += vec3(0.62, 0.78, 1.0) * (lunarDisc + moonPath * 0.55 + sparkle * 0.16) * (0.35 + 0.65 * shadow) * (1.0 - uDay);
     // The moving wash follows the mesh at the still-water datum, not a screen-space edge.
     // Resolve the last centimetres around the sleeper ends directly from their spacing
     // in mod_track_sea, below the resolution of the island-wide distance field.
@@ -141,19 +160,27 @@ const surfaceFragment = /* glsl */ `
     float sleeper = length(max(abs(vec2(timberX,p.y+1.34)) - vec2(0.10,0.70), vec2(0.0)));
     float track = smoothstep(-36.0,-34.0,p.x) * (1.0-smoothstep(14.35,14.75,p.x));
     shore = mix(shore,sleeper,track * (1.0-smoothstep(0.11,0.24,sleeper)));
+    // Blend subtle surf foam around SK02-SK05 landmarks outside the SK01 distance field.
+    shore = min(shore, loopLandmark + 0.35);
     float churn = b.b * 0.54 + a.b * 0.32 + a.a * 0.14;
     float tide = sin(p.x * 1.92 + p.y * 2.8 - t * 3.1 + c.a * 5.8);
     float runup = shore + (a.a - 0.5) * 0.14 - vSea.y * 0.9 + tide * 0.026;
     float ripple = sin(runup * 21.0 + t * 3.6 + c.a * 9.3 + b.a * 2.0);
     float rim = 1.0 - smoothstep(0.011,0.134,runup);
     float breaker = smoothstep(0.34,1.0,ripple) * (1.0 - smoothstep(0.035,0.71,runup));
-    float foam = clamp((rim * 0.87 + breaker * 0.57) * smoothstep(0.39,0.72,churn), 0.0,1.0);
+    float foam = clamp((rim * 0.87 + breaker * 0.57) * smoothstep(0.39,0.72,churn) * (1.0 + uWhitecap * 0.55), 0.0,1.0);
     foam += (1.0 - foam) * 0.43 * (1.0 - smoothstep(0.006,0.033,shore)) * (0.69 + 0.31 * tide);
+    // Open-ocean whitecaps (白波) across steep wave crests during windy/stormy seas.
+    float steep = length(vSlope) * 3.2 + crest * 0.85;
+    float capMask = smoothstep(0.62 - uWhitecap * 0.28, 0.92 - uWhitecap * 0.16, steep + (c.a - 0.5) * 0.35);
+    float whitecap = capMask * uWhitecap * smoothstep(0.35, 0.85, churn) * (1.0 - smoothstep(140.0, 420.0, dist));
+    foam = clamp(foam + (1.0 - foam) * whitecap * 0.82, 0.0, 1.0);
     // At the outer promontories one pixel can cover several metres of surf.
     // Blend unresolved breakers along the surveyed waterline into a broken wash.
     float reach = shore + 2.0 * shelf;
     float wash = (1.0 - smoothstep(0.25,7.0,reach)) * (0.26 + 0.31 * c.a);
     foam += (1.0 - foam) * headland * smoothstep(80.0,320.0,dist) * wash;
+    color += vec3(0.22, 0.30, 0.44) * uLightning * pow(max(0.0, crest), 3.0);
     color = mix(color, vec3(1.14,1.33,1.35) * waterLight * tint, foam);
     float mist = 1.0 - exp(-0.0000049 * dist * dist);
     color = mix(color,distantSea(-v),mist);
@@ -217,16 +244,21 @@ export function createOcean(renderer: WebGLRenderer, scene: Scene, camera: Persp
         vec4 a = texture2D(uField, vFloor * 0.205 + t * vec2(0.013,0.019));
         vec4 b = texture2D(uField, vFloor * 0.32 - t * vec2(0.018,0.003));
         float net = 1.0 - smoothstep(0.015,0.096,abs(a.a - b.a));
-        float zone = 1.0 - smoothstep(0.3,11.0,coastDistance(vFloor));
+        float sk02Causeway = length(max(abs(vFloor - vec2(-112.0, -1.34)) - vec2(18.0, 3.2), vec2(0.0)));
+        float sk03Quay = length(max(abs(vFloor - vec2(-270.0, 98.66)) - vec2(10.0, 22.0), vec2(0.0)));
+        float sk04Island = max(0.0, length((vFloor - vec2(-22.0, 198.66)) * vec2(0.68, 1.0)) - 22.0);
+        float sk05Pier = length(max(abs(vFloor - vec2(160.0, 98.66)) - vec2(6.5, 16.0), vec2(0.0)));
+        float landmarkDist = min(min(sk02Causeway, sk03Quay), min(sk04Island, sk05Pier));
+        float zone = 1.0 - smoothstep(0.3,11.0,min(coastDistance(vFloor), landmarkDist));
         vec3 sand = mix(vec3(0.012,0.26,0.37),vec3(0.17,0.65,0.52),zone);
         sand *= 0.56 + a.b * 0.5 + b.b * 0.43;
         sand += vec3(0.22,0.55,0.49) * net * zone;
         gl_FragColor = vec4(sand * (0.08 + 0.92 * uDay),1.0);
       }`,
   })
-  const bed = new Mesh(new PlaneGeometry(640, 220).rotateX(-Math.PI / 2), bedMaterial)
+  const bed = new Mesh(new PlaneGeometry(1100, 900).rotateX(-Math.PI / 2), bedMaterial)
   bed.name = 'Terminus • tidal shelf'
-  bed.position.set(-188, -1.33, 49)
+  bed.position.set(-110, -1.33, 55)
   scene.add(bed, sea)
   function capture() {
     const wasVisible = sea.visible

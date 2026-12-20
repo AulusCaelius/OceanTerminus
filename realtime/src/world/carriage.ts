@@ -2,6 +2,7 @@ import { MeshStandardMaterial, type Group } from 'three'
 import { joinery } from './kit'
 import { cream, gold, green, navy, paper, red, seaside, type Ink } from './paper'
 import { blossomExpress } from './print'
+import { paintPosterIntoPaper, type PosterId } from './posterLibrary.ts'
 
 // Both end walls belong to the train transform. An open bellows lets the
 // rider change cars while the platform doors are locked.
@@ -10,7 +11,7 @@ function routeMap({rect,text,path,circle}:Ink) {
   rect(0,0,400,142,green)
   text('海 岸 電 鉄   /   S E A S I D E   L I N E',200,77,94,cream,320)
   path(green,[35,309,365,309],38)
-  ;['海の終着駅','汐見浜','帆波町','潮ヶ丘','北鎌倉'].forEach((stop,i)=>{
+  ;['桜海終着駅','白砂松湾','望海灯台港','風鈴花見ヶ丘','浮波海境'].forEach((stop,i)=>{
     const x=36+i*82
     rect(x-7,218,14,177,i?green:red)
     rect(x-4.5,246,9,121,cream)
@@ -109,6 +110,13 @@ export function fitCarriages(train:Group) {
   const fittings=trim.build(train,'305 + 355 • vestibule & luggage racks',alloy)
   fittings.castShadow=false
   const atlas=install(train,'Carriage maps and seasonal posters')
+  const ctx=(atlas.map.image as HTMLCanvasElement).getContext('2d')
+  if(ctx){
+    const realIds:PosterId[]=['poster-island-loop','poster-lighthouse-port','enamel-ramune','poster-hanami-hill']
+    realIds.forEach((id,i)=>{
+      paintPosterIntoPaper(ctx,id,i*256,0,256,384,()=>{atlas.map.needsUpdate=true})
+    })
+  }
   return {
     update(day:number){
       atlas.material.emissiveIntensity=.25+.44*(1-day)

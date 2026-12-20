@@ -1,4 +1,5 @@
 import { Mesh, Vector3, type Object3D } from 'three'
+import { ENTERABLE_ROOMS, inRoomFootprint, inRoomShellCutout, worldToRoomLocal } from '../world/enterableSpec.ts'
 
 // All dimensions in metres, Y up. A 46 cm wide person fits the ticket lanes and train doors.
 const radius = 0.23
@@ -76,6 +77,21 @@ export function buildGround(world: Object3D, floorsOnly = false) {
   let hallActive=false, hallDoor=0
   const doorway:Rect=[.88,1.72,4.016,4.057]
   const left:Rect=[.84,1.29,4.016,4.057], right:Rect=[1.31,1.76,4.016,4.057]
+  const roomDoors=ENTERABLE_ROOMS.map(()=>0)
+
+  function setRoomDoors(targets:number[], traveller?:Pick<Vector3,'x'|'z'>) {
+    for (let i=0;i<ENTERABLE_ROOMS.length;i++) {
+      const room=ENTERABLE_ROOMS[i]
+      const raw=Number.isFinite(targets[i]) ? Math.min(1,Math.max(0,targets[i])) : 0
+      let crossing=false
+      if (traveller) {
+        const loc=worldToRoomLocal(room,traveller.x,room.y,traveller.z)
+        crossing=Math.abs(loc.d-room.halfD)<.42 && Math.abs(loc.u)<room.doorHalfW+.15
+      }
+      roomDoors[i]=Math.min(1,crossing ? Math.max(roomDoors[i],raw) : raw)
+    }
+    return roomDoors.slice()
+  }
 
   function setHall(open:number, traveller?:Pick<Vector3,'x'|'z'>) {
     hallActive=Number.isFinite(open) && open>=0
@@ -177,9 +193,15 @@ export function buildGround(world: Object3D, floorsOnly = false) {
       const horizontal = hi-lo < .001
       const area = Math.abs((b.x-a.x)*(c.z-a.z)-(c.x-a.x)*(b.z-a.z))
       if (foundation) {
+        const cx=(a.x+b.x+c.x)/3, cz=(a.z+b.z+c.z)/3
+        if (inRoomFootprint(cx,cz,.25)) continue
         // A closed building blocks its entire footprint, including a teleport from above.
         if (horizontal && area>2) add(false,true)
         continue
+      }
+      if (name==='Enoshima_Town_TimberDetails') {
+        const cx=(a.x+b.x+c.x)/3, cy=(a.y+b.y+c.y)/3, cz=(a.z+b.z+c.z)/3
+        if (inRoomShellCutout(cx,cy,cz)) continue
       }
       if (name.startsWith('Station_RearGate_Lanes') && /PlazaCurb|StonePlinth/.test(material)) {
         if (horizontal) add(true)
@@ -227,6 +249,17 @@ export function buildGround(world: Object3D, floorsOnly = false) {
       const top=faceAt(f,x,z)
       if (top>y) { y=top; steep=f.steep }
     }
+    for (const room of ENTERABLE_ROOMS) {
+      const { u, d } = worldToRoomLocal(room,x,room.y,z)
+      if (Math.abs(u)<=room.halfW-.12 && Math.abs(d)<=room.halfD-.12) {
+        const ry=room.raisedTatamiZ!==undefined && d<room.raisedTatamiZ ? room.raisedTatamiY! : room.floorY
+        if (ry>y) { y=ry; steep=false }
+      } else if (Math.abs(u)<=room.doorHalfW+.32 && d>room.halfD-.12 && d<=room.halfD+1.05) {
+        const t=Math.min(1,Math.max(0,(d-(room.halfD-.12))/1.17))
+        const ry=room.floorY+(room.streetY-room.floorY)*t
+        if (ry>y) { y=ry; steep=false }
+      }
+    }
     return firm && steep ? NaN : y
   }
 
@@ -250,6 +283,28 @@ export function buildGround(world: Object3D, floorsOnly = false) {
       for (const box of bin.boxes) if (!clearance(x,z,box)) return NaN
       for (const f of bin.walls) if (touches(f,x,y,z)) return NaN
     }
+    for (let i=0;i<ENTERABLE_ROOMS.length;i++) {
+      const room=ENTERABLE_ROOMS[i]
+      const { u, d } = worldToRoomLocal(room,x,room.y,z)
+      if (Math.abs(u)<=room.halfW+.5 && Math.abs(d)<=room.halfD+.5) {
+        const inside=Math.abs(u)<room.halfW+.15 && d<room.halfD+.15
+        if (inside) {
+          if (u<-room.halfW+.18+radius) return NaN
+          if (u>room.halfW-.18-radius) return NaN
+          if (d<-room.halfD+.18+radius) return NaN
+        }
+        if (Math.abs(d-room.halfD)<.12+radius) {
+          if (Math.abs(u)>room.doorHalfW-radius) return NaN
+          const openHalfW=.04+(room.doorHalfW-.04)*roomDoors[i]
+          if (openHalfW<radius || Math.abs(u)>openHalfW-radius+.12) return NaN
+        }
+        // Keep furniture aisles generous (>= 1.6m central corridor) while preventing clipping through counters.
+        if (i===0 && u<-.98 && d<room.halfD-.45 && d>-room.halfD+.75) return NaN
+        if (i===1 && u<-1.08 && d<room.halfD-.5 && d>-room.halfD+.6) return NaN
+        if (i===2 && u<-1.08 && d<room.halfD-.45 && d>-room.halfD+.6) return NaN
+        if (i===3 && u<-1.05 && d>-.1 && d<room.halfD-.45) return NaN
+      }
+    }
     return y
   }
 
@@ -262,5 +317,5 @@ export function buildGround(world: Object3D, floorsOnly = false) {
     add(true)
   }
 
-  return { stand, height, addStep, addBox, setHall }
+  return { stand, height, addStep, addBox, setHall, setRoomDoors }
 }

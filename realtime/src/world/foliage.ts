@@ -1,6 +1,6 @@
 import {
   CanvasTexture, Color, DoubleSide, InstancedMesh, Mesh, MeshLambertMaterial,
-  Object3D, PlaneGeometry, SRGBColorSpace, Vector3, type Scene,
+  Object3D, PlaneGeometry, SRGBColorSpace, Vector3, Vector4, type Scene,
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { createExplorer } from '../explore'
@@ -70,24 +70,31 @@ function foliageLayer(kind:Kind,count:number,scene:Scene){
   const grass=kind==='grass'
   const image=foliageTexture(kind)
   const mat=new MeshLambertMaterial({map:image,side:DoubleSide,alphaTest:.38})
-  const wind={value:0},range={value:1},light={value:1}
-  mat.customProgramCacheKey=()=>kind
+  const wind={value:0},range={value:1},light={value:1},windScale={value:1}
+  const season={value:new Vector4(1,0,0,0)}
+  mat.customProgramCacheKey=()=>'foliage-v2-'+kind
   mat.onBeforeCompile=s=>{
     s.uniforms.uTime=wind;s.uniforms.uReach=range;s.uniforms.uLight=light
-    s.vertexShader='uniform float uTime; uniform float uReach;\n'+s.vertexShader.replace('#include <project_vertex>',`
+    s.uniforms.uFolWind=windScale;s.uniforms.uFolSeason=season
+    s.vertexShader='uniform float uTime; uniform float uReach; uniform float uFolWind;\n'+s.vertexShader.replace('#include <project_vertex>',`
       vec3 anchor=instanceMatrix[3].xyz;
       float d=length(anchor-cameraPosition);
       float fade=1.-smoothstep(uReach*.65,uReach,d);
       float near=smoothstep(.22,.76,d);
       float wave=sin(anchor.x*.87+anchor.z*.59+uTime*1.71)+.37*sin(anchor.z*3.18+uTime*3.87);
       float weight=${grass?'uv.y':'(.55+.45*uv.y)'};
-      float gust=wave*${grass?'.032':'.028'}*weight;
+      float gust=wave*${grass?'.032':'.028'}*weight*max(0.6,uFolWind);
       vec4 mvPosition=instanceMatrix*vec4(transformed*fade*near,1.);
       mvPosition.xyz+=vec3(gust,.34*gust,.48*gust);
       mvPosition=modelViewMatrix*mvPosition;
       gl_Position=projectionMatrix*mvPosition;
     `)
-    s.fragmentShader='uniform float uLight;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+    s.fragmentShader='uniform float uLight; uniform vec4 uFolSeason;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+      vec3 fSpring=outgoingLight;
+      vec3 fSummer=outgoingLight*vec3(0.86,1.08,0.88);
+      vec3 fAutumn=outgoingLight*vec3(1.18,0.82,0.44);
+      vec3 fWinter=mix(outgoingLight*vec3(0.76,0.82,0.88),vec3(0.82,0.87,0.93),0.45);
+      outgoingLight=fSpring*uFolSeason.x+fSummer*uFolSeason.y+fAutumn*uFolSeason.z+fWinter*uFolSeason.w;
       outgoingLight+=diffuseColor.rgb*(.036+.23*uLight);
       #include <opaque_fragment>`)
   }
@@ -110,8 +117,12 @@ function foliageLayer(kind:Kind,count:number,scene:Scene){
       if(mesh.boundingSphere) mesh.boundingSphere.radius+=.24
       return used
     },
-    update(t:number,day:number,eye:Vector3,quality:Quality) {
+    update(t:number,day:number,eye:Vector3,quality:Quality,env?:{seasonMix?:Vector4;wetness?:number;snow?:number;wind?:number}) {
       wind.value=t; light.value=day
+      if(env){
+        if(env.seasonMix)season.value.copy(env.seasonMix)
+        if(env.wind!==undefined)windScale.value=env.wind
+      }
       range.value=base*(quality==='low'?.62:quality==='medium'?.83:1)
       mesh.visible=eye.y<range.value+29
     },
@@ -186,7 +197,7 @@ export function undergrowth(scene:Scene,model:Object3D,visitor:Visitor) {
     }
   }
   const counts=layers.map(layer=>layer.finish())
-  return {counts,update(t:number,day:number,eye:Vector3,quality:Quality){
-    for(const layer of layers)layer.update(t,day,eye,quality)
+  return {counts,update(t:number,day:number,eye:Vector3,quality:Quality,env?:{seasonMix?:Vector4;wetness?:number;snow?:number;wind?:number}){
+    for(const layer of layers)layer.update(t,day,eye,quality,env)
   },dispose(){layers.forEach(layer=>layer.dispose())}}
 }

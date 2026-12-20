@@ -2,13 +2,15 @@ import {
   NoToneMapping, SRGBColorSpace, Vector2,
   type Object3D, type PerspectiveCamera, type Scene, type WebGLRenderer,
 } from 'three'
-import { createClimate, type Quality } from './climate'
+import { createClimate, type Quality, type Season, type Weather } from './climate'
 import { makeField } from './fields'
 import { createOcean } from './ocean'
 import { createPost } from './post'
 import { createSky } from './sky'
+import { createWeatherFX } from './weatherFX'
 
-export type { Quality } from './climate'
+export type { Quality, Season, Weather } from './climate'
+export type { ClimateState, ClimateUniforms } from './seasons'
 
 /** One owner of the HDR render pipeline. Width and height refer to the drawing buffer. */
 export function createAtmosphere(
@@ -22,6 +24,7 @@ export function createAtmosphere(
   const field = makeField()
   const sky = createSky(renderer, scene, climate, field)
   const ocean = createOcean(renderer, scene, camera, climate, field, shoreSource)
+  const weatherFX = createWeatherFX(scene, camera, climate)
   const post = createPost(renderer, scene, camera, climate)
   const size = renderer.getDrawingBufferSize(new Vector2())
   let quality: Quality = 'high'
@@ -38,7 +41,21 @@ export function createAtmosphere(
   return {
     sun: climate.sun,
     sunDirection: climate.uniforms.uSunDir.value,
+    climateUniforms: climate.uniforms,
     get daylight() { return climate.uniforms.uDay.value },
+    setSeason(season: Season) {
+      climate.setSeason(season)
+      ocean.invalidate()
+    },
+    setWeather(weather: Weather) {
+      climate.setWeather(weather)
+      ocean.invalidate()
+    },
+    setWaveScale(scale: number | null) {
+      climate.setWaveScale(scale)
+      ocean.invalidate()
+    },
+    getClimateState: climate.getClimateState,
     markShadowsDirty() {
       climate.markShadowsDirty()
       ocean.invalidate()
@@ -63,8 +80,9 @@ export function createAtmosphere(
       ocean.setReflection(quality)
       post.setQuality(quality)
     },
-    update(elapsed: number, _dt: number) {
-      climate.update(elapsed)
+    update(elapsed: number, dt: number) {
+      climate.update(elapsed, dt)
+      weatherFX.update()
     },
     render(bodycam=false,dt=0,reduced=false) {
       if (disposed) return
@@ -72,8 +90,10 @@ export function createAtmosphere(
       post.render(bodycam,dt,reduced)
     },
     getSettings() {
+      const cState = climate.getClimateState()
       return {
-        quality, hour, resolution: size.toArray(), shadowSize: climate.sun.shadow.mapSize.x, shadowBuffer: climate.sun.shadow.map?.width,
+        quality, hour, season: cState.season, weather: cState.weather, waveScale: cState.waveScale,
+        resolution: size.toArray(), shadowSize: climate.sun.shadow.mapSize.x, shadowBuffer: climate.sun.shadow.map?.width,
         shadowSpan: 2 * climate.sun.shadow.camera.right,
         ...post.settings(), ...ocean.settings(),
       }
@@ -81,6 +101,7 @@ export function createAtmosphere(
     dispose() {
       if (disposed) return
       disposed = true
+      weatherFX.dispose()
       post.dispose()
       ocean.dispose()
       sky.dispose()

@@ -5,6 +5,7 @@ import {
 import type { Point } from '../cameras'
 import { joinery, type origin } from './kit'
 import { randomStream } from './field'
+import { isEnterableShop } from './enterableSpec'
 import type { createExplorer } from '../explore'
 
 type Batch=ReturnType<typeof joinery>
@@ -34,16 +35,19 @@ export function stalls(trim:Batch,explorer:ReturnType<typeof createExplorer>){
     for(const side of [-1,1])stamp(trim,tube,light(side*.215),.115,.048,0x393239)
     stamp(trim,tube,light(-.259),.025,.056,0x9f5831)
     const rng=randomStream(69+index)
-    const u=w*.252
+    const enterable=isEnterableShop(index)
+    const u=enterable?w*.36:w*.252
+    const shelfW=enterable?.72:1.015
     const place=(a:number,b:number,d=.324)=>p(u+a,b,D+d)
     const plank=(a:number,b:number,d:number,width:number,h:number,depth:number,col:number)=>
       trim.box(place(a,b,d),width,h,depth,yaw,col)
     const crate=[3,4,5,8,14].includes(index)
     // A small changing display on the opposite side from the A-frame menu.
     const y=crate?.554:.655
-    plank(0,y,.292,1.015,.052,.377,0x91513a)
-    plank(0,y+.015,.292,1.034,.026,.394,0xbd7745)
-    for(const dx of [-.367,.367]){
+    plank(0,y,.292,shelfW,.052,.377,0x91513a)
+    plank(0,y+.015,.292,shelfW+.019,.026,.394,0xbd7745)
+    const dxLim=enterable?.26:.367
+    for(const dx of [-dxLim,dxLim]){
       plank(dx,y-.153,.138,.054,.324,.056,0x63351f)
       trim.rod(place(dx,y-.29,.131),place(dx,y-.049,.411),.022,0x674436)
     }
@@ -86,7 +90,8 @@ export function stalls(trim:Batch,explorer:ReturnType<typeof createExplorer>){
         stamp(trim,round,place(x-.062,y+.216,.366),.009,.007,0x273e4f)
       }
     }
-    const points=[place(-.513,y,.106),place(.513,y,.106),place(-.513,y,.495),place(.513,y,.495)]
+    const halfSpan=enterable?.37:.513
+    const points=[place(-halfSpan,y,.106),place(halfSpan,y,.106),place(-halfSpan,y,.495),place(halfSpan,y,.495)]
     const xs=points.map(q=>q[0]),zs=points.map(q=>q[2])
     explorer.addBox(Math.min(...xs),Math.max(...xs),Math.min(...zs),Math.max(...zs))
   }

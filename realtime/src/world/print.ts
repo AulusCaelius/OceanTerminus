@@ -3,12 +3,13 @@ import {
   CanvasTexture, CircleGeometry, Mesh, MeshStandardMaterial, SRGBColorSpace, type Scene
 } from 'three'
 import { paper, ink, navy, red, gold, cream, green, seaside, type Ink } from './paper'
+import { buildFramedSign, paintPosterIntoPaper } from './posterLibrary.ts'
 
 export function timetable({rect,text,path,circle}:Ink,holiday=false) {
   const band=holiday?red:green
   rect(0,0,400,600,'#f5efd9');rect(0,0,400,70,band)
-  text('海辺終着駅　発車時刻表',200,27,27,cream)
-  text('OCEAN TERMINUS    /    DEPARTURES',200,53,14,cream)
+  text('桜海終着駅　発車時刻表',200,27,27,cream)
+  text('SAKURAMI TERMINUS    /    DEPARTURES',200,53,14,cream)
   text(holiday?'土曜・休日　　海岸線 上り':'平 日　　　海岸線 上り',195,100,22,band)
   rect(18,123,362,405,band)
   for(let j=0;j<14;j++){
@@ -18,7 +19,7 @@ export function timetable({rect,text,path,circle}:Ink,holiday=false) {
     text(j%3===0?'03    19    35    51    58':holiday?'08    23    38    53':'05    20    35    50',222,y+14,19,navy,278,500)
   }
   path(band,[35,555,365,555],4)
-  ;['海辺終着駅','汐見浜','帆波町','潮ヶ丘','北鎌倉'].forEach((v,i)=>{
+  ;['桜海終着駅','白砂松湾','望海灯台港','風鈴花見ヶ丘','浮波海境'].forEach((v,i)=>{
     circle(42+i*79,555,9,band);circle(42+i*79,555,5,cream)
     text(v,42+i*79,578,14,navy)
   })
@@ -98,7 +99,7 @@ export function printStation(scene:Scene) {
       text(['現在地','商店街','鳥居','神社','漁港'][i],tx,y,19,navy)
     }
     rect(0,0,400,65,navy);text('島 内 散 策 マ ッ プ',200,32,32,cream)
-    rect(0,530,400,70,cream); text('海辺終着駅  →  仲見世通り  →  神社',200,561,19,navy)
+    rect(0,530,400,70,cream); text('桜海終着駅  →  仲見世通り  →  神社',200,561,19,navy)
   })(-9.81,1.7,3.985,.59,.91)
   draw(512,896,p=>seaside(p,'潮 風 サ イ ダ ー','Shio Soda'))(-5.079,1.56,4.23,.57,1.23,Math.PI/2)
 
@@ -150,12 +151,22 @@ export function printStation(scene:Scene) {
   })
   ;[-9.45,-1.55,1.55,9.45].forEach(x=>marker(x,.604,.78,.48,.158,0,-Math.PI/2))
   const atlas=install(scene,'Station • timetables and posters')
+  const ctx=(atlas.map.image as HTMLCanvasElement).getContext('2d')
+  if(ctx){
+    // Replace '潮風サイダー' (slot 3: 1536,0,512,896) and '春、島へ。' (slot 5: 512,896,512,768).
+    paintPosterIntoPaper(ctx,'enamel-ramune',1536,0,512,896,()=>{atlas.map.needsUpdate=true})
+    paintPosterIntoPaper(ctx,'poster-island-loop',512,896,512,768,()=>{atlas.map.needsUpdate=true})
+  }
+  const yellowLineSign=buildFramedSign({id:'safety-yellow-line',style:'enamel',width:0.74})
+  yellowLineSign.group.position.set(1.65,1.56,3.58)
+  yellowLineSign.group.rotation.y=Math.PI
+  scene.add(yellowLineSign.group)
   return {
     update(hour:number,day:number) {
       clock.update(hour,day)
       atlas.material.emissiveIntensity=.064+.26*(1-day)
     },
-    dispose:()=>{atlas.map.dispose();clock.dispose()}
+    dispose:()=>{yellowLineSign.dispose();atlas.map.dispose();clock.dispose()}
   }
 }
 

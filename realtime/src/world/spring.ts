@@ -1,6 +1,6 @@
 import {
   BufferGeometry, CanvasTexture, Color, DoubleSide, Float32BufferAttribute, InstancedBufferAttribute,
-  InstancedMesh, Mesh, MeshLambertMaterial, Object3D, PlaneGeometry, Sphere, SRGBColorSpace, Vector3,
+  InstancedMesh, Mesh, MeshLambertMaterial, Object3D, PlaneGeometry, Sphere, SRGBColorSpace, Vector3, Vector4,
   type Group, type Scene
 } from 'three'
 import { randomStream } from './field'
@@ -55,11 +55,12 @@ function flowerSpray() {
   return map
 }
 
-function crown(model:Group,seconds:{value:number}) {
+function crown(model:Group,seconds:{value:number},season:{value:Vector4}) {
   const map=flowerSpray()
   const mat=new MeshLambertMaterial({map,side:DoubleSide,alphaTest:.36})
   mat.onBeforeCompile=shader=>{
     shader.uniforms.uWind=seconds
+    shader.uniforms.uSpringSeason=season
     shader.vertexShader='uniform float uWind;\n'+shader.vertexShader.replace('#include <project_vertex>',`
       vec3 p=instanceMatrix[3].xyz;
       float gust=sin(.78*p.x+.52*p.z+uWind*1.48)+.46*sin(p.x*1.63-.33*p.z+uWind*2.36);
@@ -70,8 +71,15 @@ function crown(model:Group,seconds:{value:number}) {
       mvPosition=modelViewMatrix*mvPosition;
       gl_Position=projectionMatrix*mvPosition;
     `)
-    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-      outgoingLight+=.24*diffuseColor.rgb*min(1.,length(ambientLightColor)+.25+length(reflectedLight.indirectDiffuse));
+    shader.fragmentShader='uniform vec4 uSpringSeason;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec3 scSpring=diffuseColor.rgb;
+      vec3 scSummer=vec3(0.30,0.58,0.29);
+      vec3 scAutumn=vec3(0.86,0.40,0.16);
+      vec3 scWinter=vec3(0.88,0.92,0.97);
+      vec3 seasonalTint=scSpring*uSpringSeason.x+scSummer*uSpringSeason.y+scAutumn*uSpringSeason.z+scWinter*uSpringSeason.w;
+      float lumaMix=uSpringSeason.y+uSpringSeason.z+uSpringSeason.w;
+      outgoingLight=mix(outgoingLight,seasonalTint*(0.55+0.45*min(1.,length(ambientLightColor)+length(reflectedLight.indirectDiffuse))),lumaMix*0.85);
+      outgoingLight+=.24*seasonalTint*min(1.,length(ambientLightColor)+.25+length(reflectedLight.indirectDiffuse));
       #include <opaque_fragment>`)
   }
   const rand=randomStream(343), dummy=new Object3D(), color=new Color()
@@ -192,18 +200,22 @@ function petalField(seconds:{value:number}) {
 
 export function createSpring(scene:Scene,model:Group) {
   const seconds={value:0}
-  const {map,cards}=crown(model,seconds)
+  const season={value:new Vector4(1,0,0,0)}
+  const {map,cards}=crown(model,seconds,season)
   const {petals,fallen,mat,windMat}=petalField(seconds)
   scene.add(cards,petals,fallen)
   return {
-    update(t:number,daylight:number,pos:Vector3,q:Quality) {
+    update(t:number,daylight:number,pos:Vector3,q:Quality,seasonMix?:Vector4) {
       seconds.value=t
+      if(seasonMix)season.value.copy(seasonMix)
+      const springAmt=season.value.x
       const radius=Math.hypot(pos.x-1,pos.y-3,pos.z-5)
       cards.visible=radius<125
-      petals.visible=fallen.visible=radius<85
+      petals.visible=radius<85 && springAmt>0.12
+      fallen.visible=radius<85 && springAmt>0.25
       petals.count=q==='low'?180:q==='medium'?286:372
-      mat.emissiveIntensity=.025+.065*daylight
-      windMat.emissiveIntensity=.04+.33*daylight
+      mat.emissiveIntensity=(.025+.065*daylight)*springAmt
+      windMat.emissiveIntensity=(.04+.33*daylight)*springAmt
     },
     dispose:()=>map.dispose()
   }

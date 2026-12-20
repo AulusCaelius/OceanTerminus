@@ -4,6 +4,7 @@ import {
 } from 'three'
 import { gold, cream, red, navy, green, paper, seaside } from './paper'
 import { windowDisplay } from './display'
+import { paintPosterIntoPaper, type PosterId } from './posterLibrary'
 
 export const shops=[
   ['汐見茶屋','煎　茶',green],['波音珈琲','珈　琲',navy],
@@ -107,7 +108,25 @@ export function market() {
     text('← 漁港　　 駅 →',200,239,27,red)
   },.17)
   display.push(main.draw(512,264,p=>windowDisplay(p,8)))
-  return {draw:main.draw,display,signs,menus,adverts,machines,plate,grate,fan,paint,install:main.install}
+  const advertPosters: PosterId[] = [
+    'poster-island-loop',
+    'shop-matcha-dango',
+    'poster-lighthouse-port',
+    'shop-shirasu-don',
+  ]
+  const install: typeof main.install = (parent, name) => {
+    const atlas = main.install(parent, name)
+    const ctx = (atlas.map.image as HTMLCanvasElement).getContext('2d')
+    if (ctx) {
+      advertPosters.forEach((id, i) => {
+        paintPosterIntoPaper(ctx, id, i * 256, 1196, 256, 384, () => {
+          atlas.map.needsUpdate = true
+        })
+      })
+    }
+    return atlas
+  }
+  return {draw:main.draw,display,signs,menus,adverts,machines,plate,grate,fan,paint,install}
 }
 
 // Continuous embroidered panels. The top row of vertices never moves away from its wood rail.

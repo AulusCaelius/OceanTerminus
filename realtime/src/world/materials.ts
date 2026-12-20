@@ -1,5 +1,5 @@
 import {
-  Color, DoubleSide, BackSide, MeshStandardMaterial, MeshDepthMaterial, RGBADepthPacking,
+  Color, DoubleSide, BackSide, MeshStandardMaterial, MeshDepthMaterial, RGBADepthPacking, Vector4,
   type Vector3, type DataTexture, type Texture, type WebGLProgramParametersWithUniforms,
 } from 'three'
 import { leafLitter, makePatina } from './field'
@@ -74,16 +74,18 @@ export function recipe(name:string, source:MeshStandardMaterial, node:string):Re
 
 const wind=/* glsl */ `
 uniform float uBreeze;
+uniform float uWindGain;
 vec3 movingPosition(vec3 p) {
+  float wg=max(0.6,uWindGain);
   float wave=sin(.78*p.x+.52*p.z+uBreeze*1.48)+.46*sin(p.x*1.63-.33*p.z+uBreeze*2.36);
   #if defined(PLANT)
-    float gust=wave*.023+sin(uBreeze*4.24+p.z*5.3+p.y*4.)*.007;
+    float gust=(wave*.023+sin(uBreeze*4.24+p.z*5.3+p.y*4.)*.007)*wg;
     p+=vec3(gust,.31*gust,gust*.48)*smoothstep(.35,3.,p.y);
   #elif defined(CURTAIN)
-    p.x+=custom.w*wave*.054;
-    p.z+=custom.w*sin(p.x*2.5+p.z*4.+uBreeze*3.)*.025;
+    p.x+=custom.w*wave*.054*wg;
+    p.z+=custom.w*sin(p.x*2.5+p.z*4.+uBreeze*3.)*.025*wg;
   #elif defined(BOAT)
-    p.y+=.026*wave;
+    p.y+=.026*wave*min(2.2,wg);
   #endif
   return p;
 }`
@@ -99,14 +101,16 @@ ${wind}
 export function materials(lanterns:Vector3[]) {
   const noise:DataTexture=makePatina(), tile=leafLitter()
   const time={ value:5 }, day={ value:1 }, grain={ value:noise as Texture }
+  const seasonMix={ value:new Vector4(1,0,0,0) }
+  const wetness={ value:0 }, snow={ value:0 }, windGain={ value:1 }
   const instances=new Map<Finish,MeshStandardMaterial>()
   const depths=new Map<Finish,MeshDepthMaterial>()
   function depth(f:Finish) {
     if (f!=='cloth' && f!=='leaf') return
     if (!depths.has(f)) {
       const d=new MeshDepthMaterial({depthPacking:RGBADepthPacking,side:DoubleSide})
-      d.onBeforeCompile=s=>{s.uniforms.uBreeze=time;deform(s,f)}
-      d.customProgramCacheKey=()=> 'sea-depth-'+f
+      d.onBeforeCompile=s=>{s.uniforms.uBreeze=time;s.uniforms.uWindGain=windGain;deform(s,f)}
+      d.customProgramCacheKey=()=> 'sea-depth-v2-'+f
       depths.set(f,d)
     }
     return depths.get(f)
@@ -121,11 +125,15 @@ export function materials(lanterns:Vector3[]) {
     })
     m.forceSinglePass=true
     m.shadowSide=(f==='solid'||f==='boat')?BackSide:DoubleSide
-    m.customProgramCacheKey=()=> 'coast-v1-'+f
+    m.customProgramCacheKey=()=> 'coast-v2-'+f
     m.onBeforeCompile=shader=>{
       shader.uniforms.uBreeze=time
+      shader.uniforms.uWindGain=windGain
       shader.uniforms.uDaylight=day
       shader.uniforms.uGrain=grain
+      shader.uniforms.uMatSeason=seasonMix
+      shader.uniforms.uMatWet=wetness
+      shader.uniforms.uMatSnow=snow
       if(f==='solid'){
         shader.uniforms.uTrail={value:trail}
         shader.uniforms.uPark={value:lanterns}
@@ -139,7 +147,7 @@ export function materials(lanterns:Vector3[]) {
         vSurfN=normal;
         vStyle=custom;
         #include <project_vertex>`)
-      shader.fragmentShader=varying+'uniform float uDaylight; uniform sampler2D uGrain;\n'+
+      shader.fragmentShader=varying+'uniform float uDaylight, uMatWet, uMatSnow; uniform vec4 uMatSeason; uniform sampler2D uGrain;\n'+
         (f==='solid'?surfaceGLSL:f==='leaf'?'uniform sampler2D uLeafTone;':'')+'\n'+shader.fragmentShader
       shader.fragmentShader=shader.fragmentShader.replace('#include <metalnessmap_fragment>',`
         float metalnessFactor=vStyle.y;
@@ -147,6 +155,18 @@ export function materials(lanterns:Vector3[]) {
         ${f==='solid'?`
         paintFinish(diffuseColor.rgb,roughnessFactor,vPoint,normalize(vSurfN),vStyle.z*(255./21.));
         roughnessFactor=clamp(roughnessFactor,.065,1.);
+        // Rain wetness & seasonal snow accumulation on upward surfaces above waterline.
+        float upMat=clamp(normalize(vSurfN).y,0.,1.);
+        if(uMatWet>0.005){
+          diffuseColor.rgb*=1.-0.18*uMatWet;
+          roughnessFactor=mix(roughnessFactor,0.16,uMatWet*upMat*0.72);
+        }
+        if(uMatSnow>0.005){
+          float broadN=texture(uGrain,vPoint.xz*0.09).g;
+          float snowMask=smoothstep(0.45,0.85,upMat+(broadN-0.5)*0.35)*smoothstep(0.35,0.85,vPoint.y)*uMatSnow;
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.88,0.92,0.97),snowMask*0.92);
+          roughnessFactor=mix(roughnessFactor,0.82,snowMask*0.7);
+        }
         totalEmissiveRadiance+=diffuseColor.rgb*(vStyle.w*2.)*mix(1.52,.77,uDaylight);
         // Low-cost evening bounce from the row of lamps under the eave and carriage tubes.
         if (uDaylight<.99) {
@@ -223,7 +243,21 @@ export function materials(lanterns:Vector3[]) {
           if(edge<.36*close && cuts*.44+edge<.188*close)discard;
           diffuseColor.rgb*=.42+.6*cover+.17*dapple+.39*cuts;
           diffuseColor.rgb=mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.22,1.07,.73),.61*cuts);
-        }else diffuseColor.rgb*=.77+.43*cover;
+          // Seasonal foliage shift (evergreen pine tint kept on low cover values)
+          vec3 summerLeaf=diffuseColor.rgb*vec3(0.84,1.08,0.86);
+          float fallPatch=smoothstep(0.38,0.72,cover);
+          vec3 autumnLeaf=mix(diffuseColor.rgb*vec3(0.72,0.82,0.68),mix(vec3(0.76,0.24,0.14),vec3(0.88,0.58,0.16),detail),fallPatch*0.82);
+          vec3 winterLeaf=mix(diffuseColor.rgb*vec3(0.68,0.76,0.80),vec3(0.86,0.91,0.96),smoothstep(0.32,0.80,vSurfN.y)*uMatSnow);
+          diffuseColor.rgb=diffuseColor.rgb*uMatSeason.x+summerLeaf*uMatSeason.y+autumnLeaf*uMatSeason.z+winterLeaf*uMatSeason.w;
+        }else{
+          diffuseColor.rgb*=.77+.43*cover;
+          // Sakura crown seasonal shift: pink -> lush green -> crimson/amber -> frosted silver-snow
+          vec3 sPink=diffuseColor.rgb;
+          vec3 sGreen=vec3(0.30,0.56,0.28)*(0.78+0.42*cover);
+          vec3 sAutumn=mix(vec3(0.82,0.24,0.16),vec3(0.92,0.62,0.18),cover);
+          vec3 sWinter=mix(vec3(0.66,0.69,0.75),vec3(0.90,0.94,0.98),smoothstep(0.28,0.78,vSurfN.y)*max(0.45,uMatSnow));
+          diffuseColor.rgb=sPink*uMatSeason.x+sGreen*uMatSeason.y+sAutumn*uMatSeason.z+sWinter*uMatSeason.w;
+        }
         totalEmissiveRadiance+=diffuseColor.rgb*(.025+uDaylight*mix(.13,.24,step(.15,vStyle.z)));
         `:''}
         ${f==='boat'?'totalEmissiveRadiance+=diffuseColor.rgb*.036*uDaylight;':''}
@@ -269,6 +303,14 @@ export function materials(lanterns:Vector3[]) {
     instances.set(f,m)
     return m
   }
-  return {get,depth,noise,update(seconds:number,daylight:number) {time.value=seconds;day.value=daylight},
+  return {get,depth,noise,update(seconds:number,daylight:number,env?:{seasonMix?:Vector4;wetness?:number;snow?:number;wind?:number}) {
+    time.value=seconds;day.value=daylight
+    if(env){
+      if(env.seasonMix)seasonMix.value.copy(env.seasonMix)
+      if(env.wetness!==undefined)wetness.value=env.wetness
+      if(env.snow!==undefined)snow.value=env.snow
+      if(env.wind!==undefined)windGain.value=env.wind
+    }
+  },
     dispose(){noise.dispose();tile.dispose();depths.forEach(m=>m.dispose());instances.forEach(m=>m.dispose())}}
 }

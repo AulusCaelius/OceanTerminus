@@ -1,6 +1,6 @@
 import { Euler, Vector3, type Object3D, type PerspectiveCamera } from 'three'
 import { buildGround } from './ground.ts'
-import { aisleZ, createWalk, eyeHeight, seatTarget, trainFloor } from './walk.ts'
+import { aisleZ, createWalk, eyeHeight, seatTarget, trainFloor, type TrainPose } from './walk.ts'
 
 const keys = new Set(['KeyW','KeyS','KeyA','KeyD','KeyQ','KeyE','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])
 const clampPitch = (pitch: number) => Math.min(1.526,Math.max(-1.526,pitch))
@@ -14,21 +14,33 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
   let active=false, flying=false, yaw=0, pitch=0
   let signal: AbortController | undefined
   let look=-1, joystick=-1, lastX=0, lastY=0, ox=0, oy=0, moveX=0, moveZ=0
-  let seated=false,crouched=false,trainOrigin=0
+  let seated=false,crouched=false,trainOrigin=0,trainPoseRef:TrainPose={x:0,z:aisleZ,yaw:0}
   function seat(){
     if(!active||flying||!walk.boarded)return false
     const p=camera.position
+    const cos=Math.cos(trainPoseRef.yaw),sin=Math.sin(trainPoseRef.yaw)
     if(seated){
       resetInput()
-      p.z=aisleZ
+      const ox=p.x-trainPoseRef.x,oz=p.z-trainPoseRef.z
+      const lx=ox*cos-oz*sin
+      p.x=trainPoseRef.x+lx*cos
+      p.z=trainPoseRef.z-lx*sin
       seated=false
       return true
     }
-    const target=seatTarget(p.x-trainOrigin,p.z,yaw)
+    const ox=p.x-trainPoseRef.x,oz=p.z-trainPoseRef.z
+    const lx=ox*cos-oz*sin
+    const lz=aisleZ+ox*sin+oz*cos
+    const target=seatTarget(lx,lz,yaw-trainPoseRef.yaw)
     if(!target)return false
     resetInput()
-    p.set(trainOrigin+target.x,trainFloor+eyeHeight,target.z)
-    yaw=target.yaw
+    const relZ=target.z-aisleZ
+    p.set(
+      trainPoseRef.x+target.x*cos+relZ*sin,
+      trainFloor+eyeHeight,
+      trainPoseRef.z-target.x*sin+relZ*cos,
+    )
+    yaw=target.yaw+trainPoseRef.yaw
     pitch=-.06
     seated=true
     crouched=false
@@ -162,14 +174,20 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
   }
 
   const held=(code:string) => Number(pressed.has(code))
-  function update(delta:number,trainX:number,doorOpen:number) {
+  function update(delta:number,trainX:number,doorOpen:number,trainPose?:TrainPose) {
     if (!active) return 0
     const dt=Math.min(.12,Math.max(0,delta))
+    trainOrigin=trainX
+    trainPoseRef=trainPose ?? {x:trainX,z:aisleZ,yaw:0}
     yaw+=(held('ArrowLeft')-held('ArrowRight'))*1.5*dt
     pitch=clampPitch(pitch+(held('ArrowUp')-held('ArrowDown'))*1.3*dt)
+    if(seated){
+      const travel=walk.move(dt,0,0,trainX,doorOpen,trainPose)
+      if(trainPose)yaw+=walk.deltaYaw
+      camera.quaternion.setFromEuler(rotation.set(pitch,yaw,0))
+      return travel
+    }
     camera.quaternion.setFromEuler(rotation.set(pitch,yaw,0))
-    trainOrigin=trainX
-    if(seated)return walk.move(dt,0,0,trainX,doorOpen)
     const side=held('KeyD')-held('KeyA')+moveX
     const forward=held('KeyW')-held('KeyS')+moveZ
     const fast=held('ShiftLeft') || held('ShiftRight')
@@ -184,22 +202,33 @@ export function createExplorer(camera:PerspectiveCamera,canvas:HTMLCanvasElement
       const p=camera.position.addScaledVector(velocity,dt)
       p.y=Math.max(.24, Math.min(150,p.y))
       return 0
-    } else return walk.move(dt,velocity.x*dt,velocity.z*dt,trainX,doorOpen)
+    } else {
+      const travel=walk.move(dt,velocity.x*dt,velocity.z*dt,trainX,doorOpen,trainPose)
+      if(trainPose){
+        yaw+=walk.deltaYaw
+        camera.quaternion.setFromEuler(rotation.set(pitch,yaw,0))
+      }
+      return travel
+    }
   }
 
   return {
     enter,leave,teleport,update,dispose:leave,seat,
-    startRide(x:number) {
-      walk.startRide(x)
+    startRide(x:number,trainPose?:TrainPose) {
+      const pose=trainPose ?? {x,z:aisleZ,yaw:0}
+      walk.startRide(x,trainPose)
       trainOrigin=x
-      yaw=Math.PI
+      trainPoseRef=pose
+      yaw=Math.PI+pose.yaw
       seat()
-      yaw=-1.13 // Look diagonally down the carriage with the sea on the left.
+      yaw=-1.13+pose.yaw // Look diagonally down the carriage with the sea on the left.
     },
     crouch(){if(!seated)crouched=!crouched},
     get seated(){return seated},get crouched(){return crouched},
     addBox:ground.addBox,addStep:ground.addStep,height:ground.height,stand:ground.stand,
     setHall: (open:number)=>ground.setHall(open,active && !flying ? camera.position : undefined),
+    setRoomDoors: ground.setRoomDoors,
+    get walking() { return active && !flying },
     get boarded() { return active && !flying && walk.boarded },
   }
 }

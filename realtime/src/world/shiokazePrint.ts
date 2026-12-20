@@ -1,18 +1,19 @@
 import type {Group} from 'three'
 import {joinery} from './kit'
 import { paper, type Ink, cream, navy, gold, red, green } from './paper'
+import { paintPosterIntoPaper, type PosterId } from './posterLibrary.ts'
 
-const stops=['海辺終着駅','汐見浜','帆波町','潮ヶ丘','北鎌倉']
+const stops=['桜海終着駅','白砂松湾','望海灯台港','風鈴花見ヶ丘','浮波海境']
 // Wide-format original poster on the shared 400 x 600 drawing grid.
 const ads=[
   ['汐電沿線の旅','海と、風と、君を乗せて。','#11578b'],
   ['夕凪の海へ','海岸線で出会う、夕暮れ。','#663c62'],
-  ['春の桜まつり','汐見浜駅から、歩いて五分。','#ad5260'],
+  ['春の桜まつり','白砂松湾駅から、歩いて五分。','#ad5260'],
   ['灯台さんぽ','海の見える丘へ。','#275c65'],
-  ['海辺の花火','八月の夜、帆波町にて。','#263866'],
+  ['海辺の花火','八月の夜、望海灯台港にて。','#263866'],
   ['潮風サイダー','夏をひとくち、仲見世通り。','#16819a'],
   ['海の写真展','駅舎ギャラリー・入場無料','#465363'],
-  ['潮ヶ丘温泉','日帰り湯と、海の幸。','#885232'],
+  ['花見ヶ丘温泉','日帰り湯と、海の幸。','#885232'],
 ]
 function trip({g,rect,text,circle,path}:Ink,index:number){
   const [title,subtitle,ink]=ads[index],sunset=index%2===1
@@ -134,8 +135,8 @@ export function railwayPrint(root:Group){
     })
     const board=draw(640,144,({rect,text,g})=>{
       rect(0,0,400,600,'#163f71');g.scale(1,4.42)
-      text(s>0?'海 辺 終 着 駅':'北　鎌　倉',200,48,64,'#fffbe9',370)
-      text(s>0?'O C E A N   T E R M I N U S':'K I T A - K A M A K U R A',200,105,22,cream,359)
+      text(s>0?'桜 海 終 着 駅':'環　島　観　光',200,48,64,'#fffbe9',370)
+      text(s>0?'S A K U R A M I   T E R M I N U S':'I S L A N D   L O O P',200,105,22,cream,359)
     })
     board(11.838*s,1.765,-1.34,.78,.176,yaw)
     number(11.825*s,1.485,-1.34,.40,.16,yaw)
@@ -144,9 +145,6 @@ export function railwayPrint(root:Group){
     hand(10.361,3.052,-1.34-1.047*s,s,.052,0x122f37,h=>h*Math.PI/6)
     hand(10.357,3.052,-1.34-1.047*s,s,.076,0xb53720,h=>h*2*Math.PI)
     for(const d of [-1,1]){
-      const z=-1.34+s*d*.092
-      faces[d<0?0:1](11.082*s,1.92,z,.136,.136,-yaw)
-      hand(11.074,1.92,z,s,.054,0xae3020,(_,v)=>Math.PI*(d<0?-.75+1.5*Math.abs(v)*3.6/80:.28-.008*Math.abs(v)))
       ;(d===1?notice:lost)(10.369*s,1.702,-1.34+s*d*.714,.315,.225,-yaw)
       sos(.67*s,1.867,-1.34+d*1.112,.142,.044,d>0?Math.PI:0)
       priority(2.79*s,2.184,-1.34+d*1.168,.342,.102,d>0?Math.PI:0)
@@ -176,7 +174,19 @@ export function railwayPrint(root:Group){
     }
     return {...sheet.install(root,'乗降口'),dir}
   })
-  return {...install(root,'汐電 • 沿線の旅'),
+  const atlas=install(root,'汐電 • 沿線の旅')
+  const ctx=(atlas.map.image as HTMLCanvasElement).getContext('2d')
+  if(ctx){
+    const realIds:PosterId[]=[
+      'poster-island-loop','poster-lighthouse-port','poster-hanami-hill','poster-train-manners',
+      'enamel-ramune','shop-shirasu-don','shop-matcha-dango','enamel-railway-pass',
+    ]
+    realIds.forEach((id,i)=>{
+      const sx=(i%4)*512, sy=Math.floor(i/4)*164
+      paintPosterIntoPaper(ctx,id,sx,sy,512,164,()=>{atlas.map.needsUpdate=true})
+    })
+  }
+  return {...atlas,
     dispose(){for(const leaf of leaves)leaf.map.dispose()},
     update(h:number,v:number,slide:number,out:number){
       hands.forEach(fn=>fn(h,v))
